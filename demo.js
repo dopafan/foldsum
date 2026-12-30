@@ -3,45 +3,40 @@
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
   const {choose:t, asset} = window.Foldsum;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const {play, enter, reduced, watch, active, onStage, selectDevice} = Foldsum.motion;
   const setPressed = (selector, key, value) => all(selector).forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset[key] === value));
   });
-  function appear(el) {
-    if (!motion.matches) el.animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+  function leaveCopy(el, destination, angle=0) {
+    if (reduced.matches || !el.animate) return;
+    destination.querySelector('.outgoing')?.remove();
+    const outgoing=el.cloneNode(true);
+    outgoing.classList.add('outgoing');
+    outgoing.inert=true;
+    outgoing.setAttribute('aria-hidden','true');
+    for (const node of [outgoing,...outgoing.querySelectorAll('[id]')]) node.removeAttribute('id');
+    // Keep selectors of the paper view and all accessible IDs unique.
+    if (el.id==='sheet-paper') outgoing.classList.add('paper-copy');
+    destination.append(outgoing);
+    const out=play(outgoing,'outgoing',[
+      {opacity:1, transform:'none'}, {opacity:0,transform:'translate3d(0,2px,-70px) rotateX('+angle+'deg) scale(.955)'}
+    ],245,0,'cubic-bezier(.33,0,.2,1)');
+    out.finished.then(()=>outgoing.remove(),()=>outgoing.remove());
   }
   all('.shape-switch button').forEach(button => button.onclick = () => {
     const shape = button.dataset.shape;
+    if (shape===$('#models').dataset.shape) return;
     $('#models').dataset.shape = shape;
     $('.unfolded').setAttribute('aria-hidden', String(shape === 'closed'));
     $('.folded').setAttribute('aria-hidden', String(shape === 'open'));
     setPressed('.shape-switch button','shape',shape);
+    const direction=shape==='open' ? 1 : -1;
+    play($('.hinge-light'),'hinge-sweep',[
+      {opacity:0,transform:'translateX('+(-direction*90)+'%) scaleX(.22)'},
+      {opacity:.92,transform:'translateX(0) scaleX(.7)',offset:.47},
+      {opacity:0,transform:'translateX('+(direction*130)+'%) scaleX(1.3)'}
+    ],580,0,'ease-in-out');
   });
-  if ('IntersectionObserver' in window && !motion.matches) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.remove('awaiting');
-        observer.unobserve(entry.target);
-      }
-    }, {rootMargin:'0px 0px 100px'});
-    for (const el of all('.reveal')) {
-      el.classList.add('awaiting');
-      observer.observe(el);
-    }
-  }
-  let scrolling = false;
-  function shift() {
-    scrolling = false;
-    const y = Math.min(scrollY, innerHeight);
-    $('.fold').style.translate = motion.matches ? '' : '0 ' + (y * .062) + 'px';
-  }
-  addEventListener('scroll', () => {
-    if (!scrolling && scrollY < innerHeight * 1.2 && !motion.matches) {
-      scrolling = true;
-      requestAnimationFrame(shift);
-    }
-  }, {passive:true});
-  motion.addEventListener('change', shift);
 
   // Forward calculations use integer cents. A backsolve holds the exact total
   // and carries the unrounded unit price into the workbook and the link.
@@ -67,28 +62,70 @@
     const {qty,shipping,people} = order;
     return [Math.ceil(cents(shipping)/people)/100, Math.floor((qty*99999+cents(shipping))/people)/100];
   }
-  function formatField(input, value) {
-    let display = ungroup(value, input.id==='price' ? 4 : 2);
-    if (input!==document.activeElement || input.readOnly) input.value = display;
-    const width = [...input.value].reduce((w,c) => w + (c==='.' ? .28 : .58), 0);
-    input.style.width = (width + .52) + 'em';
+  // Reserve a fixed advance for each operand, including both sides of the wire.
+  const slots={qty:1.74,price:2.94,shipping:2.06,people:1.74,share:3.76,sum:3.74,linked:3.74};
+  function formatField(el, value) {
+    const input=el.matches('input');
+    if(input) {
+      if (el!==document.activeElement || el.readOnly) el.value=ungroup(value,el.id==='price'?4:2);
+    } else el.textContent=digits(value);
+    const text=input?el.value:el.textContent;
+    const width=[...text].reduce((n,c)=>n+('.,'.includes(c)?.29:.595),.41);
+    const span=slots[el.id];
+    const scale=Math.min(1,span/width);
+    el.style.width=span/scale+'em';
+    el.style.height=1.48/scale+'em';
+    el.style.fontSize=scale+'em';
   }
-  function fitRows() {
-    for (const row of all('.expression')) {
-      row.style.fontSize = '';
-      const first = row.firstElementChild.getBoundingClientRect();
-      const last = row.lastElementChild.getBoundingClientRect();
-      const ratio = (row.clientWidth - 14) / (last.right - first.left);
-      if (ratio < 1) row.style.fontSize = parseFloat(getComputedStyle(row).fontSize) * ratio + 'px';
+  const line=$('#link');
+  let endpoints, previousDirection;
+  function measureWire() {
+    const box=$('#canvas').getBoundingClientRect();
+    const upper=$('.term').getBoundingClientRect(), lower=$('#linked');
+    // Use layout coordinates, unaffected by any transient numeric bounce.
+    const a=[upper.left+upper.width/2-box.left,upper.bottom-box.top+3];
+    const b=[lower.parentElement.offsetLeft+lower.offsetLeft+lower.offsetWidth/2,
+      lower.parentElement.offsetTop+lower.offsetTop-5];
+    endpoints={a,b};
+    drawWire();
+  }
+  function signal(el, delay) {
+    const host=el.matches('input')?el.parentElement:el;
+    let ring=host.querySelector('.signal');
+    if(!ring) {
+      ring=document.createElement('i');
+      ring.className='signal';
+      ring.setAttribute('aria-hidden','true');
+      host.append(ring);
     }
+    play(ring,'result-signal',[{opacity:0,transform:'scale(.94)'},{opacity:.95,offset:.25,transform:'scale(1.015)'},{opacity:0,transform:'scale(1.095)'}],480,delay);
   }
-  let pulse;
+  function illuminate() {
+    const force=previousDirection!==backwards;
+    previousDirection=backwards;
+    const pulse=active($('#flow'));
+    if(reduced.matches || (!force && pulse && pulse.currentTime<125)) return;
+    active(line)?.cancel();
+    for(const el of all('#flow,#halo')) {
+      play(el,'causal-pulse',[
+        {strokeDashoffset:0,opacity:0},{strokeDashoffset:-.05,opacity:1,offset:.06},
+        {strokeDashoffset:-.94,opacity:1,offset:.92},{strokeDashoffset:-1,opacity:0}
+      ],530,0,'cubic-bezier(.3,.06,.33,1)');
+    }
+    const result=backwards?$('#price'):$('#share');
+    for(const [el,delay] of [[$('#sum'),backwards?115:0],[$('#linked'),backwards?0:112],[result,158]]) {
+      play(el,'number-settle',[
+        {transform:'translate3d(0,1px,0) scale(.988)',opacity:.86},
+        {transform:'translate3d(0,-.7px,0) scale(1.021)',opacity:1,offset:.4},
+        {transform:'none',opacity:1}
+      ],335,delay);
+    }
+    signal($('.term'),backwards?220:0);
+    signal(result,215);
+  }
   function drawWire(animate=false) {
-    fitRows();
-    const box = $('#canvas').getBoundingClientRect();
-    const upper = $('#sum').getBoundingClientRect(), lower = $('#linked').getBoundingClientRect();
-    const a = [upper.left + upper.width/2 - box.left, upper.bottom - box.top + 3];
-    const b = [lower.left + lower.width/2 - box.left, lower.top - box.top - 5];
+    if(!endpoints) return;
+    const {a,b}=endpoints;
     const {total, share, price} = model();
     const bend = (0.48 + .23 * Math.tanh((price-120)/80) + .08 * Math.tanh((total-1008)/200) +
       .05 * Math.tanh((share-168)/20)) * (b[1]-a[1]);
@@ -100,14 +137,9 @@
       $('#'+id).setAttribute('cx',pos[0]);
       $('#'+id).setAttribute('cy',pos[1]);
     }
-    if (animate && !motion.matches) {
-      const length = $('#link').getTotalLength();
-      pulse?.cancel();
-      pulse = $('#flow').animate([
-        {strokeDashoffset:0,opacity:1},{strokeDashoffset:-length,opacity:1}
-      ],{duration:430,easing:'ease-in-out'});
-    }
+    if (animate) illuminate();
   }
+  watch($('.term'),()=>play(line,'wire-draw',[{strokeDashoffset:1},{strokeDashoffset:0}],890));
   function updateRuler(m) {
     const key = backwards ? 'share' : 'price';
     const value = m[key];
@@ -134,7 +166,7 @@
     $('#price').readOnly = backwards;
     $('#share').readOnly = !backwards;
     for (const input of fields) formatField(input,m[input.id]);
-    $('#sum').textContent = $('#linked').textContent = digits(m.total);
+    for (const el of [$('#sum'),$('#linked')]) formatField(el,m.total);
     updateRuler(m);
     sheet(m);
     deepLink(m);
@@ -180,9 +212,9 @@
     render();
   };
   range.oninput = () => change(backwards?'share':'price',Number(range.value));
-  const observer = new ResizeObserver(() => drawWire());
+  const observer = new ResizeObserver(measureWire);
   observer.observe($('#canvas'));
-  document.fonts.ready.then(() => drawWire());
+  document.fonts.ready.then(measureWire);
 
   const equations = {E2:'=B2*C2+D2',E3:'=E2/B3',E4:'=D2/B3'};
   function cells(m) {
@@ -191,14 +223,33 @@
       A3:t('每人','Each'), B3:m.people, E3:m.share,
       A4:t('人均运费','Fee each'), E4:m.shipping/m.people};
   }
-  function highlight() {
+  function highlight(animate=false) {
     const fx=equations[selected];
     $('#fx').textContent=fx;
     $('#address').textContent=selected;
     all('td').forEach(cell => cell.classList.remove('source','selected'));
     for(const button of all('td button')) button.setAttribute('aria-pressed',String(button.id===selected));
     $('#'+selected).parentElement.classList.add('selected');
-    for(const ref of fx.match(/[A-E]\d/g)) $('#'+ref).closest('td').classList.add('source');
+    for(const ring of all('.precursor')) ring.remove();
+    const sources=fx.match(/[A-E]\d/g);
+    sources.forEach((ref,i)=>{
+      const cell=$('#'+ref).closest('td');
+      cell.classList.add('source');
+      if(!animate || reduced.matches) return;
+      const ring=document.createElement('i');
+      ring.className='precursor';
+      ring.setAttribute('aria-hidden','true');
+      cell.append(ring);
+      const effect=play(ring,'precedent-'+ref,[
+        {opacity:0,transform:'scale(.93)'},{opacity:1,transform:'scale(.99)',offset:.23},
+        {opacity:.62,transform:'scale(1.02)',offset:.55},{opacity:0,transform:'scale(1.06)'}
+      ],520,[0,74,132][i]);
+      effect?.finished.then(()=>ring.remove(),()=>ring.remove());
+    });
+    if(animate) play($('#fx'),'formula-change',[
+      {opacity:.4,transform:'translateY(3px) scale(.98)'},{opacity:1,transform:'scale(1.038)',offset:.4},
+      {opacity:1,transform:'none'}
+    ],395);
   }
   function sheet(m) {
     for(const [id,value] of Object.entries(cells(m))) {
@@ -214,13 +265,18 @@
     $('#paper-b').textContent = digits(m.total)+' ÷ '+m.people+' = '+digits(m.share);
     highlight();
   }
-  all('td button').forEach(btn=>btn.onclick=()=>{selected=btn.id; highlight()});
+  all('td button').forEach(btn=>btn.onclick=()=>{selected=btn.id; highlight(true)});
   all('[data-view]').forEach(btn=>btn.onclick=()=>{
     const view=btn.dataset.view;
+    if (btn.getAttribute('aria-pressed')==='true') return;
+    leaveCopy(view==='sheet'?$('#sheet-paper'):$('#sheet'),$('.book-stage'),view==='sheet'?8:-8);
     setPressed('[data-view]','view',view);
     $('#sheet').hidden = view!=='sheet';
     $('#sheet-paper').hidden = view==='sheet';
-    appear(view==='sheet'?$('#sheet'):$('#sheet-paper'));
+    play(view==='sheet'?$('#sheet'):$('#sheet-paper'),'book-turn',[
+      {opacity:.15,transform:'translate3d(0,8px,-85px) rotateX('+(view==='sheet'?-9:9)+'deg) scale(.96)'},
+      {opacity:1,transform:'none'}
+    ],485);
   });
 
   // A small, uncompressed ZIP containing the five parts of an OOXML workbook.
@@ -286,20 +342,49 @@
     };
     const mode=device==='pad'&&compact?'compact':device;
     setPressed('[data-device]','device',device);
-    $('.device-view').dataset.mode=mode;
-    const split=mode==='compact';
-    $('.split-screen').hidden=!split;
-    $('#screen').hidden=split;
-    $('#device-image').src=asset(device);
-    $('#device-image').alt=options[device][0];
+    const view=$('.device-view');
+    const next=view.querySelector('[data-mode="'+mode+'"]');
+    const prior=view.querySelector('[aria-hidden=false]');
+    view.dataset.mode=mode;
+    for (const layer of all('.device-layer')) {
+      layer.classList.remove('retiring');
+      layer.setAttribute('aria-hidden',String(layer!==next));
+      active(layer)?.cancel();
+    }
+    if (prior && prior!==next && animate && !reduced.matches) {
+      prior.classList.add('retiring');
+      const fade=play(prior,'device-fade',[
+        {opacity:1,transform:'none'},
+        {opacity:0,transform:'perspective(1500px) translateZ(-72px) scale(.955)'}
+      ],260,0,'ease-out');
+      const retire=()=>{ if(!active(prior)) prior.classList.remove('retiring') };
+      if(fade) fade.finished.then(retire,retire); else retire();
+    }
+    $('#device-image')?.removeAttribute('id');
+    const image=next.querySelector('img');
+    image.id='device-image';
+    image.alt=options[device][0];
     $('#device-title').textContent=options[device][0];
     $('#device-text').textContent=options[device][1];
     $('#device-note').textContent=(!compact&&device==='pad')?'':options[device][2]||'';
     $('#pad-toggle').hidden=device!=='pad';
     $('#pad-toggle').textContent=compact?t('查看全屏画布','Show full canvas'):t('查看分屏示意','Show split layout');
-    if(animate) appear($('.device-view'));
+    if(animate){
+      play(next,'device-depth',[
+        {opacity:.08,transform:'perspective(1500px) translate3d(0,10px,38px) scale(1.018)'},
+        {opacity:1,transform:'none'}
+      ],460);
+      enter($('.caption'),7,350,24);
+    }
   }
-  all('[data-device]').forEach(b => b.onclick=()=>{device=b.dataset.device;compact=true;showDevice()});
+  const deviceButtons=all('[data-device]');
+  onStage((index,animate)=>{
+    const next=deviceButtons[index].dataset.device;
+    if (next===device) return;
+    device=next; compact=true;
+    showDevice(animate);
+  });
+  deviceButtons.forEach((b,i)=>b.onclick=()=>selectDevice(i));
   $('#pad-toggle').onclick=()=>{compact=!compact;showDevice()};
   const materials=[
     ['fur','樱花长绒','Sakura Fur','胖圆软笔，绒毛顺着笔画转弯。轻点一下，听见柔软的沙沙声。','Plump, rounded strokes. Fine fibers follow every bend, with a soft rustle on contact.'],
@@ -311,11 +396,62 @@
   ];
   let material=0;
   const sample=$('#sample');
+  const plinth=$('.plinth'), tilt=$('.tilt'), specimen=$('.specimen'), coating=$('.coating');
+  const lighting=['#f2739433','#9777ef36','#81caff39','#ce805232','#d8f4ff30','#e6ddd42e'];
+  const gestures={
+    fur:{ms:660,shine:.26,frames:['scale(1)','scale(1.022,.926) translateY(3px)','scale(.992,1.028)','scale(1.006,.99)','none']},
+    jelly:{ms:735,shine:.54,frames:['scale(1)','scale(1.092,.82) skewX(-3deg)','scale(.936,1.124) skewX(2deg)','scale(1.034,.95) skewX(-1deg)','scale(.984,1.022)','scale(1.007,.993)','none']},
+    ice:{ms:300,shine:.97,frames:['translateX(0)','translate3d(-2px,1px,0) rotate(-.28deg)','translate3d(2px,-1px,0) rotate(.18deg)','translateX(-1px)','none']},
+    chocolate:{ms:190,shine:.18,frames:['translateY(0)','translate3d(1px,3px,0) scale(.985)','translate3d(-1px,0,0) scale(1.002)','none']},
+    glass:{ms:455,shine:1,frames:['rotate(0)','rotate(.38deg) scale(.991)','rotate(-.25deg) scale(1.014)','rotate(.12deg)','rotate(-.055deg)','none']},
+    metal:{ms:325,shine:.8,frames:['translateZ(0)','translate3d(0,2px,-6px) scale(.992)','translate3d(0,1px,-1px) scale(.998)','none']}
+  };
+  function strike(key) {
+    const {ms,shine,frames}=gestures[key];
+    play(specimen,'press-'+key,frames.map(transform=>({transform})),ms,0,'cubic-bezier(.27,.04,.25,1)');
+    play($('.glint'),'sheen-'+key,[
+      {opacity:0,transform:'translateX(-68%)'},
+      {opacity:shine,transform:'translateX(-14%)',offset:.34},
+      {opacity:shine*.74,transform:'translateX(22%)',offset:.6},
+      {opacity:0,transform:'translateX(68%)'}
+    ],ms+70,0,'ease-out');
+  }
+  // Read one stable bounding box outside the pointer loop. Tilt a child only.
+  let bounds3D, pointerFrame=0, x=0, y=0;
+  function followLight(e) {
+    if (e.pointerType==='touch' || reduced.matches) return;
+    bounds3D ||= plinth.getBoundingClientRect();
+    x=Math.min(1,Math.max(-1,(e.clientX-bounds3D.left)*2/bounds3D.width-1));
+    y=Math.min(1,Math.max(-1,(e.clientY-bounds3D.top)*2/bounds3D.height-1));
+    if (pointerFrame) return;
+    pointerFrame=requestAnimationFrame(()=>{
+      pointerFrame=0;
+      plinth.classList.add('tracking');
+      tilt.style.transform='rotateX('+(-y*3.75)+'deg) rotateY('+(x*5.25)+'deg) translateZ(5px)';
+      $('.reflection').style.transform='translate3d('+(x*42)+'%,'+(y*43)+'%,0)';
+    });
+  }
+  function rest() {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame=0;bounds3D=null;
+    plinth.classList.remove('tracking');
+    tilt.style.transform='';
+    $('.reflection').style.transform='';
+  }
+  plinth.addEventListener('pointermove',followLight,{passive:true});
+  for(const event of ['pointerleave','pointercancel','blur']) plinth.addEventListener(event,rest);
+  addEventListener('resize',rest,{passive:true});
+  addEventListener('scroll',()=>{ if(bounds3D) rest() },{passive:true});
+  reduced.addEventListener('change',rest);
   materials.forEach(([key],i)=>{
     const button=document.createElement('button');
     button.dataset.material=key;
+    const lamp=document.createElement('span');
+    lamp.dataset.light=key;
+    lamp.style.setProperty('--light-color',lighting[i]);
+    $('.lights').append(lamp);
     button.innerHTML='<span class="thumb"><img loading="lazy" src="assets/'+key+'.webp" alt=""></span><span></span>';
-    button.onclick=()=>{material=i;showMaterial()};
+    button.onclick=()=>{if(i!==material){material=i;showMaterial()}};
     $('.swatches').append(button);
   });
   function showMaterial(animate=true) {
@@ -324,16 +460,34 @@
     $('#listen').classList.remove('playing');
     $('#sound-error').textContent='';
     const image=$('#sculpture');
+    for (const el of [specimen,$('.glint'),tilt]) active(el)?.cancel();
+    if(animate) leaveCopy(image,specimen);
     image.src='assets/'+key+'.webp';
+    coating.style.setProperty('--shape','url("assets/'+key+'.webp")');
+    plinth.dataset.surface=key;
+    plinth.setAttribute('aria-label',t('试听'+zh+'音效','Play '+en+' sound'));
+    all('[data-light]').forEach(lamp=>lamp.classList.toggle('lit',lamp.dataset.light===key));
     image.alt=t(zh+'材质的数字 168','168 rendered in '+en);
     $('#spec-name').textContent=t(zh,en);
     $('#spec-info').textContent=t(infoZh,infoEn);
     $('#spec-index').textContent='0'+(material+1)+' / 06';
     all('[data-material]').forEach((btn,i)=>btn.lastElementChild.textContent=t(materials[i][1],materials[i][2]));
     setPressed('[data-material]','material',key);
-    if(animate) appear(image);
+    if(animate) {
+      play(image,'material-depth',[
+        {opacity:.16,transform:'perspective(950px) translateZ(-55px) rotateY(-5deg)'},
+        {opacity:1,transform:'none'}
+      ],510);
+      enter($('.spec>div'),7,350);
+      play($('.ambient-sweep'),'studio-sweep',[
+        {opacity:0,transform:'translateX(-50%)'},
+        {opacity:1,transform:'translateX(-5%)',offset:.42},
+        {opacity:0,transform:'translateX(55%)'}
+      ],760,0,'ease-in-out');
+    }
   }
-  $('#listen').onclick=async()=>{
+  plinth.onclick=$('#listen').onclick=async()=>{
+    strike(materials[material][0]);
     const src='assets/'+materials[material][0]+'.wav';
     if(sample.getAttribute('src')!==src) sample.src=src;
     sample.currentTime=0;
@@ -344,10 +498,47 @@
   sample.onplaying=()=>$('#listen').classList.add('playing');
   sample.onpause=()=>$('#listen').classList.remove('playing');
 
+  // Only individual, explicitly played keys create audio.
+  let audioContext;
+  function beep(key){
+    const Audio=window.AudioContext || window.webkitAudioContext;
+    if(!Audio) return;
+    try {
+      audioContext ||= new Audio();
+      if(audioContext.state==='suspended') audioContext.resume().catch(()=>{});
+      const time=audioContext.currentTime;
+      const note=audioContext.createOscillator(), level=audioContext.createGain();
+      note.type='square';
+      note.frequency.value=({4:349.23,5:392,6:440})[key];
+      level.gain.setValueAtTime(.0001,time);
+      level.gain.exponentialRampToValueAtTime(.032,time+.007);
+      level.gain.exponentialRampToValueAtTime(.0001,time+.205);
+      note.connect(level).connect(audioContext.destination);
+      note.start(time);note.stop(time+.21);
+      note.onended=()=>{note.disconnect();level.disconnect()};
+    } catch { /* Pressure feedback also works without audio output. */ }
+  }
+  all('[data-key]').forEach(key=>{
+    key.addEventListener('click',()=>{
+      beep(key.dataset.key);
+      const ripple=document.createElement('i');
+      ripple.className='key-wave';
+      ripple.setAttribute('aria-hidden','true');
+      key.append(ripple);
+      const wave=play(ripple,'key-ripple',[
+        {opacity:.85,transform:'scale(.08)'},{opacity:0,transform:'scale(1.65)'}
+      ],440);
+      if(wave) wave.finished.then(()=>ripple.remove(),()=>ripple.remove()); else ripple.remove();
+      play(key,'key-press',[
+        {transform:'translateY(4px) scale(.94)'},{transform:'translateY(-1px) scale(1.02)',offset:.56},
+        {transform:key.dataset.key==='5'?'translateY(3px)':'none'}
+      ],310);
+    });
+  });
   const wave=[4,8,15,8,31,53,37,13,19,11,21,55,78,60,33,44,22,15,23,12,36,18,42,75,92,52,32,49,37,14,21,50,65,35,16,27,13,29,47,30,11,14,7,5];
-  wave.forEach(n=>{
+  wave.forEach((n,i)=>{
     const bar=document.createElement('span');
-    bar.style.height=n+'%'; $('.wave').append(bar);
+    bar.style.height=n+'%';bar.style.animationDelay=-(i*.137+n*.019)+'s'; $('.wave').append(bar);
   });
   let copyTimeout;
   function copyLabel() { $('#copy-text').textContent=t('复制链接','Copy link') }

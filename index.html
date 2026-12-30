@@ -10,11 +10,15 @@
 <script src="site.js"></script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script>
 <script defer src="demo.js"></script>
 </head>
 <body>
 <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
 <header class="site-header">
+  <div class="glass-depth" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
   <div class="nav-wrap wrap">
     <a class="brand" href="#overview"><img src="Foldsum.svg" width="34" height="34" alt=""><span class="zh">合算</span><span class="en">Foldsum</span></a>
     <nav id="nav-links" data-zh="主导航" data-en="Main">
@@ -49,7 +53,7 @@
   <section class="hero" id="overview">
     <div class="fold" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div class="intro">
+      <div class="intro"><div class="hero-copy">
         <div class="identity">
           <img src="Foldsum.svg" width="50" height="50" alt="">
           <span class="zh">看得见来路的活计算纸</span><span class="en">Live Calculation Paper</span>
@@ -57,13 +61,16 @@
         <h1><span class="zh">一展一合，<br>算清每一笔<span class="accent">。</span></span><span class="en">Fold. Unfold.<br> Every step, clear<span class="accent">.</span></span></h1>
         <p class="tagline" lang="en">The calculator iPhone Duo and iPad deserve.</p>
         <p class="benefits"><span class="zh">一次买断 · 零订阅 · 零广告 · 100% 离线</span><span class="en">Buy once. No subscriptions. No ads. 100% offline.</span></p>
-      </div>
+      </div></div>
       <div class="showcase">
-        <div class="models" id="models" data-shape="open">
+        <div class="model-depth"><div class="models" id="models" data-shape="open">
           <div class="product-shadow"></div>
-          <img class="unfolded" data-art="hero" fetchpriority="high" width="1650" height="1180" alt="iPhone Duo" data-zh="iPhone Duo 展开后的合算画布、分账连线与悬浮键盘" data-en="Foldsum on an open iPhone Duo, with a linked bill and floating keypad">
+          <div class="unfolded"><div class="wing left"><img data-art="hero" fetchpriority="high" width="1650" height="1180" alt="iPhone Duo" data-zh="iPhone Duo 展开后的合算画布、分账连线与悬浮键盘" data-en="Foldsum on an open iPhone Duo, with a linked bill and floating keypad"></div>
+            <div class="wing right" aria-hidden="true"><img data-art="hero" alt="" width="1650" height="1180"></div>
+            <div class="hinge-light" aria-hidden="true"></div>
+          </div>
           <div class="bezel folded" aria-hidden="true"><img data-art="outer" alt="iPhone Duo" data-zh="合上时的外屏速算与键盘" data-en="Quick calculation and keypad on the cover display"></div>
-        </div>
+        </div></div>
         <div class="switch shape-switch" role="group" data-zh="切换 iPhone Duo 形态" data-en="Change iPhone Duo position">
           <button data-shape="closed" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 5h4"/></svg><span class="zh">合上外屏</span><span class="en">Folded</span></button>
           <button data-shape="open" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="M12 4v16"/></svg><span class="zh">展开内屏</span><span class="en">Unfolded</span></button>
@@ -91,7 +98,7 @@
         </div>
         <div class="canvas" id="canvas">
           <svg class="wires" aria-hidden="true">
-            <path id="link"/><path id="flow"/><circle id="start" r="4"/><circle id="end" r="4"/>
+            <path id="link" pathLength="1"/><path id="halo" pathLength="1"/><path id="flow" pathLength="1"/><circle id="start" r="4"/><circle id="end" r="4"/>
           </svg>
           <div class="expression first">
             <label><span><span class="zh">箱数</span><span class="en">Boxes</span></span><input id="qty" inputmode="numeric" maxlength="2" value="8" autocomplete="off"></label>
@@ -122,6 +129,7 @@
   </section>
 
   <section id="devices" class="band dark">
+    <div class="device-stage"><div class="stage-light" aria-hidden="true"></div>
     <div class="wrap">
       <div class="center reveal">
         <p class="eyebrow">iPhone Duo · iPhone · iPad</p>
@@ -133,9 +141,13 @@
         <button data-device="dual" aria-pressed="true"><span class="zh">90° 共享</span><span class="en">90° sharing</span></button>
         <button data-device="phone">iPhone</button><button data-device="pad">iPad</button>
       </div>
-      <div class="device-view" data-mode="dual">
-        <div class="screen-frame" id="screen"><img id="device-image" alt="" loading="lazy"></div>
-        <div class="split-screen" hidden>
+      <div class="device-deck"><div class="device-view" data-mode="dual">
+          <div class="device-layer" data-mode="outer" aria-hidden="true"><div class="screen-frame"><img data-art="outer" alt="" loading="lazy"></div></div>
+          <div class="device-layer" data-mode="inner" aria-hidden="true"><div class="screen-frame"><img data-art="inner" alt="" loading="lazy"></div></div>
+          <div class="device-layer" data-mode="dual" aria-hidden="true"><div class="screen-frame"><img data-art="dual" alt="" loading="lazy"></div></div>
+          <div class="device-layer" data-mode="phone" aria-hidden="true"><div class="screen-frame"><img data-art="phone" alt="" loading="lazy"></div></div>
+          <div class="device-layer" data-mode="pad" aria-hidden="true"><div class="screen-frame"><img data-art="pad" alt="" loading="lazy"></div></div>
+          <div class="device-layer" data-mode="compact" aria-hidden="true"><div class="split-screen">
           <div class="invoice">
             <span class="zh">拼单明细</span><span class="en">Order summary</span>
             <div><span class="zh">8 箱</span><span class="en">8 boxes</span><strong>8 × 120</strong></div>
@@ -143,10 +155,12 @@
             <div><span class="zh">合计</span><span class="en">Total</span><strong>1,008</strong></div>
           </div>
           <img data-art="compact" data-zh="iPad 窄窗口中的拼单计算" data-en="An order in a compact Foldsum window" loading="lazy" alt="">
-        </div>
+          </div></div>
       </div>
-      <button id="pad-toggle" hidden></button>
+      </div>
+      <div class="pad-action"><button id="pad-toggle" hidden></button></div>
       <div class="caption" aria-live="polite"><h3 id="device-title"></h3><p id="device-text"></p><small id="device-note"></small></div>
+    </div>
     </div>
   </section>
 
@@ -164,7 +178,7 @@
             <button data-view="sheet" aria-pressed="true"><span class="zh">电子表格</span><span class="en">Sheet</span></button>
           </div>
         </div>
-        <div class="sheet" id="sheet">
+        <div class="book-stage"><div class="sheet" id="sheet">
           <div class="formula"><strong id="address">E2</strong><i>fx</i><output id="fx" aria-live="polite">=B2*C2+D2</output></div>
           <table>
             <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
@@ -180,6 +194,7 @@
           <div><span id="paper-a"></span><svg viewBox="0 0 300 48" preserveAspectRatio="none"><path d="M260 0C260 34 30 14 30 48"/></svg><span id="paper-b"></span></div>
           <a href="#paper"><span class="zh">返回画布修改</span><span class="en">Edit on the canvas</span> ↗</a>
         </div>
+      </div>
       </div>
       <div class="sheet-bottom">
         <p><span class="zh">普通工作簿读取首张表。支持常用运算和部分函数，复杂公式可能保留缓存值或略过。</span><span class="en">Foldsum reads the first sheet of a regular workbook. Common operations and selected functions are supported. Complex formulas may use cached values or be skipped.</span></p>
@@ -214,13 +229,19 @@
   </section>
 
   <section id="materials" class="band dark">
+    <div class="lights" aria-hidden="true"><div class="ambient-sweep"></div></div>
     <div class="wrap">
       <div class="center reveal">
         <p class="eyebrow"><span class="zh">3D 材质与原创声景</span><span class="en">3D materials and original sounds</span></p>
         <h2><span class="zh">听听数字的质感。</span><span class="en">Hear how a number feels.</span></h2>
       </div>
       <div class="exhibit">
-        <div class="plinth"><img id="sculpture" src="assets/fur.webp" loading="lazy" alt="168"></div>
+        <button class="plinth" type="button">
+          <span class="tilt"><span class="specimen">
+            <img id="sculpture" src="assets/fur.webp" loading="lazy" alt="168">
+            <span class="coating" aria-hidden="true"><span class="reflection"></span><span class="glint"></span></span>
+          </span></span>
+        </button>
         <div class="spec">
           <div aria-live="polite"><p id="spec-index">01 / 06</p><h3 id="spec-name"></h3><p id="spec-info"></p></div>
           <button id="listen" class="pill">
@@ -249,7 +270,7 @@
               <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#0071e3" stop-opacity=".14"/><stop offset="1" stop-color="#0071e3" stop-opacity="0"/></linearGradient></defs>
               <path d="M0 131 Q360 120 600 9V140H0Z" fill="url(#fade)"/>
               <path d="M0 131 600 80" stroke="#aaa" stroke-dasharray="4 6"/>
-              <path d="M0 131 Q360 120 600 9" stroke="#0071e3" stroke-width="3" fill="none"/>
+              <path d="M0 131 Q360 120 600 9" class="growth" pathLength="1" stroke="#0071e3" stroke-width="3" fill="none"/>
             </svg>
           </div>
         </article>
@@ -262,7 +283,11 @@
         <article class="piano">
           <h3><span class="zh">会弹琴的计算器。</span><span class="en">A piano in your pocket.</span></h3>
           <p><span class="zh">切到弹琴模式，数字键就变成琴键。试试 AR-7778 的复古音色。</span><span class="en">Open piano mode to turn number keys into notes. Try the vintage AR-7778 sound.</span></p>
-          <div class="keys" aria-hidden="true"><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd></div>
+          <div class="keys" role="group" data-zh="弹奏数字键" data-en="Play a key">
+            <button type="button" data-key="4">4</button>
+            <button type="button" data-key="5">5</button>
+            <button type="button" data-key="6">6</button>
+          </div>
         </article>
         <article class="undo">
           <h3><span class="zh">三种清除，一步撤销。</span><span class="en">Three ways to clear. One to undo.</span></h3>
