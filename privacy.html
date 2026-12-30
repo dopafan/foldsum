@@ -1,59 +1,50 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-page="privacy">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="合算 iOS 版及小组件隐私政策。Privacy policy for Foldsum and its widgets.">
 <title>隐私政策 · Foldsum Privacy Policy</title>
-<link rel="icon" type="image/svg+xml" href="Foldsum.svg">
-<style>
-:root{color-scheme:light dark;--base:#f6f7f9;--ink:#181b22;--muted:#525965;--rule:#d7dce4;--tile:#fff;--action:#095dbd;--accent:#eb5b00;--soft:#edf3fc}
-@media(prefers-color-scheme:dark){:root{--base:#141519;--ink:#f5f6f8;--muted:#bfc5d0;--rule:#373b44;--tile:#1e2026;--action:#80bbff;--accent:#ff8539;--soft:#202b3b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--base);font:17px/1.62 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:var(--action);text-underline-offset:.2em;text-decoration-thickness:1px}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--action);outline-offset:5px}
-main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,56px) 48px}
-.top{display:flex;justify-content:space-between;align-items:center;min-height:92px;gap:14px;border-bottom:1px solid var(--rule)}
-.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:690;letter-spacing:-.04em}
-img{display:block;border-radius:24%;box-shadow:0 3px 8px #0001}
-nav{display:flex;gap:15px;align-items:center;font-size:15px;font-weight:540}
-nav a{padding:12px 0}
-#en:target~main .zh,#zh-Hans:target~main .en,main .en{display:none}
-#en:target~main .en{display:block}
-nav [lang=zh-Hans],#en:target~main nav [lang=en]{text-decoration:none;color:var(--ink);font-weight:700}
-#en:target~main nav [lang=zh-Hans]{color:var(--action);text-decoration:underline;font-weight:540}
-header{padding:clamp(36px,6vw,68px) 0 32px}
-h1,h2,p{margin:0}
-h1{font-size:clamp(42px,7vw,70px);line-height:1.12;letter-spacing:-.045em;font-weight:710;text-wrap:balance}
-h1:after{content:"";display:inline-block;margin-left:.09em;width:.135em;height:.135em;border-radius:50%;background:var(--accent)}
-header p{margin:17px 0 0;color:var(--muted);font-size:clamp(18px,2.5vw,22px);line-height:1.55}
-small{font-size:14px;color:var(--muted);display:block;margin-top:13px}
-h2,summary{font-size:clamp(18px,2.2vw,21px);line-height:1.42;font-weight:650;letter-spacing:-.014em}
-section,aside{padding:27px 0;border-top:1px solid var(--rule)}
-section p,details p,aside p{color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
-details{border-top:1px solid var(--rule)}
-summary{cursor:pointer;display:flex;list-style:none;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--action);font-size:1.4em;line-height:1;font-weight:440}
-details[open] summary:after{content:"−"}
-details p{margin:0 0 28px;max-width:64ch}
-aside{margin:32px 0;padding:clamp(20px,4vw,32px);background:var(--tile);border-radius:24px;border:1px solid var(--rule)}
-address{font-style:normal;font-size:16px;color:var(--action);font-weight:620;margin-top:12px;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--rule);padding:24px 0;display:flex;justify-content:space-between;gap:12px;font-size:15px}
-.guide{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;gap:20px;padding:24px 29px;background:var(--soft);border-radius:22px}
-.math{font-size:clamp(18px,3vw,28px);font-weight:550;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.65;white-space:nowrap}
-b{color:var(--action);font-weight:630}
-.guide p{max-width:40ch;color:var(--muted);font-size:16px;line-height:1.5}
-@media(max-width:650px){.guide{align-items:start;flex-direction:column;padding:20px;gap:12px}.math{font-size:23px}.top{min-height:76px}.brand{font-size:18px;gap:8px}.brand img{width:34px;height:34px}nav{gap:12px;font-size:14px}body{font-size:16px}summary{gap:15px}footer{flex-wrap:wrap}}
-@media(max-width:350px){.brand img{display:none}.top{gap:7px}nav{gap:10px}}
-</style>
+<link rel="icon" href="Foldsum.svg">
+<script src="site.js"></script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div id="en"></div><div id="zh-Hans"></div>
-<main>
-<div class="top"><div class="brand"><img src="Foldsum.svg" alt="" width="42" height="42">Foldsum</div>
-<nav aria-label="语言 / Language"><a lang="zh-Hans" href="#zh-Hans">简体中文</a><a lang="en" href="#en">English</a></nav></div>
+<a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="nav-wrap wrap">
+    <a class="brand" href="index.html"><img src="Foldsum.svg" width="34" height="34" alt=""><span class="zh">合算</span><span class="en">Foldsum</span></a>
+    <nav id="nav-links" data-zh="主导航" data-en="Main">
+      <a href="index.html#paper"><span class="zh">活计算纸</span><span class="en">Live paper</span></a>
+      <a href="index.html#devices"><span class="zh">多端体验</span><span class="en">Devices</span></a>
+      <a href="index.html#excel">Excel</a>
+      <a href="index.html#materials"><span class="zh">材质</span><span class="en">Materials</span></a>
+      <a href="index.html#connect"><span class="zh">AI 接入</span><span class="en">AI &amp; Siri</span></a>
+      <a data-page="support" href="support.html"><span class="zh">支持</span><span class="en">Support</span></a>
+      <a data-page="privacy" href="privacy.html"><span class="zh">隐私</span><span class="en">Privacy</span></a>
+    </nav>
+    <div class="utilities">
+      <button id="language" data-zh="English" data-en="简体中文">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span class="zh" lang="en">EN</span><span class="en" lang="zh-Hans">中文</span>
+      </button>
+      <button id="store" aria-haspopup="dialog">App Store <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button id="menu" aria-expanded="false" aria-controls="nav-links" data-zh="导航菜单" data-en="Navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m5 9 7 7 7-7"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog id="availability" aria-labelledby="available-title">
+  <div>
+    <form method="dialog"><button data-zh="关闭" data-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <img src="Foldsum.svg" width="72" height="72" alt="">
+    <h2 id="available-title"><span class="zh">即将登陆 App Store</span><span class="en">Coming to the App Store</span></h2>
+    <p><span class="zh">上架后，在 App Store 搜索「合算」。一次购买，即可在 iPhone Duo、iPhone 和 iPad 上使用。</span><span class="en">Search for Foldsum at launch. One purchase covers iPhone Duo, iPhone and iPad.</span></p>
+    <a href="index.html#paper" class="text-link" onclick="this.closest('dialog').close()"><span class="zh">先试试活计算纸</span><span class="en">Try live paper</span> ↓</a>
+  </div>
+</dialog>
+<main class="document" id="main">
 <article class="zh" lang="zh-Hans"><header><h1>隐私政策</h1><p>一展一合，算清每一笔。<br>合算在本机完成计算。你选择何时导出，以及与谁分享。</p><small>适用于合算 iOS 版及小组件 · 2026 年 12 月 28 日更新</small></header>
 <section><h2>计算内容留在设备上</h2><p>合算无需账号。算式、结果、笔迹、模板和文件在本机处理。我们不设云端计算服务，不收集、出售或向广告商分享你的计算内容。美国 App Store 售价 $1.99，一次付费下载即可使用全部功能，无订阅。Apple 处理购买和重新下载，合算不接收你的支付信息。应用内没有广告、第三方统计工具或追踪 SDK。</p></section>
 <section><h2>语音与手写</h2><p>开启听写时，合算请求麦克风和语音识别权限。音频仅用于端侧转写，不保存录音，不上传音频或文字。系统缺少可用的本地语音资源时，可直接打字。设备支持时，本地语言模型可协助整理口述。Siri 是 Apple 提供的独立服务，适用系统隐私设置。确认后的算式及画布上的笔迹可随文档保存在本机。</p></section>

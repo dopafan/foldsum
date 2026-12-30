@@ -1,73 +1,320 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-page="home">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="合算 · 一展一合，算清每一笔。Foldsum · Fold. Unfold. Every step, clear.">
-<title>合算 · Foldsum</title>
-<link rel="icon" type="image/svg+xml" href="Foldsum.svg">
-<style>
-:root{color-scheme:light dark;--paper:#fafafc;--ink:#17171b;--soft:#54565f;--rule:#dbdce2;--accent:#bb4300;--dot:#ff5e00}
-@media(prefers-color-scheme:dark){:root{--paper:#141418;--ink:#f6f6f8;--soft:#bec0ca;--rule:#383940;--accent:#ff944e;--dot:#ff7828}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
-main{width:min(1040px,90%);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:56px 0 48px}
-header,footer{display:flex;align-items:center;justify-content:center}
-header{gap:16px}
-img{display:block;background:#f5f5f7;border-radius:23%;box-shadow:0 0 0 1px #18181f0a,0 4px 14px #1414180a}
-h1,h2,p{margin:0}
-h1{font-size:clamp(24px,3vw,30px);font-weight:670;letter-spacing:-.035em}
-h1 span:before{content:"";display:inline-block;width:.15em;height:.15em;vertical-align:.27em;background:var(--dot);border-radius:100%;margin:0 .42em}
-.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(48px,8vh,96px) 0}
-section{padding:0 clamp(24px,4.1vw,56px)}
-section+section{border-left:1px solid var(--rule)}
-h2{font-size:clamp(25px,3.08vw,36px);font-weight:660;line-height:1.32;letter-spacing:-.035em;text-wrap:balance}
-p{font-size:clamp(15px,1.64vw,18px);color:var(--soft);margin:12px 0 32px;line-height:1.5;text-wrap:balance}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:3px}
-nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:17px 0;font-weight:550}
-nav a:last-child{border-bottom:1px solid var(--rule)}
-nav a:after{content:"";border:solid var(--accent);border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(-45deg);margin-right:4px}
-footer a{color:var(--soft);font-size:16px;border-bottom:1px solid var(--rule);padding-bottom:2px;overflow-wrap:anywhere}
-a:hover{color:var(--accent)}
-@media(max-width:800px){
- main{width:min(460px,88%);padding:36px 0}
- img{width:58px;height:58px}
- .columns{grid-template-columns:1fr;margin:38px 0;gap:36px}
- section{padding:0}section+section{border:0}
- h2{font-size:clamp(24px,7vw,32px)}
- p{margin:7px 0 21px;font-size:clamp(14px,4vw,17px)}
- nav a{padding:13px 0;font-size:16px}
-}
-</style>
+<meta name="description" content="一展一合，算清每一笔。合算，让算式联动、倒推，与 Excel 双向往返。Fold. Unfold. Every step, clear. Live Calculation Paper for iPhone Duo, iPhone and iPad.">
+<title data-zh="合算 · 看得见来路的活计算纸" data-en="Foldsum · Live Calculation Paper">合算 · Foldsum</title>
+<link rel="icon" href="Foldsum.svg">
+<script src="site.js"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
+<script defer src="demo.js"></script>
 </head>
 <body>
-<main>
-<header>
-<img src="Foldsum.svg" width="72" height="72" alt="">
-<h1>合算<span lang="en">Foldsum</span></h1>
+<a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="nav-wrap wrap">
+    <a class="brand" href="#overview"><img src="Foldsum.svg" width="34" height="34" alt=""><span class="zh">合算</span><span class="en">Foldsum</span></a>
+    <nav id="nav-links" data-zh="主导航" data-en="Main">
+      <a href="#paper"><span class="zh">活计算纸</span><span class="en">Live paper</span></a>
+      <a href="#devices"><span class="zh">多端体验</span><span class="en">Devices</span></a>
+      <a href="#excel">Excel</a>
+      <a href="#materials"><span class="zh">材质</span><span class="en">Materials</span></a>
+      <a href="#connect"><span class="zh">AI 接入</span><span class="en">AI &amp; Siri</span></a>
+      <a data-page="support" href="support.html"><span class="zh">支持</span><span class="en">Support</span></a>
+      <a data-page="privacy" href="privacy.html"><span class="zh">隐私</span><span class="en">Privacy</span></a>
+    </nav>
+    <div class="utilities">
+      <button id="language" data-zh="English" data-en="简体中文">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span class="zh" lang="en">EN</span><span class="en" lang="zh-Hans">中文</span>
+      </button>
+      <button id="store" aria-haspopup="dialog">App Store <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button id="menu" aria-expanded="false" aria-controls="nav-links" data-zh="导航菜单" data-en="Navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m5 9 7 7 7-7"/></svg></button>
+    </div>
+  </div>
 </header>
-<div class="columns">
-<section>
-<h2>看得见来路的活计算纸</h2>
-<p>合算 · 一展一合，算清每一笔。</p>
-<nav aria-label="合算帮助">
-<a href="support.html">支持与常见问题</a>
-<a href="privacy.html">隐私政策</a>
-</nav>
-</section>
-<section lang="en">
-<h2>Live Calculation Paper</h2>
-<p>Foldsum · Fold. Unfold. Every step, clear.</p>
-<nav aria-label="Foldsum help">
-<a href="support.html#en">Support &amp; FAQ</a>
-<a href="privacy.html#en">Privacy Policy</a>
-</nav>
-</section>
-</div>
-<footer><a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a></footer>
+<dialog id="availability" aria-labelledby="available-title">
+  <div>
+    <form method="dialog"><button data-zh="关闭" data-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <img src="Foldsum.svg" width="72" height="72" alt="">
+    <h2 id="available-title"><span class="zh">即将登陆 App Store</span><span class="en">Coming to the App Store</span></h2>
+    <p><span class="zh">上架后，在 App Store 搜索「合算」。一次购买，即可在 iPhone Duo、iPhone 和 iPad 上使用。</span><span class="en">Search for Foldsum at launch. One purchase covers iPhone Duo, iPhone and iPad.</span></p>
+    <a href="#paper" class="text-link" onclick="this.closest('dialog').close()"><span class="zh">先试试活计算纸</span><span class="en">Try live paper</span> ↓</a>
+  </div>
+</dialog>
+<main id="main">
+  <section class="hero" id="overview">
+    <div class="fold" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <div class="identity">
+          <img src="Foldsum.svg" width="50" height="50" alt="">
+          <span class="zh">看得见来路的活计算纸</span><span class="en">Live Calculation Paper</span>
+        </div>
+        <h1><span class="zh">一展一合，<br>算清每一笔<span class="accent">。</span></span><span class="en">Fold. Unfold.<br> Every step, clear<span class="accent">.</span></span></h1>
+        <p class="tagline" lang="en">The calculator iPhone Duo and iPad deserve.</p>
+        <p class="benefits"><span class="zh">一次买断 · 零订阅 · 零广告 · 100% 离线</span><span class="en">Buy once. No subscriptions. No ads. 100% offline.</span></p>
+      </div>
+      <div class="showcase">
+        <div class="models" id="models" data-shape="open">
+          <div class="product-shadow"></div>
+          <img class="unfolded" data-art="hero" fetchpriority="high" width="1650" height="1180" alt="iPhone Duo" data-zh="iPhone Duo 展开后的合算画布、分账连线与悬浮键盘" data-en="Foldsum on an open iPhone Duo, with a linked bill and floating keypad">
+          <div class="bezel folded" aria-hidden="true"><img data-art="outer" alt="iPhone Duo" data-zh="合上时的外屏速算与键盘" data-en="Quick calculation and keypad on the cover display"></div>
+        </div>
+        <div class="switch shape-switch" role="group" data-zh="切换 iPhone Duo 形态" data-en="Change iPhone Duo position">
+          <button data-shape="closed" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 5h4"/></svg><span class="zh">合上外屏</span><span class="en">Folded</span></button>
+          <button data-shape="open" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="M12 4v16"/></svg><span class="zh">展开内屏</span><span class="en">Unfolded</span></button>
+        </div>
+      </div>
+      <div class="try-link"><a href="#paper" class="cta"><span class="zh">试试活计算纸</span><span class="en">Try live paper</span><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></div>
+    </div>
+  </section>
+
+  <section id="paper" class="band live">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow"><span class="zh">活计算纸</span><span class="en">Live Calculation Paper</span></p>
+          <h2><span class="zh">改一笔，<br>整张纸跟着算。</span><span class="en">One change.<br>Every step updates.</span></h2>
+        </div>
+        <p class="lead"><span class="zh">拼单买 8 箱，运费 48，6 个人平摊。试着把单价从 120 拖到 135，看看每人多付多少。再打开倒推，用每人的预算反算单价。</span><span class="en">Eight boxes. Shipping costs 48. Six people split the bill. Drag the price from 120 to 135 to see the difference. Then backsolve from a budget per person.</span></p>
+      </div>
+      <div class="playground" id="playground">
+        <div class="controls">
+          <div class="play-title"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M2 6.5 12 2l10 4.5v11L12 22 2 17.5zM2 6.5 12 11l10-4.5M12 11v11M7 4.25l10 4.5v5"/></svg><span class="zh">拼单分摊</span><span class="en">Group order</span></div>
+          <div class="actions">
+            <button id="reset" data-zh="恢复初始值" data-en="Reset example"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3.5 4v6H10M4 9a8.5 8.5 0 1 1 .4 7"/></svg></button>
+            <button id="reverse" role="switch" aria-checked="false"><span class="zh">倒推模式</span><span class="en">Backsolve</span><span class="track"></span></button>
+          </div>
+        </div>
+        <div class="canvas" id="canvas">
+          <svg class="wires" aria-hidden="true">
+            <path id="link"/><path id="flow"/><circle id="start" r="4"/><circle id="end" r="4"/>
+          </svg>
+          <div class="expression first">
+            <label><span><span class="zh">箱数</span><span class="en">Boxes</span></span><input id="qty" inputmode="numeric" maxlength="2" value="8" autocomplete="off"></label>
+            <span class="op">×</span>
+            <label><span><span class="zh">单价</span><span class="en">Price</span></span><input id="price" inputmode="decimal" value="120" maxlength="8" autocomplete="off"></label>
+            <span class="op">+</span>
+            <label><span><span class="zh">运费</span><span class="en">Shipping</span></span><input id="shipping" inputmode="decimal" value="48" maxlength="6" autocomplete="off"></label>
+            <span class="op">=</span>
+            <div class="term"><span><span class="zh">总价</span><span class="en">Total</span></span><output id="sum">1,008</output></div>
+          </div>
+          <div class="expression second">
+            <span class="reference" id="linked">1,008</span>
+            <span class="op">÷</span>
+            <label><span><span class="zh">人数</span><span class="en">People</span></span><input id="people" inputmode="numeric" value="6" maxlength="2" autocomplete="off"></label>
+            <span class="op">=</span>
+            <label><span><span class="zh">每人分摊</span><span class="en">Each</span></span><input id="share" inputmode="decimal" value="168" maxlength="9" autocomplete="off" readonly></label>
+          </div>
+        </div>
+        <div class="scrub">
+          <div class="slider-title"><label for="ruler" id="ruler-label"></label><output id="current" for="ruler"></output></div>
+          <div class="ruler"><input type="range" id="ruler" min="0" max="240" value="120" step="1"></div>
+          <div class="limits" aria-hidden="true"><span>0</span><span>120</span><span>240</span></div>
+          <p id="delta" aria-live="polite"></p>
+        </div>
+        <p class="hint" id="hint" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" class="band dark">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">iPhone Duo · iPhone · iPad</p>
+        <h2><span class="zh">换个角度，接着算。</span><span class="en">One canvas. Every angle.</span></h2>
+      </div>
+      <div class="device-options" role="group" data-zh="选择显示方式" data-en="Choose a display">
+        <button data-device="outer"><span class="zh">外屏</span><span class="en">Cover</span></button>
+        <button data-device="inner"><span class="zh">展开</span><span class="en">Open</span></button>
+        <button data-device="dual" aria-pressed="true"><span class="zh">90° 共享</span><span class="en">90° sharing</span></button>
+        <button data-device="phone">iPhone</button><button data-device="pad">iPad</button>
+      </div>
+      <div class="device-view" data-mode="dual">
+        <div class="screen-frame" id="screen"><img id="device-image" alt="" loading="lazy"></div>
+        <div class="split-screen" hidden>
+          <div class="invoice">
+            <span class="zh">拼单明细</span><span class="en">Order summary</span>
+            <div><span class="zh">8 箱</span><span class="en">8 boxes</span><strong>8 × 120</strong></div>
+            <div><span class="zh">运费</span><span class="en">Shipping</span><strong>48</strong></div>
+            <div><span class="zh">合计</span><span class="en">Total</span><strong>1,008</strong></div>
+          </div>
+          <img data-art="compact" data-zh="iPad 窄窗口中的拼单计算" data-en="An order in a compact Foldsum window" loading="lazy" alt="">
+        </div>
+      </div>
+      <button id="pad-toggle" hidden></button>
+      <div class="caption" aria-live="polite"><h3 id="device-title"></h3><p id="device-text"></p><small id="device-note"></small></div>
+    </div>
+  </section>
+
+  <section id="excel" class="band">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">Excel · .xlsx</p><h2><span class="zh">换成表格，<br>公式依然会算。</span><span class="en">Into Excel.<br>Formulas intact.</span></h2></div>
+        <p class="lead"><span class="zh">刚才的拼单，现在是一张工作表。点蓝色数字，看看它引用了哪些格子。合算还能把 Excel 里的算式连回画布。</span><span class="en">Here’s your order as a spreadsheet. Select a blue number to see its sources. In Foldsum, you can bring Excel formulas back onto the canvas, too.</span></p>
+      </div>
+      <div class="workbook">
+        <div class="workbar">
+          <strong><span class="zh">拼单</span><span class="en">Order</span>.xlsx</strong>
+          <div class="switch" role="group" data-zh="切换视图" data-en="Switch preview">
+            <button data-view="paper" aria-pressed="false"><span class="zh">活计算纸</span><span class="en">Paper</span></button>
+            <button data-view="sheet" aria-pressed="true"><span class="zh">电子表格</span><span class="en">Sheet</span></button>
+          </div>
+        </div>
+        <div class="sheet" id="sheet">
+          <div class="formula"><strong id="address">E2</strong><i>fx</i><output id="fx" aria-live="polite">=B2*C2+D2</output></div>
+          <table>
+            <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td id="A1"></td><td id="B1"></td><td id="C1"></td><td id="D1"></td><td id="E1"></td></tr>
+              <tr><th>2</th><td id="A2"></td><td id="B2"></td><td id="C2"></td><td id="D2"></td><td><button id="E2"></button></td></tr>
+              <tr><th>3</th><td id="A3"></td><td id="B3"></td><td></td><td></td><td><button id="E3"></button></td></tr>
+              <tr><th>4</th><td id="A4"></td><td></td><td></td><td></td><td><button id="E4"></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="sheet-paper" hidden>
+          <div><span id="paper-a"></span><svg viewBox="0 0 300 48" preserveAspectRatio="none"><path d="M260 0C260 34 30 14 30 48"/></svg><span id="paper-b"></span></div>
+          <a href="#paper"><span class="zh">返回画布修改</span><span class="en">Edit on the canvas</span> ↗</a>
+        </div>
+      </div>
+      <div class="sheet-bottom">
+        <p><span class="zh">普通工作簿读取首张表。支持常用运算和部分函数，复杂公式可能保留缓存值或略过。</span><span class="en">Foldsum reads the first sheet of a regular workbook. Common operations and selected functions are supported. Complex formulas may use cached values or be skipped.</span></p>
+        <button id="download" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="zh">下载这份 .xlsx</span><span class="en">Download this .xlsx</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="input" class="band soft">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">手写与语音</span><span class="en">Handwriting and voice</span></p>
+        <h2><span class="zh">写下来。或说出来。</span><span class="en">Write it. Or say it.</span></h2>
+      </div>
+      <div class="input-pair">
+        <article>
+          <h3><span class="zh">从笔尖到算式。</span><span class="en">From ink to math.</span></h3>
+          <p><span class="zh">用 Apple Pencil 或手指写下算式，转成可以改的数字。手画的圆、方框和箭头，也能自动规整。</span><span class="en">Write with Apple Pencil or a fingertip. Turn handwriting into editable math and tidy up circles, boxes and arrows.</span></p>
+          <div class="ink-art"><img src="assets/ink.webp" alt="12 × 6 = 72" loading="lazy"></div>
+        </article>
+        <article class="speech">
+          <h3><span class="zh">一句话，分两步算。</span><span class="en">One sentence. Two steps.</span></h3>
+          <p><span class="zh">“8 箱，每箱 120，加运费 48，6 个人平摊。” 先核对解析出的步骤，再放到画布上。</span><span class="en">“Eight boxes at 120 each, plus 48 shipping, split six ways.” Check the steps before adding them to your canvas.</span></p>
+          <div class="speech-art">
+            <div class="wave" aria-hidden="true"></div>
+            <p>8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = <strong>168</strong></p>
+          </div>
+        </article>
+      </div>
+      <small class="fineprint"><span class="zh">应用内听写使用 iPhone 端侧智能，100% 在本机处理，无需联网，不上传任何音频。需授予系统权限并安装可用的本地语音资源，也可直接键入。</span><span class="en">In-app dictation uses on-device intelligence on iPhone. It runs entirely offline and never uploads audio. System permissions and local speech resources are required. You can also type.</span></small>
+    </div>
+  </section>
+
+  <section id="materials" class="band dark">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow"><span class="zh">3D 材质与原创声景</span><span class="en">3D materials and original sounds</span></p>
+        <h2><span class="zh">听听数字的质感。</span><span class="en">Hear how a number feels.</span></h2>
+      </div>
+      <div class="exhibit">
+        <div class="plinth"><img id="sculpture" src="assets/fur.webp" loading="lazy" alt="168"></div>
+        <div class="spec">
+          <div aria-live="polite"><p id="spec-index">01 / 06</p><h3 id="spec-name"></h3><p id="spec-info"></p></div>
+          <button id="listen" class="pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 9v6"/></svg>
+            <span class="zh">试听音效</span><span class="en">Play sound</span>
+          </button>
+          <audio id="sample" preload="none"></audio>
+          <small id="sound-error" role="status"></small>
+        </div>
+      </div>
+      <div class="swatches" role="group" data-zh="选择立体材质" data-en="Choose a material"></div>
+    </div>
+  </section>
+
+  <section class="band soft" id="features">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow"><span class="zh">纸上的小工具</span><span class="en">On the canvas</span></p>
+        <h2><span class="zh">再多想一步。</span><span class="en">A few extra touches.</span></h2>
+      </div>
+      <div class="bento">
+        <article class="templates">
+          <h3><span class="zh">7 套活场景模板。</span><span class="en">7 live templates.</span></h3>
+          <p><span class="zh">算聚餐分账、价税折扣、加权平均、毛利与盈亏平衡，解多元一次方程组。也能画出复利曲线，比较房贷提前还款方案。</span><span class="en">Split a bill, work out tax and discounts, find a weighted average, check margins and break-even, or solve linear systems. Trace compound growth and compare early mortgage payments.</span></p>
+          <div class="chart" aria-hidden="true">
+            <svg viewBox="0 0 600 140" preserveAspectRatio="none">
+              <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#0071e3" stop-opacity=".14"/><stop offset="1" stop-color="#0071e3" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 131 Q360 120 600 9V140H0Z" fill="url(#fade)"/>
+              <path d="M0 131 600 80" stroke="#aaa" stroke-dasharray="4 6"/>
+              <path d="M0 131 Q360 120 600 9" stroke="#0071e3" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+        </article>
+        <article class="labels">
+          <h3><span class="zh">给每个数取个名。</span><span class="en">Label every number.</span></h3>
+          <p><span class="zh">把标签贴到单个数字上。拖动动态刻度尺，看清差额和比例再决定。</span><span class="en">Pin a label to a single value. Move the ruler to preview the difference and percentage before committing.</span></p>
+          <div class="mini-price" aria-hidden="true"><span class="zh">单价</span><span class="en">Price</span><strong>135</strong><b>+12.5%</b></div>
+          <div class="mini-ruler"></div>
+        </article>
+        <article class="piano">
+          <h3><span class="zh">会弹琴的计算器。</span><span class="en">A piano in your pocket.</span></h3>
+          <p><span class="zh">切到弹琴模式，数字键就变成琴键。试试 AR-7778 的复古音色。</span><span class="en">Open piano mode to turn number keys into notes. Try the vintage AR-7778 sound.</span></p>
+          <div class="keys" aria-hidden="true"><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd></div>
+        </article>
+        <article class="undo">
+          <h3><span class="zh">三种清除，一步撤销。</span><span class="en">Three ways to clear. One to undo.</span></h3>
+          <p><span class="zh">⌫ 退一位，AC 清当前输入，清空画布移走整页。误清了整张纸，撤销一次就能找回。</span><span class="en">⌫ removes one digit. AC clears the entry. Clear Canvas wipes the page. A single undo brings it back.</span></p>
+          <div class="keys" aria-hidden="true"><kbd>⌫</kbd><kbd>AC</kbd><kbd><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></kbd><span>→</span><kbd><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg></kbd></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect" class="band">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow"><span class="zh">AI 与快捷指令</span><span class="en">AI and Shortcuts</span></p><h2><span class="zh">把对话变成算式。</span><span class="en">From chat to canvas.</span></h2></div>
+        <p class="lead"><span class="zh">让 AI 整理步骤，交给合算在本机运算。也可以直接用 Siri 和快捷指令，调起 11 项 App Intents 动作。</span><span class="en">Ask AI to lay out the steps. Foldsum does the math on your device. Or put 11 App Intents to work with Siri and Shortcuts.</span></p>
+      </div>
+      <div class="terminal">
+        <div class="terminal-head">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m4 6 6 6-6 6m9 0h7"/></svg>foldsum://import</div>
+          <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M6 16H5a2 2 0 0 1-2-2V5q0-2 2-2h9q2 0 2 2v1"/></svg><span id="copy-text" aria-live="polite"></span></button>
+        </div>
+        <div class="snippet">
+          <div class="code-preview"><code id="steps"></code></div>
+          <code id="uri"></code>
+        </div>
+        <div class="terminal-bottom">
+          <span class="zh">#1 引用上一行的总价。复制链接，在装有合算的设备上打开。</span><span class="en">#1 references the first total. Copy the link and open it on a device with Foldsum installed.</span>
+          <a id="intents" href="support.html#ai-zh-Hans"><span class="zh">查看 11 项动作</span><span class="en">View all 11 actions</span> ↗</a>
+        </div>
+      </div>
+      <div class="resources">
+        <a href="ai-skill/foldsum/SKILL.md" download>SKILL.md ↓</a>
+        <a href="ai-skill/合算_AI与快捷指令接入指南_CN.md" lang="zh-Hans">中文接入指南 ↗</a>
+        <a href="ai-skill/Foldsum_AI_and_Shortcuts_Guide_EN.md" lang="en">English guide ↗</a>
+      </div>
+      <small class="fineprint"><span class="zh">链接包含原始步骤。交给外部助手前，请隐去敏感信息。外部助手和 Siri 适用各自的隐私设置。</span><span class="en">Links contain the original steps. Remove sensitive details before using external assistants. Other assistants and Siri have their own privacy settings.</span></small>
+    </div>
+  </section>
+  <section class="privacy center soft">
+    <div class="wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+      <h2><span class="zh">计算，留在你的设备上。</span><span class="en">Your calculations stay with you.</span></h2>
+      <p><span class="zh">无需账号，没有追踪。分享哪一笔，交给谁，由你决定。</span><span class="en">No account. No tracking. You choose what to share and with whom.</span></p>
+      <a class="text-link" href="privacy.html"><span class="zh">阅读隐私政策</span><span class="en">Read the privacy policy</span> ↗</a>
+    </div>
+  </section>
 </main>
+<footer class="site-footer"><div class="wrap">
+  <a class="signature" href="#overview"><img src="Foldsum.svg" alt="" width="34" height="34">合算 · Foldsum</a>
+  <a href="support.html"><span class="zh">使用支持</span><span class="en">Support</span></a>
+  <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy</span></a>
+  <a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a>
+</div></footer>
 </body>
 </html>

@@ -28,7 +28,7 @@ Each: #3/6
 
 **说一句话。** 唤醒 Siri，说「用合算算一下」，等它追问再说「10 个人分 20 个西瓜」。应当是每人 2 个。只想打字时，[把同一句话交给合算](foldsum://voice?text=10%E4%B8%AA%E4%BA%BA%E5%88%8620%E4%B8%AA%E8%A5%BF%E7%93%9C)。在应用里听写需要麦克风与语音识别权限，以及可用的离线语言资源。
 
-**把动作放到操作按钮。** 在「快捷指令」里点「＋」，搜索「合算」，添加「打开合算」，把「工作模式」设为「语音算账」，命名为「口述一笔」。想直接手写，可另存一条，工作模式选「手写」，命名为「手写一笔」。在支持操作按钮的 iPhone 上进入「设置 → 操作按钮」，滑到「快捷指令」，选中其中一条。长按按钮运行。参见 Apple 的[操作按钮设置](https://support.apple.com/guide/shortcuts/run-shortcuts-with-the-action-button-apdfea15680b/ios)。
+**把动作放到操作按钮。** 在「快捷指令」里点「＋」，搜索「合算」，添加「打开合算」，把「工作模式」设为「语音算账」，命名为「口述一笔」。想直接手写，可另存一条，工作模式选「手写」，命名为「手写一笔」。在支持操作按钮的 iPhone 上进入「设置 → 操作按钮」，滑到「快捷指令」，选中其中一条。长按按钮运行。参见 Apple 的[操作按钮设置](https://support.apple.com/guide/shortcuts/apdfea15680b/ios)。
 
 **留下一笔可复核的账。** 新建「晚餐记账」，依次加入「询问输入」（文本）、「多步计算」和「追加到备忘录」。把第一步的文本插入第二步的「算式或口述内容」，关闭「包含步骤」以便只取数值，保留「打开新算本」。在第三步选择自己的一份备忘录，插入「当前日期」、原始输入和第二步的「结果」，再运行。输入「八份一百二，加四十八运费，六人平分」时，先看画布的人均结果 168，再核对备忘录里的记录。写入由最后一步完成，只想做计算时省去这一步。
 
@@ -163,7 +163,7 @@ Margin: (#1-#2)/#1
 
 - **ChatGPT / 自定义 GPT**　有技能选择器时启用已安装的 `foldsum`。[创建自定义 GPT](https://help.openai.com/en/articles/8554397-creating-and-editing-gpts) 时，将规范附在「知识」中，在「指令」里明确要求「按附件校验行引用和编码，先展示步骤与预期结果，再给链接」。用分账示例预览。
 - **Claude**　把含 `SKILL.md` 的 `foldsum` 文件夹压缩成 ZIP，在支持[自定义技能](https://support.claude.com/en/articles/12512180-use-skills-in-claude)的界面上传并启用。若只有对话附件入口，可直接附上文件。
-- **Codex / OpenClaw**　[Codex](https://learn.chatgpt.com/docs/build-skills) 项目内复制到 `.agents/skills/foldsum/SKILL.md`。[OpenClaw](https://docs.openclaw.ai/tools/skills) 工作区内复制到 `skills/foldsum/SKILL.md`。在新会话明确指定 `foldsum`，用六人分账核对生成的四行。
-- **MCP / 自动化**　规范可作为上下文。若使用自己的 [MCP 服务](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts)，可自行提供一个只拼接链接的工具，例如 `build_foldsum_link`。按上表限制路径和字段，先校验，再返回步骤、预期值和 URL。由用户在设备上确认打开。合算无需部署 MCP 服务，规范本身也不会启动服务。
+- **Codex / OpenClaw**　[Codex](https://developers.openai.com/codex/skills/) 项目内复制到 `.agents/skills/foldsum/SKILL.md`。[OpenClaw](https://docs.openclaw.ai/tools/skills) 工作区内复制到 `skills/foldsum/SKILL.md`。在新会话明确指定 `foldsum`，用六人分账核对生成的四行。
+- **MCP / 自动化**　规范可作为上下文。若使用自己的 [MCP 服务](https://modelcontextprotocol.io/docs/learn/server-concepts)，可自行提供一个只拼接链接的工具，例如 `build_foldsum_link`。按上表限制路径和字段，先校验，再返回步骤、预期值和 URL。由用户在设备上确认打开。合算无需部署 MCP 服务，规范本身也不会启动服务。
 
 助手输出长链接时，先解码一次，对照原始步骤。若出现 `%2523`、行号丢失或内容被截断，请从原始步骤重新生成，较长模型可直接使用工作簿。反馈请发至 [foldsum0705@icloud.com](mailto:foldsum0705@icloud.com)，用虚构数据复现即可。

@@ -1,75 +1,50 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-page="support">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="合算使用帮助、AI 与快捷指令开放协议。Foldsum support, App Intents, Siri, URL schemes, SKILL.md and Excel workflows.">
 <title>合算支持 · Foldsum Support</title>
-<link rel="icon" type="image/svg+xml" href="Foldsum.svg">
-<style>
-:root{color-scheme:light dark;--base:#f6f7f9;--ink:#181b22;--muted:#525965;--rule:#d7dce4;--tile:#fff;--action:#095dbd;--accent:#eb5b00;--soft:#edf3fc}
-@media(prefers-color-scheme:dark){:root{--base:#141519;--ink:#f5f6f8;--muted:#bfc5d0;--rule:#373b44;--tile:#1e2026;--action:#80bbff;--accent:#ff8539;--soft:#202b3b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--base);font:17px/1.62 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:var(--action);text-underline-offset:.2em;text-decoration-thickness:1px}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--action);outline-offset:5px}
-main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,56px) 48px}
-.top{display:flex;justify-content:space-between;align-items:center;min-height:92px;gap:14px;border-bottom:1px solid var(--rule)}
-.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:690;letter-spacing:-.04em}
-img{display:block;border-radius:24%;box-shadow:0 3px 8px #0001}
-nav{display:flex;gap:15px;align-items:center;font-size:15px;font-weight:540}
-nav a{padding:12px 0}
-#en:target~main .zh,#zh-Hans:target~main .en,main .en{display:none}
-#en:target~main .en{display:block}
-nav [lang=zh-Hans],#en:target~main nav [lang=en]{text-decoration:none;color:var(--ink);font-weight:700}
-#en:target~main nav [lang=zh-Hans]{color:var(--action);text-decoration:underline;font-weight:540}
-header{padding:clamp(36px,6vw,68px) 0 32px}
-h1,h2,p{margin:0}
-h1{font-size:clamp(42px,7vw,70px);line-height:1.12;letter-spacing:-.045em;font-weight:710;text-wrap:balance}
-h1:after{content:"";display:inline-block;margin-left:.09em;width:.135em;height:.135em;border-radius:50%;background:var(--accent)}
-header p{margin:17px 0 0;color:var(--muted);font-size:clamp(18px,2.5vw,22px);line-height:1.55}
-small{font-size:14px;color:var(--muted);display:block;margin-top:13px}
-h2,summary{font-size:clamp(18px,2.2vw,21px);line-height:1.42;font-weight:650;letter-spacing:-.014em}
-section,aside{padding:27px 0;border-top:1px solid var(--rule)}
-section p,details p,aside p{color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
-details{border-top:1px solid var(--rule)}
-summary{cursor:pointer;display:flex;list-style:none;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--action);font-size:1.4em;line-height:1;font-weight:440}
-details[open] summary:after{content:"−"}
-details p{margin:0 0 28px;max-width:64ch}
-aside{margin:32px 0;padding:clamp(20px,4vw,32px);background:var(--tile);border-radius:24px;border:1px solid var(--rule)}
-address{font-style:normal;font-size:16px;color:var(--action);font-weight:620;margin-top:12px;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--rule);padding:24px 0;display:flex;justify-content:space-between;gap:12px;font-size:15px}
-.guide{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;gap:20px;padding:24px 29px;background:var(--soft);border-radius:22px}
-.math{font-size:clamp(18px,3vw,28px);font-weight:550;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.65;white-space:nowrap}
-b{color:var(--action);font-weight:630}
-.guide p{max-width:40ch;color:var(--muted);font-size:16px;line-height:1.5}
-@media(max-width:650px){.guide{align-items:start;flex-direction:column;padding:20px;gap:12px}.math{font-size:23px}.top{min-height:76px}.brand{font-size:18px;gap:8px}.brand img{width:34px;height:34px}nav{gap:12px;font-size:14px}body{font-size:16px}summary{gap:15px}footer{flex-wrap:wrap}}
-@media(max-width:350px){.brand img{display:none}.top{gap:7px}nav{gap:10px}}
-.protocol{overflow-wrap:anywhere}
-.protocol code{font:normal .91em/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
-.protocol dl,.protocol ul{display:grid;gap:10px 22px;padding:20px 24px;margin:17px 0;background:var(--soft);border-radius:22px;color:var(--muted)}
-.protocol dl{grid-template-columns:max-content 1fr}
-.protocol dt,.protocol dd{margin:0}
-.protocol details{border:0}
-.protocol summary{padding:16px 0 0;font-size:1em;color:var(--action);font-weight:620}
-.protocol ul{list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
-.protocol li{font-size:16px}.protocol li code{color:var(--muted);font-size:14px}
-.protocol .resources{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;font-weight:600}
-main:has(#ai-en:target) .zh{display:none}
-main:has(#ai-en:target) .en{display:block}
-main:has(#ai-en:target) nav [lang=en]{text-decoration:none;color:var(--ink);font-weight:700}
-main:has(#ai-en:target) nav [lang=zh-Hans]{color:var(--action);text-decoration:underline;font-weight:540}
-@media(max-width:650px){.protocol dl,.protocol ul{grid-template-columns:1fr;padding:18px 20px;gap:7px}.protocol dd+dt{margin-top:5px}.protocol dd{font-size:15px}}
-</style>
+<link rel="icon" href="Foldsum.svg">
+<script src="site.js"></script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div id="en"></div><div id="zh-Hans"></div>
-<main>
-<div class="top"><div class="brand"><img src="Foldsum.svg" alt="" width="42" height="42">Foldsum</div>
-<nav aria-label="语言 / Language"><a lang="zh-Hans" href="#zh-Hans">简体中文</a><a lang="en" href="#en">English</a></nav></div>
+<a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="nav-wrap wrap">
+    <a class="brand" href="index.html"><img src="Foldsum.svg" width="34" height="34" alt=""><span class="zh">合算</span><span class="en">Foldsum</span></a>
+    <nav id="nav-links" data-zh="主导航" data-en="Main">
+      <a href="index.html#paper"><span class="zh">活计算纸</span><span class="en">Live paper</span></a>
+      <a href="index.html#devices"><span class="zh">多端体验</span><span class="en">Devices</span></a>
+      <a href="index.html#excel">Excel</a>
+      <a href="index.html#materials"><span class="zh">材质</span><span class="en">Materials</span></a>
+      <a href="index.html#connect"><span class="zh">AI 接入</span><span class="en">AI &amp; Siri</span></a>
+      <a data-page="support" href="support.html"><span class="zh">支持</span><span class="en">Support</span></a>
+      <a data-page="privacy" href="privacy.html"><span class="zh">隐私</span><span class="en">Privacy</span></a>
+    </nav>
+    <div class="utilities">
+      <button id="language" data-zh="English" data-en="简体中文">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span class="zh" lang="en">EN</span><span class="en" lang="zh-Hans">中文</span>
+      </button>
+      <button id="store" aria-haspopup="dialog">App Store <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button id="menu" aria-expanded="false" aria-controls="nav-links" data-zh="导航菜单" data-en="Navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m5 9 7 7 7-7"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog id="availability" aria-labelledby="available-title">
+  <div>
+    <form method="dialog"><button data-zh="关闭" data-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <img src="Foldsum.svg" width="72" height="72" alt="">
+    <h2 id="available-title"><span class="zh">即将登陆 App Store</span><span class="en">Coming to the App Store</span></h2>
+    <p><span class="zh">上架后，在 App Store 搜索「合算」。一次购买，即可在 iPhone Duo、iPhone 和 iPad 上使用。</span><span class="en">Search for Foldsum at launch. One purchase covers iPhone Duo, iPhone and iPad.</span></p>
+    <a href="index.html#paper" class="text-link" onclick="this.closest('dialog').close()"><span class="zh">先试试活计算纸</span><span class="en">Try live paper</span> ↓</a>
+  </div>
+</dialog>
+<main class="document" id="main">
 <article class="zh" lang="zh-Hans"><header><h1>合算支持</h1><p>一展一合，算清每一笔。<br>看得见来路的活计算纸。<br>App Store 搜索「合算」下载</p></header>
 <div class="guide"><div class="math">8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = 168</div><p>试试六人拼单。将第一行的总价关联到下一行，再改单价，每个人的新份额就算好了。</p></div><details open><summary>为什么出现了虚线？</summary><p>你输入的数值与前一步的结果相同。点“关联”确认引用，虚线会变成实线，前面的数值变化时，后面的算式会重算。如果只是碰巧相同，继续独立输入即可。</p></details>
 <details><summary>如何比较试算前后的数值？</summary><p>点四格图标，打开“演示场景”中的“改价试算”。拖动刻度尺，查看读数区的原值、差额和比例。点“取消”返回原值，点“应用”保留修改。</p></details>

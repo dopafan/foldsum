@@ -28,13 +28,27 @@ A successful `import`, `solve` or `voice?text=` link creates and opens a new sav
 
 Use lowercase `foldsum://` and the route as the **host**. Use one copy of each query key. Encode each raw value as UTF-8 bytes, leaving only ASCII letters, digits and `-._~` unescaped. Join the encoded fields with literal `=` and `&`. Use `%20` for a space, `%0A` for LF, `%23` for `#`, `%2B` for `+`, `%2F` for `/`, `%2A` for `*`, `%5E` for `^`, `%3F` for `?`, `%25` for `%`, `%26` for `&`, `%3D` for `=` and `%3A` for `:`. A raw `#` starts a fragment. Never percent-encode the assembled URL, insert a line break inside it or use form-style `+` for space.
 
+```python
+from base64 import urlsafe_b64encode
+from json import dumps
+from urllib.parse import quote, urlencode
+
+def link(host, **fields):
+    query = urlencode(fields, quote_via=quote, safe="", encoding="utf-8")
+    return "foldsum://" + host + "?" + query
+
+def import_payload(document):
+    raw = dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return link("import", payload=urlsafe_b64encode(raw).decode("ascii").rstrip("="))
+```
+
 ### Linked rows
 
 `foldsum://import?title=...&steps=...`
 
 Send one expression per row. An optional label ends at the first `:` or `：`. Join rows with a real LF before encoding. The parser also accepts ASCII and full-width semicolons as separators. Do not add a trailing delimiter. Omit bullets, row numbers, blank lines, thousands separators, currency symbols and units from the expressions. Put units in labels. Write base-10 numbers with a decimal point, explicit operators `+ - * /` and parentheses. The parser also accepts `× ÷ −` and postfix `%`. Keep a number token within 128 bytes and 38 digits after leading zeros, with no trailing decimal point or scientific notation. For an integer power use `^` with an exponent from 0 through 100. For example, write six percent as `0.06`.
 
-Rows count from 1. `#1` is the first row’s result and `#2` is the second. `@1` and `$1` are aliases for row 1. Generate `#` references consistently and only point backward. A repeated literal is a separate input. Reject missing, circular and forward references, division by zero and ambiguous units. Use a real line feed between rows so that each break becomes %0A in the URL. A literal backslash followed by the letter n would produce %5Cn.
+Rows count from 1. `#1` is the first row’s result and `#2` is the second. `@1` and `$1` are aliases for row 1. Generate `#` references consistently and only point backward. A repeated literal is a separate input. Reject missing, circular and forward references, division by zero and ambiguous units. In Python pass `steps="\n".join(rows)` so the URL contains `%0A`, never `%5Cn`.
 
 ### Structured import
 
@@ -232,7 +246,3 @@ Apply 5% off the first 1,000 and 10% off the remaining 500. Keep the two tiers s
 Send `10个人分20个西瓜`. Identify 20 watermelons as the quantity and 10 people as the divisor. Confirm `20 ÷ 10 ＝ 2` watermelons per person.
 
 [Open the text request](foldsum://voice?text=10%E4%B8%AA%E4%BA%BA%E5%88%8620%E4%B8%AA%E8%A5%BF%E7%93%9C)
-
-## Foldsum support
-
-[foldsum0705@icloud.com](mailto:foldsum0705@icloud.com)
