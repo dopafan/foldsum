@@ -47,6 +47,10 @@ h1{font-size:min(5.85vw,79px);line-height:1.14;margin-left:-.045em;letter-spacin
 .lead{width:39%;max-width:450px;margin-bottom:3px}
 .center{text-align:center}
 h3{font-size:31px;line-height:1.2;letter-spacing:-.035em;font-weight:640}
+:lang(zh) :is(.input-pair,.bento) h3{text-wrap:balance;line-height:1.23;letter-spacing:-.027em}
+#input h2 .zh{display:inline-block;font-size:min(1em,10.5vw);letter-spacing:-.036em;line-height:1.18;white-space:nowrap}
+#input h2 .en{display:inline-block;text-wrap:balance}
+
 #paper .section-heading{margin-bottom:36px}
 .playground,.workbook{overflow:hidden;border-radius:32px;background:white;box-shadow:0 20px 70px #0a13310c,0 3px 10px #0a133105;border:1px solid #00000013}
 .controls,.workbar,.actions,.play-title,.slider-title,.sheet-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -102,8 +106,9 @@ h3{font-size:31px;line-height:1.2;letter-spacing:-.035em;font-weight:640}
 .device-layer{height:clamp(380px,46vw,535px);display:grid;place-items:center}
 .screen-frame,.split-screen{border-radius:6%/8%;height:100%;max-width:100%;max-height:100%;overflow:hidden;aspect-ratio:1320/929}
 .device-layer{grid-template:100% / 100%}
-.device-layer[data-mode=dual] .screen-frame{height:auto;width:min(100%,942px);border-radius:24px;padding:0;aspect-ratio:1360/766}
-.device-layer[data-mode=dual] img{border:none}
+.device-layer[data-mode=dual] .screen-frame{height:auto;width:min(100%,1123px);border-radius:0;padding:0;aspect-ratio:1680/800;background:none;box-shadow:none}
+.device-layer[data-mode=dual] img{border:none;object-fit:contain}
+.device-layer figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .device-layer[data-mode=outer] .screen-frame{border-radius:11%/7.5%;aspect-ratio:748/1089}
 .device-layer[data-mode=phone] .screen-frame{border-radius:16%/7.35%;aspect-ratio:525/1140}
 .device-layer[data-mode=pad] .screen-frame{aspect-ratio:4/3}
@@ -259,7 +264,14 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
   .slider-title output{font-size:21px}
   .device-options button{font-size:15px;padding:0 15px}
   .device-layer:not([data-mode=phone],[data-mode=outer]){height:auto;grid-template: auto / 100%}
-  .device-layer[data-mode=dual] .screen-frame{width:100%;height:auto}
+  .device-layer[data-mode=dual] .screen-frame{width:100%;height:auto;aspect-ratio:auto}
+  /* Reflow the artwork's footnote as live text below both intact displays. */
+  .device-layer[data-mode=dual] img{height:auto;aspect-ratio:1680/724;object-fit:cover;object-position:top}
+  .device-layer figcaption{position:static;clip-path:none;width:auto;height:auto;color:var(--sub);text-align:center;text-wrap:balance;font-size:12px;line-height:1.5;margin:16px auto 0}
+  .dual-math{display:flex;align-items:center;justify-content:center;gap:1em;color:#eeeef0;font-size:clamp(15px,4.3vw,21px);font-weight:510;letter-spacing:-.025em;margin-bottom:13px}
+  .dual-math span+span{padding-left:1em;border-left:1px solid #424247}
+  .dual-math b{color:var(--accent)}
+  .dual-math em{color:#69b5ff;font-style:normal}
   .device-layer[data-mode=inner] .screen-frame,.device-layer[data-mode=pad] .screen-frame,.split-screen{height:auto;width:90%}
   .device-layer[data-mode=compact] .split-screen img{height:auto;max-width:27%}
   .bento h3,.input-pair h3{font-size:26px}
@@ -318,7 +330,6 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
   .hint{font-size:12px;padding:6px 14px 20px;margin:0}
   .device-options{width:100%;margin:27px 0;gap:0;justify-content:space-between}
   .device-options button{padding:0 6px;font-size:14px;min-height:44px}
-  .device-layer[data-mode=dual] .screen-frame{border-radius:12px}
   .device-layer[data-mode=inner] .screen-frame,.device-layer[data-mode=pad] .screen-frame,.split-screen{width:99%}
   .device-layer[data-mode=pad] .screen-frame img{border-width:7px}
   .split-screen{border-width:5px;padding:0;gap:3px}

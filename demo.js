@@ -334,11 +334,11 @@
   let device='dual', compact=true;
   function showDevice(animate=true) {
     const options={
-      outer:[t('合上，随手记一笔。','Folded for quick math.'),t('在 iPhone Duo 外屏敲下数字，刚算的结果就在键盘上方。','On the cover display, your latest result sits just above the keys.')],
-      inner:[t('展开，连起每一步。','Open for the whole picture.'),t('展开 iPhone Duo，刚才的算式还在。把悬浮键盘挪到一旁，留出空间整理连线。','Unfold iPhone Duo and pick up where you left off. Move the floating keypad to make room for linked calculations.')],
-      dual:[t('90°，面对面一起看。','At 90°, share the other side.'),t('你在内屏改账，对面的人在外屏只读核对。','Edit the bill on the inside while someone across the table follows a read-only view on the cover display.'),t('双屏示意。外屏同步需相机权限，不保存或上传画面。','Device visualization. Sharing requires camera permission. No frames are saved or uploaded.')],
-      phone:[t('iPhone，竖着也好算。','Made for portrait on iPhone.'),t('从键盘往上看，单价、总价和每人的份额，来龙去脉都清楚。','Above the keypad, follow the unit price through the total to each person’s share.')],
-      pad:[t('iPad，并排核对。','Side by side on iPad.'),t('一边读清单，一边算分摊。需要更多空间时，切回整张画布。','Keep the order beside the split, or expand the canvas when you need more room.'),t('分屏为布局示意，采用合算限宽窗口画面。','Split layout illustrated with a compact Foldsum window.')]
+      outer:[t('合上，随手记一笔','Folded for quick math.'),t('在 iPhone Duo 外屏敲下数字，刚算的结果就在键盘上方。','On the cover display, your latest result sits just above the keys.')],
+      inner:[t('展开，连起每一步','Open for the whole picture.'),t('展开 iPhone Duo，刚才的算式还在。把悬浮键盘挪到一旁，留出空间整理连线。','Unfold iPhone Duo and pick up where you left off. Move the floating keypad to make room for linked calculations.')],
+      dual:[t('90°，面对面一起看','At 90°, share the other side.'),t('你在内屏改账，对面的人在外屏只读核对。','Edit the bill on the inside while someone across the table follows a read-only view on the cover display.'),t('两侧视角并排示意。开启外屏同步需相机权限。','Both views shown side by side. Sharing requires camera permission.')],
+      phone:[t('iPhone，竖着也好算','Made for portrait on iPhone.'),t('从键盘往上看，单价、总价和每人的份额，来龙去脉都清楚。','Above the keypad, follow the unit price through the total to each person’s share.')],
+      pad:[t('iPad，并排核对','Side by side on iPad.'),t('一边读清单，一边算分摊。需要更多空间时，切回整张画布。','Keep the order beside the split, or expand the canvas when you need more room.'),t('分屏为布局示意，采用合算限宽窗口画面。','Split layout illustrated with a compact Foldsum window.')]
     };
     const mode=device==='pad'&&compact?'compact':device;
     setPressed('[data-device]','device',device);
@@ -363,7 +363,7 @@
     $('#device-image')?.removeAttribute('id');
     const image=next.querySelector('img');
     image.id='device-image';
-    image.alt=options[device][0];
+    image.alt=device==='dual' ? t('内屏将六人拼餐倒推至每人 27，外屏同步显示总额 162 和每人应付 27。','The inside display solves for $27 per person. The read-only cover shows a total of $162 split six ways.') : options[device][0];
     $('#device-title').textContent=options[device][0];
     $('#device-text').textContent=options[device][1];
     $('#device-note').textContent=(!compact&&device==='pad')?'':options[device][2]||'';
