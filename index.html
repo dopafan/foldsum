@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="合算 · 一展一合，算清每一笔。Foldsum · Fold. Unfold. Every step, clear.">
+<title>合算 · Foldsum</title>
+<link rel="icon" type="image/svg+xml" href="Foldsum.svg">
+<style>
+:root{color-scheme:light dark;--paper:#fafafc;--ink:#17171b;--soft:#54565f;--rule:#dbdce2;--accent:#bb4300;--dot:#ff5e00}
+@media(prefers-color-scheme:dark){:root{--paper:#141418;--ink:#f6f6f8;--soft:#bec0ca;--rule:#383940;--accent:#ff944e;--dot:#ff7828}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1040px,90%);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:56px 0 48px}
+header,footer{display:flex;align-items:center;justify-content:center}
+header{gap:16px}
+img{display:block;background:#f5f5f7;border-radius:23%;box-shadow:0 0 0 1px #18181f0a,0 4px 14px #1414180a}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,30px);font-weight:670;letter-spacing:-.035em}
+h1 span:before{content:"";display:inline-block;width:.15em;height:.15em;vertical-align:.27em;background:var(--dot);border-radius:100%;margin:0 .42em}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(48px,8vh,96px) 0}
+section{padding:0 clamp(24px,4.1vw,56px)}
+section+section{border-left:1px solid var(--rule)}
+h2{font-size:clamp(25px,3.08vw,36px);font-weight:660;line-height:1.32;letter-spacing:-.035em;text-wrap:balance}
+p{font-size:clamp(15px,1.64vw,18px);color:var(--soft);margin:12px 0 32px;line-height:1.5;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:3px}
+nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:17px 0;font-weight:550}
+nav a:last-child{border-bottom:1px solid var(--rule)}
+nav a:after{content:"";border:solid var(--accent);border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(-45deg);margin-right:4px}
+footer a{color:var(--soft);font-size:16px;border-bottom:1px solid var(--rule);padding-bottom:2px;overflow-wrap:anywhere}
+a:hover{color:var(--accent)}
+@media(max-width:800px){
+ main{width:min(460px,88%);padding:36px 0}
+ img{width:58px;height:58px}
+ .columns{grid-template-columns:1fr;margin:38px 0;gap:36px}
+ section{padding:0}section+section{border:0}
+ h2{font-size:clamp(24px,7vw,32px)}
+ p{margin:7px 0 21px;font-size:clamp(14px,4vw,17px)}
+ nav a{padding:13px 0;font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="Foldsum.svg" width="72" height="72" alt="">
+<h1>合算<span lang="en">Foldsum</span></h1>
+</header>
+<div class="columns">
+<section>
+<h2>看得见来路的活计算纸</h2>
+<p>合算 · 一展一合，算清每一笔。</p>
+<nav aria-label="合算帮助">
+<a href="support.html">支持与常见问题</a>
+<a href="privacy.html">隐私政策</a>
+</nav>
+</section>
+<section lang="en">
+<h2>Live Calculation Paper</h2>
+<p>Foldsum · Fold. Unfold. Every step, clear.</p>
+<nav aria-label="Foldsum help">
+<a href="support.html#en">Support &amp; FAQ</a>
+<a href="privacy.html#en">Privacy Policy</a>
+</nav>
+</section>
+</div>
+<footer><a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a></footer>
+</main>
+</body>
+</html>

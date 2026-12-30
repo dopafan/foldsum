@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="合算使用帮助、AI 与快捷指令开放协议。Foldsum support, App Intents, Siri, URL schemes, SKILL.md and Excel workflows.">
+<title>合算支持 · Foldsum Support</title>
+<link rel="icon" type="image/svg+xml" href="Foldsum.svg">
+<style>
+:root{color-scheme:light dark;--base:#f6f7f9;--ink:#181b22;--muted:#525965;--rule:#d7dce4;--tile:#fff;--action:#095dbd;--accent:#eb5b00;--soft:#edf3fc}
+@media(prefers-color-scheme:dark){:root{--base:#141519;--ink:#f5f6f8;--muted:#bfc5d0;--rule:#373b44;--tile:#1e2026;--action:#80bbff;--accent:#ff8539;--soft:#202b3b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);font:17px/1.62 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--action);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--action);outline-offset:5px}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,56px) 48px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:92px;gap:14px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:690;letter-spacing:-.04em}
+img{display:block;border-radius:24%;box-shadow:0 3px 8px #0001}
+nav{display:flex;gap:15px;align-items:center;font-size:15px;font-weight:540}
+nav a{padding:12px 0}
+#en:target~main .zh,#zh-Hans:target~main .en,main .en{display:none}
+#en:target~main .en{display:block}
+nav [lang=zh-Hans],#en:target~main nav [lang=en]{text-decoration:none;color:var(--ink);font-weight:700}
+#en:target~main nav [lang=zh-Hans]{color:var(--action);text-decoration:underline;font-weight:540}
+header{padding:clamp(36px,6vw,68px) 0 32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(42px,7vw,70px);line-height:1.12;letter-spacing:-.045em;font-weight:710;text-wrap:balance}
+h1:after{content:"";display:inline-block;margin-left:.09em;width:.135em;height:.135em;border-radius:50%;background:var(--accent)}
+header p{margin:17px 0 0;color:var(--muted);font-size:clamp(18px,2.5vw,22px);line-height:1.55}
+small{font-size:14px;color:var(--muted);display:block;margin-top:13px}
+h2,summary{font-size:clamp(18px,2.2vw,21px);line-height:1.42;font-weight:650;letter-spacing:-.014em}
+section,aside{padding:27px 0;border-top:1px solid var(--rule)}
+section p,details p,aside p{color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;display:flex;list-style:none;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--action);font-size:1.4em;line-height:1;font-weight:440}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 28px;max-width:64ch}
+aside{margin:32px 0;padding:clamp(20px,4vw,32px);background:var(--tile);border-radius:24px;border:1px solid var(--rule)}
+address{font-style:normal;font-size:16px;color:var(--action);font-weight:620;margin-top:12px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:24px 0;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.guide{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;gap:20px;padding:24px 29px;background:var(--soft);border-radius:22px}
+.math{font-size:clamp(18px,3vw,28px);font-weight:550;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.65;white-space:nowrap}
+b{color:var(--action);font-weight:630}
+.guide p{max-width:40ch;color:var(--muted);font-size:16px;line-height:1.5}
+@media(max-width:650px){.guide{align-items:start;flex-direction:column;padding:20px;gap:12px}.math{font-size:23px}.top{min-height:76px}.brand{font-size:18px;gap:8px}.brand img{width:34px;height:34px}nav{gap:12px;font-size:14px}body{font-size:16px}summary{gap:15px}footer{flex-wrap:wrap}}
+@media(max-width:350px){.brand img{display:none}.top{gap:7px}nav{gap:10px}}
+.protocol{overflow-wrap:anywhere}
+.protocol code{font:normal .91em/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.protocol dl,.protocol ul{display:grid;gap:10px 22px;padding:20px 24px;margin:17px 0;background:var(--soft);border-radius:22px;color:var(--muted)}
+.protocol dl{grid-template-columns:max-content 1fr}
+.protocol dt,.protocol dd{margin:0}
+.protocol details{border:0}
+.protocol summary{padding:16px 0 0;font-size:1em;color:var(--action);font-weight:620}
+.protocol ul{list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+.protocol li{font-size:16px}.protocol li code{color:var(--muted);font-size:14px}
+.protocol .resources{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;font-weight:600}
+main:has(#ai-en:target) .zh{display:none}
+main:has(#ai-en:target) .en{display:block}
+main:has(#ai-en:target) nav [lang=en]{text-decoration:none;color:var(--ink);font-weight:700}
+main:has(#ai-en:target) nav [lang=zh-Hans]{color:var(--action);text-decoration:underline;font-weight:540}
+@media(max-width:650px){.protocol dl,.protocol ul{grid-template-columns:1fr;padding:18px 20px;gap:7px}.protocol dd+dt{margin-top:5px}.protocol dd{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="en"></div><div id="zh-Hans"></div>
+<main>
+<div class="top"><div class="brand"><img src="Foldsum.svg" alt="" width="42" height="42">Foldsum</div>
+<nav aria-label="语言 / Language"><a lang="zh-Hans" href="#zh-Hans">简体中文</a><a lang="en" href="#en">English</a></nav></div>
+<article class="zh" lang="zh-Hans"><header><h1>合算支持</h1><p>一展一合，算清每一笔。<br>看得见来路的活计算纸。<br>App Store 搜索「合算」下载</p></header>
+<div class="guide"><div class="math">8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = 168</div><p>试试六人拼单。将第一行的总价关联到下一行，再改单价，每个人的新份额就算好了。</p></div><details open><summary>为什么出现了虚线？</summary><p>你输入的数值与前一步的结果相同。点“关联”确认引用，虚线会变成实线，前面的数值变化时，后面的算式会重算。如果只是碰巧相同，继续独立输入即可。</p></details>
+<details><summary>如何比较试算前后的数值？</summary><p>点四格图标，打开“演示场景”中的“改价试算”。拖动刻度尺，查看读数区的原值、差额和比例。点“取消”返回原值，点“应用”保留修改。</p></details>
+<details><summary>语音不可用时还能算吗？</summary><p>可以。点麦克风图标进入语音面板，键入一句话或选择内置示例。要听写，请在系统设置中允许麦克风和语音识别，并确认设备支持当前语言的离线识别。合算在本机转写，不保存录音。Siri 由 Apple 提供，适用系统隐私设置。</p></details>
+<details><summary>如何把手写转换为算式？</summary><p>点画笔图标，用笔工具在同一行写出简单算式，例如 1 + 1。停笔片刻，等待识别，或点笔迹旁的“转算式”。若未识别，请拉开字符间距再试，也可以直接用键盘输入。</p></details>
+<details><summary>为什么有些 Excel 公式没有联动？</summary><p>普通 .xlsx 文件只读首张表，上限为 32 MB，数值和公式单元格合计不超过 512 个。支持四则运算、引用和 SUM、AVERAGE、ROUND 等常见函数。复杂公式或跨表引用可能保留缓存数值或略过，不执行宏。可在导入摘要中核对。UTF-8 CSV 文件上限为 4 MB。</p></details>
+<details><summary>在哪里取回导入的原件？</summary><p>打开文件夹，在“导入的文件”中找到相应记录，点“导出原文件”。要保留可继续编辑的画布，另存为 .duocalc 文档。删除 App 前请先备份。</p></details>
+<details><summary>小组件为什么没有显示结果？</summary><p>先完成一笔计算，点四格图标并选“置顶到小组件”，再从主屏幕添加合算小组件。小号组件可微调输入，中号组件显示最近计算。系统决定刷新时间。如果仍未更新，打开合算核对置顶状态。</p></details>
+<details><summary>为什么需要相机权限？</summary><p>iPhone Duo 展开约 90° 时，你可以开启外屏同步，让对面的人只读查看计算。该功能需相机权限，系统会启动相机会话。合算收到视频帧后立即丢弃，不拍照、不录像、不将画面写入磁盘或上传。点“关闭外屏同步”即可停止，拒绝授权仍可计算。</p></details>
+<details><summary>保存长图会读取相册吗？</summary><p>仅在你点“保存到相册”时，合算才请求仅添加权限，写入所选计算长图，不读取相册。也可通过分享存到“文件”。</p></details>
+<section class="protocol" id="ai-zh-Hans" aria-labelledby="ai-title-zh">
+<h2 id="ai-title-zh">AI 与快捷指令开放协议</h2>
+<p>试试页首的六人拼单。<a href="foldsum://import?title=Order&amp;steps=8%2A120%2B48%0A%231%2F6">在合算里打开这两行</a>，把运费从 48 改为 60，人均就从 168 变成 170。第二行的 <code>#1</code> 引用第一行的结果。</p>
+<p>在「快捷指令」里搜索「合算」，或对 Siri 说「用合算算一下」，等它追问再说要算的内容。</p>
+<details><summary>快捷指令的 11 个动作与参数</summary>
+<ul>
+<li><b>打开合算</b><br><code>OpenCalculatorIntent</code><br><code>mode</code></li>
+<li><b>多步计算</b><br><code>CalculateChainIntent</code><br><code>request, openCanvas, details</code></li>
+<li><b>运行模板</b><br><code>RunTemplateIntent</code><br><code>template, savedName, values, output, openCanvas</code></li>
+<li><b>目标倒推</b><br><code>BacksolveIntent</code><br><code>expr, target, solveFor, openCanvas</code></li>
+<li><b>离线算账</b><br><code>NaturalLanguageCalcIntent</code><br><code>text, openCanvas</code></li>
+<li><b>导入活算本</b><br><code>ImportLiveCanvasIntent</code><br><code>sheetTitle, steps, openCanvas</code></li>
+<li><b>列出最近算本</b><br><code>ListCanvasesIntent</code><br><code>limit</code></li>
+<li><b>读取算本结果</b><br><code>ReadCanvasResultIntent</code><br><code>canvas</code></li>
+<li><b>导出 PNG</b><br><code>ExportCanvasPNGIntent</code><br><code>canvas, watermark</code></li>
+<li><b>打开计算</b><br><code>OpenSheetIntent</code><br><code>target</code></li>
+<li><b>打开快捷输入</b><br><code>OpenCaptureIntent</code><br><code>target</code></li>
+</ul>
+<small>前 9 个动作从 iOS 27.3 起也支持 <code>ToolIntent</code>，最后两项为 <code>OpenIntent</code>。接入指南中列出了 8 条内置 Siri 口令。</small></details>
+<dl>
+<dt><code>foldsum://import</code></dt><dd>用 <code>steps</code> 传多行算式，<code>title</code> 可选。标签与算式用 <code>:</code> 或 <code>：</code> 分开。换行写 <code>%0A</code>，井号写 <code>%23</code>。也可以改传 <code>payload</code>，把含 <code>steps</code> 数组的 JSON 编为 Base64URL。每步可写一行文本，或用对象填写 <code>expr</code> 和可选的 <code>label</code>、<code>note</code>。</dd>
+<dt><code>foldsum://solve</code></dt><dd><code>expr</code> 填算式，<code>target</code> 填末行目标。待求值先填数字。用 <code>solveFor</code> 选输入，例如 <code>%232</code> 选第二行的单个输入，省略时选第一项。<a href="foldsum://solve?expr=Revenue%3A%20150%0ACost%3A%20100%0AMargin%3A%20%28%231-%232%29%2F%231&amp;target=0.4&amp;solveFor=%232">试算毛利率 40% 时的成本</a>。</dd>
+<dt><code>foldsum://voice</code></dt><dd>用 <code>text</code> 传入一句话。<a href="foldsum://voice?text=10%E4%B8%AA%E4%BA%BA%E5%88%8620%E4%B8%AA%E8%A5%BF%E7%93%9C">10 个人分 20 个西瓜</a>，每人分几个？</dd>
+<dt><code>foldsum://template/&lt;id&gt;</code></dt><dd>用 <code>weights</code>、<code>interest</code>、<code>loan</code>、<code>margin</code>、<code>tip</code>、<code>tax</code> 或 <code>linear</code> 打开模板。例如<a href="foldsum://template/loan">房贷模板</a>。</dd>
+<dt><code>foldsum://mode/&lt;mode&gt;</code></dt><dd>选用 <code>calculator</code>、<code>ink</code>、<code>voice</code>、<code>piano</code>、<code>templates</code> 或 <code>studio</code>，例如<a href="foldsum://mode/ink">手写</a>。</dd>
+</dl>
+<p>导入、倒推和文字算账链接会新建算本。最多 60 步，完整链接最多 16,384 字节。把 <code>SKILL.md</code> 附给 ChatGPT 或 Claude，请它按规范生成可编辑的计算链接。若聊天窗口无法打开链接，复制完整网址，用快捷指令的「打开 URL」运行。</p>
+<p>也可以让助手把标签和公式写进 <code>.xlsx</code> 的首张工作表。分享给合算，核对导入摘要，点「转为活画布」。改完再导出，支持的公式可在 Excel 中继续计算。</p>
+<p class="resources"><a href="ai-skill/合算_AI与快捷指令接入指南_CN.md">中文接入指南</a><a href="ai-skill/foldsum/SKILL.md" download="SKILL.md">下载 SKILL.md</a></p>
+<small>合算在本机离线计算，无需服务器。链接可以还原原文，请先隐去敏感信息。外部助手和 Siri 按各自的隐私设置处理内容。</small>
+</section>
+<aside><h2>仍然需要帮助？</h2><p>请说明设备型号、系统与应用版本、操作步骤和预期结果。请先遮住姓名、金额等敏感信息。</p><address><a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a></address></aside>
+<footer><span>合算 · Foldsum</span><a href="privacy.html#zh-Hans">隐私政策 ↗</a></footer>
+</article>
+<article class="en" lang="en"><header><h1>Foldsum support</h1><p>Fold. Unfold. Every step, clear.<br>Live Calculation Paper for iPhone Duo, iPhone, and iPad. $1.99 once. No subscriptions.</p></header>
+<div class="guide"><div class="math">8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = 168</div><p>Split an order six ways. Link the total to the next line, then change the unit price to see the new share per person.</p></div><details open><summary>Why did a dotted line appear?</summary><p>The value you entered matches an earlier result. Tap Link to connect the two values. The line becomes solid and later steps recalculate when the original changes. If the match is a coincidence, continue without linking.</p></details>
+<details><summary>How do I compare two prices?</summary><p>Tap the four squares, then Examples → Try a price. Slide the ruler and compare the old value, difference and percentage in the readout. Cancel restores the original price. Apply keeps the change.</p></details>
+<details><summary>Can I calculate without dictation?</summary><p>Yes. Open the microphone panel and type a sentence or choose a built-in example. For dictation, allow Microphone and Speech Recognition in Settings and check that your device supports offline recognition for the language. Foldsum transcribes on your device and doesn’t save recordings. Siri is a separate Apple service subject to your system privacy settings.</p></details>
+<details><summary>How do I convert handwriting?</summary><p>Tap the pen and write a simple expression such as 1 + 1 on one line. Pause briefly for recognition or tap Convert near the strokes. If it fails, try spacing the characters apart or use the keypad.</p></details>
+<details><summary>Why are some Excel formulas no longer live?</summary><p>For ordinary .xlsx files, Foldsum reads the first sheet only, up to 32 MB and 512 numeric or formula cells. Arithmetic, references and functions such as SUM, AVERAGE and ROUND are supported. Complex or cross-sheet formulas may use a cached number or be skipped. Check the import summary. Macros never run. UTF-8 CSV files are limited to 4 MB.</p></details>
+<details><summary>Where is my original file?</summary><p>Open the folder, find the document under Imports and choose Export original. To keep editing the canvas later, save a separate .duocalc document. Back up any files you need before deleting the app.</p></details>
+<details><summary>Why is my widget empty?</summary><p>Finish a calculation, tap the four squares and choose Pin to widgets. Add Foldsum on the Home Screen. Use the small widget to adjust an input and the medium widget to see the latest calculation. iOS schedules refreshes. If needed, reopen Foldsum and check the pin.</p></details>
+<details><summary>Why does Foldsum ask for camera access?</summary><p>With iPhone Duo open at about 90°, choose Share on Outer Display to let someone across the table see a read-only view. This starts a camera session with your permission. Foldsum immediately discards each frame. It never takes photos, records video, writes frames to disk, or uploads them. Tap Stop Sharing to end the session. If you decline, you can still calculate.</p></details>
+<details><summary>Can Foldsum see my photos?</summary><p>Only Save to Photos requests add-only access. Foldsum saves the calculation image you selected and can’t browse your library with this permission. To skip Photos, use Share Image and choose Save to Files.</p></details>
+<section class="protocol" id="ai-en" aria-labelledby="ai-title-en">
+<h2 id="ai-title-en">AI Assistants, Shortcuts &amp; URL Schemes</h2>
+<p><a href="foldsum://import?title=Order&amp;steps=8%2A120%2B48%0A%231%2F6">Open the six-way split above</a> in Foldsum. Change shipping from 48 to 60 and each share rises from 168 to 170. The second row uses <code>#1</code> to refer to the first result.</p>
+<p>Search for Foldsum in Shortcuts or say “Calculate with Foldsum” to Siri. Wait for the prompt, then say what you want to calculate.</p>
+<details><summary>11 Shortcuts actions and their parameters</summary>
+<ul>
+<li><b>Open Foldsum</b><br><code>OpenCalculatorIntent</code><br><code>mode</code></li>
+<li><b>Calculate Linked Steps</b><br><code>CalculateChainIntent</code><br><code>request, openCanvas, details</code></li>
+<li><b>Run template</b><br><code>RunTemplateIntent</code><br><code>template, savedName, values, output, openCanvas</code></li>
+<li><b>Solve for an input</b><br><code>BacksolveIntent</code><br><code>expr, target, solveFor, openCanvas</code></li>
+<li><b>Calculate offline</b><br><code>NaturalLanguageCalcIntent</code><br><code>text, openCanvas</code></li>
+<li><b>Import live sheet</b><br><code>ImportLiveCanvasIntent</code><br><code>sheetTitle, steps, openCanvas</code></li>
+<li><b>List recent sheets</b><br><code>ListCanvasesIntent</code><br><code>limit</code></li>
+<li><b>Read sheet results</b><br><code>ReadCanvasResultIntent</code><br><code>canvas</code></li>
+<li><b>Export sheet as PNG</b><br><code>ExportCanvasPNGIntent</code><br><code>canvas, watermark</code></li>
+<li><b>Open calculation</b><br><code>OpenSheetIntent</code><br><code>target</code></li>
+<li><b>Open quick capture</b><br><code>OpenCaptureIntent</code><br><code>target</code></li>
+</ul>
+<small>The first nine App Intents also support <code>ToolIntent</code> starting in iOS 27.3. The last two are <code>OpenIntent</code> actions. The guide lists all eight built-in Siri phrases.</small></details>
+<dl>
+<dt><code>foldsum://import</code></dt><dd>Send <code>steps</code> and an optional <code>title</code>. Separate a label from the expression with <code>:</code> or <code>：</code>. Encode a line break as <code>%0A</code> and a hash as <code>%23</code>. For structured rows, use <code>payload</code> in place of the text. Base64URL-encode a JSON object with a <code>steps</code> array. Each row is a string or an object with <code>expr</code> and optional <code>label</code> and <code>note</code>.</dd>
+<dt><code>foldsum://solve</code></dt><dd>Use numeric starting values in <code>expr</code> and set the last result with <code>target</code>. Select the unknown with <code>solveFor</code>. Use <code>%232</code> for a single input on row 2 or omit it for the first input. <a href="foldsum://solve?expr=Revenue%3A%20150%0ACost%3A%20100%0AMargin%3A%20%28%231-%232%29%2F%231&amp;target=0.4&amp;solveFor=%232">Find the unit cost for a 40% margin</a>.</dd>
+<dt><code>foldsum://voice</code></dt><dd>Put a sentence in <code>text</code>. Try <a href="foldsum://voice?text=10%20people%20split%2020%20watermelons">10 people split 20 watermelons</a>.</dd>
+<dt><code>foldsum://template/&lt;id&gt;</code></dt><dd>Choose <code>weights</code>, <code>interest</code>, <code>loan</code>, <code>margin</code>, <code>tip</code>, <code>tax</code> or <code>linear</code>. Try <a href="foldsum://template/loan">Loan Payments</a>.</dd>
+<dt><code>foldsum://mode/&lt;mode&gt;</code></dt><dd>Use <code>calculator</code>, <code>ink</code>, <code>voice</code>, <code>piano</code>, <code>templates</code> or <code>studio</code>. Try <a href="foldsum://mode/ink">handwriting</a>.</dd>
+</dl>
+<p>Import, solve and text links save a new sheet. Keep to 60 steps and 16,384 bytes per URL. Attach <code>SKILL.md</code> to a ChatGPT or Claude conversation and request an editable Foldsum link. If the chat blocks the link, copy its full address into Shortcuts and use Open URLs.</p>
+<p>For a workbook, ask for labels and live formulas on the first sheet of an <code>.xlsx</code>. Share it to Foldsum, check the import summary and choose Open in Canvas. Export again to keep supported formulas live in Excel.</p>
+<p class="resources"><a href="ai-skill/Foldsum_AI_and_Shortcuts_Guide_EN.md">English integration guide</a><a href="ai-skill/foldsum/SKILL.md" download="SKILL.md">Download SKILL.md</a></p>
+<small>Foldsum calculates offline on your device without a server. The contents of a link are readable. Remove private details first. External assistants and Siri have their own privacy settings.</small>
+</section>
+<aside><h2>Still need help?</h2><p>Include your device model, iOS and app versions, steps and expected result. Redact names, amounts and other sensitive details.</p><address><a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a></address></aside>
+<footer><span>Foldsum</span><a href="privacy.html#en">Privacy policy ↗</a></footer>
+</article>
+</main>
+</body>
+</html>
