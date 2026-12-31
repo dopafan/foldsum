@@ -438,23 +438,29 @@
   let angle=0, shown=false, frameId=0, skipClick=false, stageWidth=0, dragSpan=0;
   let stageBounds=null, hoverX=0, hoverY=0, hoverPending=false;
 
-  function loadTurntable() {
-    const key=plinth.dataset.surface;
-    if (!key || turnImage || plinth.dataset.sheet==='loading') return;
-    plinth.dataset.sheet='loading';
+  function loadTurntable(key=plinth.dataset.surface) {
+    if (key===plinth.dataset.surface) {
+      if (turnImage || plinth.dataset.sheet==='loading') return;
+      plinth.dataset.sheet='loading';
+    }
     if (!sheets.has(key)) {
       const atlas=new Image();
       atlas.alt='';
       atlas.draggable=false;
       atlas.decoding='async';
+      // Reserve the fixed-size layer before the download, outside the handoff frame.
+      atlas.style.transform=offsets[centerFrame];
       atlas.src='assets/turntable/'+key+'.webp';
+      viewport.append(atlas);
       const {cellWidth,cellHeight}=turntables[key];
       const decoded=atlas.decode().then(()=>{
         if (atlas.naturalWidth!==cols*cellWidth || atlas.naturalHeight!==rows*cellHeight)
           throw new Error('Unexpected turntable size');
-        atlas.style.transform=offsets[centerFrame];
-        viewport.append(atlas);
         return atlas;
+      }).catch(error=>{
+        atlas.remove();
+        sheets.delete(key);
+        throw error;
       });
       sheets.set(key,decoded);
     }
@@ -463,21 +469,16 @@
       turnImage=atlas;
       atlas.classList.add('current');
       plinth.dataset.sheet='ready';
+      // A stationary finger produces no more moves. Present its current angle next frame.
       if (plinth.dataset.turn!=='idle') scheduleTurn();
     },()=>{
-      sheets.delete(key);
       if (plinth.dataset.surface===key) plinth.dataset.sheet='fallback';
     });
   }
-  if ('IntersectionObserver' in window) {
-    const nearby=new IntersectionObserver(entries=>{
-      if (!entries.some(e=>e.isIntersecting)) return;
-      nearby.disconnect();
-      loadTurntable();
-    });
-    nearby.observe($('#materials'));
-  }
-  plinth.addEventListener('focus',loadTurntable);
+  // Only the default material warms up. Other sheets start on explicit selection.
+  const warmFur=()=>loadTurntable('fur');
+  if (document.readyState==='complete') warmFur();
+  else window.addEventListener('load',warmFur,{once:true});
 
   function measureStage() {
     stageBounds=plinth.getBoundingClientRect();
@@ -491,7 +492,6 @@
     reflection.style.transform='';
   }
   plinth.addEventListener('pointerenter',e=>{
-    loadTurntable();
     if (!pointer && e.pointerType!=='touch') measureStage();
   });
   plinth.addEventListener('pointerleave',()=>{if (!pointer) rest()});
@@ -544,13 +544,8 @@
   }
   function displayTurn() {
     if (!turnImage) {
-      if (!reduced.matches) tilt.style.transform='rotateY('+(angle/16)+'deg)';
+      tilt.style.transform='perspective(1100px) rotateY('+(angle*.72).toFixed(3)+'deg)';
       return;
-    }
-    if (!shown) {
-      shown=true;
-      tilt.style.transform='';
-      plinth.classList.add('has-frame');
     }
     const clampedAngle=Math.min(limit,Math.max(-limit,angle));
     const frame=Math.round((clampedAngle+limit)/stepDeg);
@@ -561,6 +556,17 @@
       lastFrame=frame;
     }
     viewport.style.transform='perspective(1200px) rotateY('+(residualAngle*.9)+'deg)';
+    if (!shown) {
+      // Set the correct cell before revealing it. Only a cold drag needs a crossfade.
+      const pose=tilt.style.transform;
+      tilt.style.transform='';
+      shown=true;
+      plinth.classList.add('has-frame');
+      if (pose && angle) {
+        play(image,'still-out',[{transform:pose,opacity:1},{transform:pose,opacity:0}],85);
+        play(viewport,'turn-in',[{opacity:0},{opacity:1}],85);
+      }
+    }
   }
   let lastFrame=centerFrame;
   function turnFrame(now) {
@@ -601,6 +607,8 @@
     plinth.dataset.turn='idle';
     tilt.style.transform='';
     if (shown) {
+      active(viewport)?.cancel();
+      active(image)?.cancel();
       shown=false;
       plinth.classList.remove('has-frame');
       viewport.style.transform='';
@@ -622,11 +630,18 @@
   }
   function beginTurn() {
     stopTurn();
+    // Direct manipulation owns the pose even on the first frame of a switch or press.
+    for (const el of [image,specimen,tilt,$('.glint')]) {
+      active(el)?.cancel();
+      el.style.transform='';
+    }
+    active(viewport)?.cancel();
+    const outgoing=specimen.querySelector('.outgoing');
+    if (outgoing) {
+      active(outgoing)?.cancel();
+      outgoing.remove();
+    }
     loadTurntable();
-    active(image)?.cancel();
-    active(specimen)?.cancel();
-    active($('.glint'))?.cancel();
-    specimen.querySelector('.outgoing')?.remove();
   }
   plinth.addEventListener('pointerdown',e=>{
     if (!e.isPrimary || e.button!==0 || pointer) return;
@@ -720,7 +735,7 @@
       plinth.dataset.surface=key;
       if (!plinth.dataset.turn) resetTurn();
     }
-    if (animate) loadTurntable();
+    if (animate) loadTurntable(key);
     plinth.setAttribute('aria-label',t('试听'+zh+'音效','Play '+en+' sound'));
     all('[data-light]').forEach(lamp=>lamp.classList.toggle('lit',lamp.dataset.light===key));
     image.alt=t(zh+'材质的数字 168','168 rendered in '+en);
