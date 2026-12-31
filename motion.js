@@ -161,7 +161,17 @@
     }
     lastY=y;
   }
+  let wasReduced=reduced.matches;
   function modeChanged(){
+    if (home && wasReduced!==reduced.matches) {
+      wasReduced=reduced.matches;
+      // The pinned device chapter above the exhibit changes height when motion is toggled.
+      const exhibit=$('#materials'), before=positions.get(exhibit);
+      if (before && before.top<lastY+viewport && before.bottom>lastY+navH) {
+        const shift=exhibit.getBoundingClientRect().top-(before.top-lastY);
+        if (Math.abs(shift)>1) scrollBy({top:shift,behavior:'instant'});
+      }
+    }
     for (const effect of running) effect.cancel();
     manual=null;
     autoIndex=-1;
@@ -169,7 +179,31 @@
     if (home) for (const el of [paper,cta,depth,deck,glow]) el.style.transform='';
     requestTick(true);
   }
-  const motion={play,enter,reduced,ease,watch,selectDevice,
+  // Solve the damped spring in real seconds. Cancellation leaves the last painted pose intact.
+  function spring(from, target, speed, paint, finish) {
+    if (reduced.matches || (from===target && !speed)) {
+      paint(target);
+      finish();
+      return;
+    }
+    const damping=14, frequency=12;
+    const a=from-target, b=(speed+damping*a)/frequency;
+    const start=performance.now();
+    let frame=requestAnimationFrame(step);
+    function step(now) {
+      const t=Math.max(0,now-start)/1000;
+      const decay=Math.exp(-damping*t);
+      if (reduced.matches || decay*Math.hypot(a,b)<.004) {
+        paint(target);
+        finish();
+        return;
+      }
+      paint(target+decay*(a*Math.cos(frequency*t)+b*Math.sin(frequency*t)));
+      frame=requestAnimationFrame(step);
+    }
+    return ()=>cancelAnimationFrame(frame);
+  }
+  const motion={play,enter,reduced,ease,watch,selectDevice,spring,
     onStage(callback){setDevice=callback},
     active:el=>active.get(el)
   };

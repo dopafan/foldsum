@@ -263,12 +263,16 @@
         <h2><span class="zh">听听数字的质感</span><span class="en">Hear how a number feels.</span></h2>
       </div>
       <div class="exhibit">
-        <button class="plinth" type="button">
-          <span class="tilt"><span class="specimen">
-            <img id="sculpture" src="assets/fur.webp" loading="lazy" alt="168">
-            <span class="coating" aria-hidden="true"><span class="reflection"></span><span class="glint"></span></span>
-          </span></span>
-        </button>
+        <div class="material-view">
+          <button class="plinth" type="button" tabindex="0" aria-describedby="turn-hint" aria-keyshortcuts="ArrowLeft ArrowRight Enter Space">
+            <span class="tilt"><span class="specimen">
+              <img id="sculpture" src="assets/fur.webp" loading="lazy" alt="168" draggable="false">
+              <canvas id="turntable" aria-hidden="true" width="1" height="1" hidden></canvas>
+              <span class="coating" aria-hidden="true"><span class="reflection"></span><span class="glint"></span></span>
+            </span></span>
+          </button>
+          <p id="turn-hint"><span class="zh">左右拖动查看立体质感 · 轻点试听音效</span><span class="en">Drag to inspect in 3D · Tap to hear</span></p>
+        </div>
         <div class="spec">
           <div aria-live="polite"><p id="spec-index">01 / 06</p><h3 id="spec-name"></h3><p id="spec-info"></p></div>
           <button id="listen" class="pill">

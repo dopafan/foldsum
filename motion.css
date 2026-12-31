@@ -1,4 +1,4 @@
-/* Static materials, moving light. The document itself never starts hidden. */
+/* Material lighting and motion. The document itself never starts hidden. */
 .site-header{background:#ffffffbd;box-shadow:0 1px 0 #00000008;isolation:isolate}
 .glass-depth,#scroll-progress{position:absolute;inset:0;pointer-events:none}
 .glass-depth{z-index:-1;opacity:0;background:#ffffff61;box-shadow:0 1px 0 #00000012,0 5px 18px #1616190a}
@@ -107,13 +107,16 @@
 .lights>span{opacity:0;transition:opacity .68s var(--ease);background:radial-gradient(ellipse 48% 53% at 31% 52%,var(--light-color),transparent 90%),radial-gradient(ellipse 56% 40% at 78% 107%,var(--light-color),transparent 100%)}
 .lights>span.lit{opacity:1}
 .ambient-sweep{opacity:0;background:linear-gradient(113deg,transparent 28%,#ffffff0f 51%,transparent 70%)}
-.plinth{width:100%;perspective:1150px;touch-action:manipulation;cursor:pointer;border-radius:28px}
+.plinth{width:100%;perspective:1150px;touch-action:pan-y;cursor:grab;border-radius:28px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .plinth:active{transform:none}
 .tilt,.specimen,.coating,.glint,.reflection{display:block;position:absolute;inset:0;pointer-events:none}
 .tilt{transform-style:preserve-3d;transition:transform .6s var(--ease)}
 .plinth.tracking .tilt{transition:transform .16s ease-out}
 .specimen{transform-origin:50% 87%}
-#sculpture{inset:0;pointer-events:auto;cursor:pointer}
+.plinth[data-turn=dragging]{cursor:grabbing}
+.plinth:not([data-turn=idle]) .tilt{transition:none}
+.plinth.has-frame #sculpture,.plinth.has-frame .coating{visibility:hidden}
+#sculpture,#turntable{pointer-events:none;-webkit-user-drag:none}
 .coating{overflow:hidden;mask:var(--shape) center / contain no-repeat;-webkit-mask:var(--shape) center / contain no-repeat}
 .reflection{opacity:0;background:radial-gradient(ellipse 26% 48% at center,#fff5,transparent);transition:opacity .35s,transform .22s ease-out}
 .tracking .reflection{opacity:.6}

@@ -395,6 +395,16 @@
     ['glass','水晶玻璃','Crystal Glass','光线沿着圆拱形的笔画流动。轻触，留下一声透亮的回响。','Light travels along the curved strokes. A gentle touch leaves a clear, ringing tail.'],
     ['metal','原色拉丝钛','Brushed Titanium','细密的横向拉丝，棱角处透出冷光。每次落键都干脆利落。','Light catches the edges of the brushed metal. Each keystroke ends in a precise click.']
   ];
+  // Offline Cycles atlas metadata. Columns run left to right before each new row.
+  const grid={cols:3,rows:5,count:15,centerFrame:7};
+  const turntables={
+    fur:{...grid,cellWidth:742,cellHeight:349},
+    jelly:{...grid,cellWidth:885,cellHeight:355},
+    ice:{...grid,cellWidth:745,cellHeight:350},
+    chocolate:{...grid,cellWidth:754,cellHeight:348},
+    glass:{...grid,cellWidth:754,cellHeight:348},
+    metal:{...grid,cellWidth:754,cellHeight:348}
+  };
   let material=0;
   const sample=$('#sample');
   const plinth=$('.plinth'), tilt=$('.tilt'), specimen=$('.specimen'), coating=$('.coating');
@@ -420,7 +430,7 @@
   // Read one stable bounding box outside the pointer loop. Tilt a child only.
   let bounds3D, pointerFrame=0, x=0, y=0;
   function followLight(e) {
-    if (e.pointerType==='touch' || reduced.matches) return;
+    if (e.pointerType==='touch' || reduced.matches || plinth.dataset.turn!=='idle') return;
     bounds3D ||= plinth.getBoundingClientRect();
     x=Math.min(1,Math.max(-1,(e.clientX-bounds3D.left)*2/bounds3D.width-1));
     y=Math.min(1,Math.max(-1,(e.clientY-bounds3D.top)*2/bounds3D.height-1));
@@ -440,10 +450,197 @@
     $('.reflection').style.transform='';
   }
   plinth.addEventListener('pointermove',followLight,{passive:true});
-  for(const event of ['pointerleave','pointercancel','blur']) plinth.addEventListener(event,rest);
+  plinth.addEventListener('pointerleave',()=>{if (bounds3D) rest()});
   addEventListener('resize',rest,{passive:true});
   addEventListener('scroll',()=>{ if(bounds3D) rest() },{passive:true});
-  reduced.addEventListener('change',rest);
+  // One decoded image per visited material. A pending decode never replaces a newer selection.
+  const sheets=new Map();
+  const canvas=$('#turntable'), image=$('#sculpture');
+  let turnImage=null, pointer=null, pose=0, flight, keyTimer, keyStart, skipClick=false;
+  const clampPose=value=>Math.max(-1,Math.min(1,value));
+  function loadTurntable() {
+    const key=plinth.dataset.surface;
+    if (turnImage || !key || plinth.dataset.sheet==='loading') return;
+    plinth.dataset.sheet='loading';
+    if (!sheets.has(key)) {
+      const atlas=new Image();
+      atlas.decoding='async';
+      atlas.src='assets/turntable/'+key+'.webp';
+      const {cols,rows,cellWidth,cellHeight}=turntables[key];
+      const loaded=atlas.decode().then(()=>{
+        if (atlas.naturalWidth!==cols*cellWidth || atlas.naturalHeight!==rows*cellHeight) {
+          throw new Error('Unexpected turntable size');
+        }
+        return atlas;
+      });
+      sheets.set(key,loaded);
+    }
+    sheets.get(key).then(atlas=>{
+      if (plinth.dataset.surface!==key) return;
+      turnImage=atlas;
+      plinth.dataset.sheet='ready';
+      if (pose) paintTurn(pose,true);
+    },()=>{
+      sheets.delete(key);
+      if (plinth.dataset.surface===key) plinth.dataset.sheet='fallback';
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const nearby=new IntersectionObserver(entries=>{
+      if (!entries.some(e=>e.isIntersecting)) return;
+      nearby.disconnect();
+      loadTurntable();
+    },{rootMargin:'180px 0px'});
+    nearby.observe($('#materials'));
+  }
+  plinth.addEventListener('pointerenter',loadTurntable);
+  plinth.addEventListener('focus',loadTurntable);
+
+  // Only read layout on entry or resize. In between, redraw a cell only when its index changes.
+  function sizeCanvas() {
+    const box=plinth.getBoundingClientRect(), dpr=window.devicePixelRatio || 1;
+    const w=Math.round(box.width*dpr), h=Math.round(box.height*dpr);
+    if (w && h && (w!==canvas.width || h!==canvas.height)) {
+      canvas.width=w;canvas.height=h;
+      if (pose) paintTurn(pose,true);
+    }
+    return box.width;
+  }
+  function paintTurn(value,force=false) {
+    pose=clampPose(value);
+    const {cols,count,centerFrame,cellWidth:w,cellHeight:h}=turntables[plinth.dataset.surface];
+    const step=Math.sign(pose)*Math.round(Math.abs(pose)*(count-1)/2);
+    const frame=centerFrame+step;
+    if (!turnImage && !reduced.matches) {
+      tilt.style.transform=pose?'translateX('+(pose*3)+'px) rotateY('+(pose*1.5)+'deg)':'';
+    }
+    if (!force && Number(plinth.dataset.frame)===frame) return;
+    plinth.dataset.frame=frame;
+    plinth.dataset.angle=Number((step*48/(count-1)).toFixed(4));
+    if (turnImage) tilt.style.transform='';
+    // Use the original front plate at the center, including when crossing it or interrupting a return.
+    const show=turnImage && step!==0;
+    if (show) {
+      const ctx=canvas.getContext('2d');
+      const cw=canvas.width, ch=canvas.height, scale=Math.min(cw/w,ch/h);
+      const dw=w*scale, dh=h*scale;
+      ctx.clearRect(0,0,cw,ch);
+      ctx.imageSmoothingQuality='high';
+      ctx.drawImage(turnImage,frame%cols*w,Math.floor(frame/cols)*h,w,h,(cw-dw)/2,(ch-dh)/2,dw,dh);
+      if (!reduced.matches) {
+        const x=cw*(.5+.33*step/centerFrame);
+        const gloss=ctx.createLinearGradient(x-.2*cw,0,x+.2*cw,.3*ch);
+        gloss.addColorStop(0,'#fff0');gloss.addColorStop(.5,'#ffffff0e');gloss.addColorStop(1,'#fff0');
+        ctx.save();
+        ctx.globalCompositeOperation='source-atop';
+        ctx.fillStyle=gloss;
+        ctx.fillRect(0,0,cw,ch);
+        ctx.restore();
+      }
+    }
+    canvas.hidden=!show;
+    plinth.classList.toggle('has-frame',!!show);
+  }
+  addEventListener('resize',()=>{if (pose) sizeCanvas()},{passive:true});
+  function stopTurn() {
+    flight?.();flight=undefined;
+    clearTimeout(keyTimer);
+  }
+  function finishTurn() {
+    plinth.dataset.turn='idle';
+    tilt.style.transform='';
+    flight=undefined;
+  }
+  function returnFront(speed=0) {
+    stopTurn();
+    plinth.dataset.turn='returning';
+    flight=Foldsum.motion.spring(pose,0,speed,paintTurn,finishTurn);
+  }
+  function resetTurn() {
+    stopTurn();
+    rest();
+    if (pointer && plinth.hasPointerCapture(pointer.id)) plinth.releasePointerCapture(pointer.id);
+    pointer=null;
+    paintTurn(0,true);
+    finishTurn();
+  }
+  function beginTurn() {
+    stopTurn();
+    rest();
+    loadTurntable();
+    active(image)?.cancel();
+    active(specimen)?.cancel();
+    active($('.glint'))?.cancel();
+    specimen.querySelector('.outgoing')?.remove();
+    return sizeCanvas();
+  }
+  plinth.addEventListener('pointerdown',e=>{
+    if (!e.isPrimary || e.button!==0 || pointer) return;
+    skipClick=false;
+    const width=beginTurn();
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,start:pose,time:e.timeStamp,
+      span:Math.min(112,width*.32),speed:0,drag:false,vertical:false};
+    plinth.dataset.turn='held';
+    plinth.setPointerCapture(e.pointerId);
+  });
+  function moveTurn(e) {
+    const p=pointer;
+    if (!p || p.id!==e.pointerId || p.vertical) return;
+    const dx=e.clientX-p.x, dy=e.clientY-p.y;
+    if (!p.drag) {
+      if (Math.abs(dy)>=8 && Math.abs(dy)>Math.abs(dx)) {
+        p.vertical=true;skipClick=true;return;
+      }
+      if (Math.abs(dx)<8) return;
+      p.drag=skipClick=true;
+      plinth.dataset.turn='dragging';
+    }
+    const next=clampPose(p.start+dx/p.span);
+    if (next===pose) return;
+    const dt=Math.max(8,e.timeStamp-p.time);
+    p.speed=clampPose((next-pose)*1000/dt/4)*4;
+    p.time=e.timeStamp;
+    paintTurn(next);
+  }
+  function releaseTurn(e) {
+    const p=pointer;
+    if (!p || e.pointerId!==p.id) return;
+    if (e.type==='pointerup') moveTurn(e);
+    else skipClick=true;
+    pointer=null;
+    if (plinth.hasPointerCapture(e.pointerId)) plinth.releasePointerCapture(e.pointerId);
+    returnFront(e.type==='pointerup' && e.timeStamp-p.time<80?p.speed:0);
+  }
+  plinth.addEventListener('pointermove',moveTurn,{passive:true});
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) plinth.addEventListener(name,releaseTurn);
+  // Native button activation retains Enter, Space and assistive clicks (detail zero).
+  plinth.addEventListener('click',e=>{
+    if (skipClick && e.detail) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      skipClick=false;
+    }
+  },true);
+  plinth.addEventListener('keydown',e=>{
+    if (e.key==='Escape') {resetTurn();return}
+    if (pointer || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    beginTurn();
+    plinth.dataset.turn='keyboard';
+    keyStart=performance.now();
+    const target=(e.key==='ArrowLeft'?-1:1)*(e.repeat?1:.72);
+    flight=Foldsum.motion.spring(pose,target,0,paintTurn,()=>{flight=undefined});
+    keyTimer=setTimeout(returnFront,480);
+  });
+  plinth.addEventListener('keyup',e=>{
+    if (plinth.dataset.turn!=='keyboard' || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    clearTimeout(keyTimer);
+    keyTimer=setTimeout(returnFront,Math.max(0,155-(performance.now()-keyStart)));
+  });
+  plinth.addEventListener('blur',()=>{if (!pointer) resetTurn()});
+  addEventListener('blur',resetTurn);
+  addEventListener('pagehide',resetTurn);
+  reduced.addEventListener('change',resetTurn);
   materials.forEach(([key],i)=>{
     const button=document.createElement('button');
     button.dataset.material=key;
@@ -460,12 +657,18 @@
     sample.pause();
     $('#listen').classList.remove('playing');
     $('#sound-error').textContent='';
-    const image=$('#sculpture');
+    if (plinth.dataset.surface) resetTurn();
     for (const el of [specimen,$('.glint'),tilt]) active(el)?.cancel();
     if(animate) leaveCopy(image,specimen);
     image.src='assets/'+key+'.webp';
     coating.style.setProperty('--shape','url("assets/'+key+'.webp")');
-    plinth.dataset.surface=key;
+    if (plinth.dataset.surface!==key) {
+      turnImage=null;
+      plinth.dataset.sheet='cold';
+      plinth.dataset.surface=key;
+      if (!plinth.dataset.turn) resetTurn();
+    }
+    if (animate) loadTurntable();
     plinth.setAttribute('aria-label',t('试听'+zh+'音效','Play '+en+' sound'));
     all('[data-light]').forEach(lamp=>lamp.classList.toggle('lit',lamp.dataset.light===key));
     image.alt=t(zh+'材质的数字 168','168 rendered in '+en);
@@ -488,6 +691,7 @@
     }
   }
   plinth.onclick=$('#listen').onclick=async()=>{
+    if (!pointer) resetTurn();
     strike(materials[material][0]);
     const src='assets/'+materials[material][0]+'.wav';
     if(sample.getAttribute('src')!==src) sample.src=src;
