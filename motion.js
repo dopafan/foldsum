@@ -34,7 +34,7 @@
   const deck = $('.device-deck'), stage = $('.device-stage'), glow = $('.stage-light');
   const chapters = home ? all('main>section') : [];
   const nav = all('#nav-links a');
-  const sections = {overview:null, paper:'paper', devices:'devices', excel:'excel', input:'excel',
+  const sections = {overview:null, paper:'paper', devices:'devices', xlsx:'xlsx', input:'xlsx',
     materials:'materials',features:'materials',connect:'connect'};
   const marks = new Map(nav.map(link=>[link.hash.slice(1)||link.dataset.page,link]));
   const positions = new Map();

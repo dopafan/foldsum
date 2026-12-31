@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="一展一合，算清每一笔。合算，让算式联动、倒推，与 Excel 双向往返。Fold. Unfold. Every step, clear. Live Calculation Paper for iPhone Duo, iPhone and iPad.">
+<meta name="description" content="合算，让算式联动、倒推，与 .xlsx 表格双向往返。Foldsum is live calculation paper for iPhone and iPad. Link steps, backsolve and exchange .xlsx spreadsheets.">
 <title data-zh="合算 · 看得见来路的活计算纸" data-en="Foldsum · Live Calculation Paper">合算 · Foldsum</title>
 <link rel="icon" href="Foldsum.svg">
 <script src="site.js"></script>
@@ -24,9 +24,9 @@
     <nav id="nav-links" data-zh="主导航" data-en="Main">
       <a href="#paper"><span class="zh">活计算纸</span><span class="en">Live paper</span></a>
       <a href="#devices"><span class="zh">多端体验</span><span class="en">Devices</span></a>
-      <a href="#excel">Excel</a>
+      <a href="#xlsx"><span class="zh">.xlsx 表格</span><span class="en">.xlsx Spreadsheets</span></a>
       <a href="#materials"><span class="zh">材质</span><span class="en">Materials</span></a>
-      <a href="#connect"><span class="zh">AI 接入</span><span class="en">AI &amp; Siri</span></a>
+      <a href="#connect"><span class="zh">AI 接入</span><span class="en">AI setup</span></a>
       <a data-page="support" href="support.html"><span class="zh">支持</span><span class="en">Support</span></a>
       <a data-page="privacy" href="privacy.html"><span class="zh">隐私</span><span class="en">Privacy</span></a>
     </nav>
@@ -44,8 +44,8 @@
   <div>
     <form method="dialog"><button data-zh="关闭" data-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
     <img src="Foldsum.svg" width="72" height="72" alt="">
-    <h2 id="available-title"><span class="zh">即将登陆 App Store</span><span class="en">Coming to the App Store</span></h2>
-    <p><span class="zh">上架后，在 App Store 搜索「合算」。一次购买，即可在 iPhone Duo、iPhone 和 iPad 上使用。</span><span class="en">Search for Foldsum at launch. One purchase covers iPhone Duo, iPhone and iPad.</span></p>
+    <h2 id="available-title"><span class="zh">在 App Store 查找合算</span><span class="en">Find Foldsum on the App Store</span></h2>
+    <p><span class="zh">上架后可搜索「合算 - 活计算纸」。美国 App Store 一次性售价 $2.99。价格、可用地区与兼容设备以当地 App Store 页面为准。</span><span class="en">Search for “Foldsum Calculator” at launch. Pay $2.99 once on the U.S. App Store. Check your local App Store listing for pricing, availability and compatible devices.</span></p>
     <a href="#paper" class="text-link" onclick="this.closest('dialog').close()"><span class="zh">先试试活计算纸</span><span class="en">Try live paper</span> ↓</a>
   </div>
 </dialog>
@@ -59,20 +59,20 @@
           <span class="zh">看得见来路的活计算纸</span><span class="en">Live Calculation Paper</span>
         </div>
         <h1><span class="zh">一展一合，<br>算清每一笔<span class="accent">。</span></span><span class="en">Fold. Unfold.<br> Every step, clear<span class="accent">.</span></span></h1>
-        <p class="tagline" lang="en">The calculator iPhone Duo and iPad deserve.</p>
-        <p class="benefits"><span class="zh">一次买断 · 零订阅 · 零广告 · 100% 离线</span><span class="en">Buy once. No subscriptions. No ads. 100% offline.</span></p>
+        <p class="tagline"><span class="zh">适用于 iPhone 和 iPad，支持折叠屏布局</span><span class="en">For iPhone and iPad, with foldable layouts</span></p>
+        <p class="benefits"><span class="zh">一次买断 · 零订阅 · 零广告 · 核心计算离线运行</span><span class="en">Buy once. No subscriptions. No ads. Calculate offline.</span></p>
       </div></div>
       <div class="showcase">
         <div class="model-depth"><div class="models" id="models" data-shape="open">
           <div class="product-shadow"></div>
-          <div class="unfolded"><div class="wing left"><img data-art="hero" fetchpriority="high" width="1650" height="1180" alt="iPhone Duo" data-zh="iPhone Duo 展开后的合算画布、分账连线与悬浮键盘" data-en="Foldsum on an open iPhone Duo, with a linked bill and floating keypad"></div>
-            <div class="wing right" aria-hidden="true"><img data-art="hero" alt="" width="1650" height="1180"></div>
-            <div class="hinge-light" aria-hidden="true"></div>
+          <div class="unfolded"><div class="wing left"><img data-art="hero" fetchpriority="high" width="2853" height="2007" alt="" data-zh="展开的合算画布，连线将总价 180 引入六人分账，右侧是悬浮键盘" data-en="The expanded canvas links a total of 180 to a six-way split beside a floating keypad"></div>
+            <div class="wing right" aria-hidden="true"><img data-art="hero" alt="" width="2853" height="2007"></div>
+            <div class="fold-light" aria-hidden="true"></div>
           </div>
-          <div class="bezel folded" aria-hidden="true"><img data-art="outer" alt="iPhone Duo" data-zh="合上时的外屏速算与键盘" data-en="Quick calculation and keypad on the cover display"></div>
+          <div class="folded" aria-hidden="true"><img data-art="outer" alt="" data-zh="合上时的外屏速算与键盘" data-en="Quick calculation and keypad on the cover display"></div>
         </div></div>
-        <div class="switch shape-switch" role="group" data-zh="切换 iPhone Duo 形态" data-en="Change iPhone Duo position">
-          <button data-shape="closed" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 5h4"/></svg><span class="zh">合上外屏</span><span class="en">Folded</span></button>
+        <div class="switch shape-switch" role="group" data-zh="切换画布布局" data-en="Switch canvas layout">
+          <button data-shape="closed" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="5" y="2.5" width="14" height="19" rx="3"/></svg><span class="zh">合上外屏</span><span class="en">Folded</span></button>
           <button data-shape="open" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="M12 4v16"/></svg><span class="zh">展开内屏</span><span class="en">Unfolded</span></button>
         </div>
       </div>
@@ -132,7 +132,7 @@
     <div class="device-stage"><div class="stage-light" aria-hidden="true"></div>
     <div class="wrap">
       <div class="center reveal">
-        <p class="eyebrow">iPhone Duo · iPhone · iPad</p>
+        <p class="eyebrow"><span class="zh">多端体验</span><span class="en">Canvas layouts</span></p>
         <h2><span class="zh">换个角度，接着算</span><span class="en">One canvas. Every angle.</span></h2>
       </div>
       <div class="device-options" role="group" data-zh="选择显示方式" data-en="Choose a display">
@@ -177,8 +177,8 @@
         <h3 id="device-title"></h3><p id="device-text"></p>
         <small id="device-note">
           <span id="sharing-note" hidden>
-            <span class="zh">90° 双屏只读同步需 iPhone Duo 和相机权限，实时画面不留存、不上传。</span>
-            <span class="en">90° read-only sharing requires iPhone Duo and camera permission. The live feed is never saved or uploaded.</span>
+            <span class="zh">外屏为只读界面示意。同步需支持此功能的折叠设备和相机权限。合算不保存或上传相机画面。</span>
+            <span class="en">The read-only view is illustrative. Sharing requires a compatible foldable device and camera access. Foldsum never saves or uploads camera frames.</span>
           </span>
           <span id="layout-note"></span>
         </small>
@@ -187,11 +187,12 @@
     </div>
   </section>
 
-  <section id="excel" class="band">
+  <section id="xlsx" class="band">
+    <span id="excel" aria-hidden="true"></span>
     <div class="wrap">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">Excel · .xlsx</p><h2><span class="zh">换成表格，<br>公式依然会算</span><span class="en">Into Excel.<br>Formulas intact.</span></h2></div>
-        <p class="lead"><span class="zh">刚才的拼单，现在是一张工作表。点蓝色数字，看看它引用了哪些格子。合算还能把 Excel 里的算式连回画布。</span><span class="en">Here’s your order as a spreadsheet. Select a blue number to see its sources. In Foldsum, you can bring Excel formulas back onto the canvas, too.</span></p>
+        <div><p class="eyebrow"><span class="zh">.xlsx 表格</span><span class="en">.xlsx Spreadsheets</span></p><h2><span class="zh">换成表格，<br>公式依然会算</span><span class="en">New format.<br>Live formulas.</span></h2></div>
+        <p class="lead"><span class="zh">刚才的拼单，现在是一张工作表。点蓝色数字，看看它引用了哪些格子。合算支持与 Microsoft Excel 交换带公式的标准 .xlsx 文件。</span><span class="en">Here’s your order as a spreadsheet. Select a blue number to see its sources. Foldsum can exchange standard .xlsx files with Microsoft Excel, keeping supported formulas live.</span></p>
       </div>
       <div class="workbook">
         <div class="workbar">
@@ -220,7 +221,10 @@
       </div>
       </div>
       <div class="sheet-bottom">
-        <p><span class="zh">普通工作簿读取首张表。支持常用运算和部分函数，复杂公式可能保留缓存值或略过。</span><span class="en">Foldsum reads the first sheet of a regular workbook. Common operations and selected functions are supported. Complex formulas may use cached values or be skipped.</span></p>
+        <div>
+          <p><span class="zh">普通导入只读首张工作表。支持基础运算和部分函数，复杂公式可能保留缓存值或略过。</span><span class="en">Regular imports read the first sheet only. Foldsum supports basic arithmetic and selected functions. Complex formulas may use cached values or be skipped.</span></p>
+          <p><span class="zh">网页示例只有一张表。合算 App 导出的 .xlsx 可能另含隐藏工作表，用于复原画布和笔迹。分享前请核对。</span><span class="en">This web example has one sheet. An .xlsx export from the app may include a hidden sheet for restoring the canvas and handwriting. Review it before sharing.</span></p>
+        </div>
         <button id="download" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="zh">下载这份 .xlsx</span><span class="en">Download this .xlsx</span></button>
       </div>
     </div>
@@ -235,19 +239,19 @@
       <div class="input-pair">
         <article>
           <h3><span class="zh">从笔尖到算式</span><span class="en">From ink to math.</span></h3>
-          <p><span class="zh">用 Apple Pencil 或手指写下算式，转成可以改的数字。手画的圆、方框和箭头，也能自动规整。</span><span class="en">Write with Apple Pencil or a fingertip. Turn handwriting into editable math and tidy up circles, boxes and arrows.</span></p>
+          <p><span class="zh">用手指写下算式，或在兼容的 iPad 上使用 Apple Pencil。数字可以编辑，手画的圆、方框和箭头也能自动规整。</span><span class="en">Write with a fingertip or use Apple Pencil on a compatible iPad. Edit the numbers and tidy up hand-drawn circles, boxes and arrows.</span></p>
           <div class="ink-art"><img src="assets/ink.webp" alt="12 × 6 = 72" loading="lazy"></div>
         </article>
         <article class="speech">
           <h3><span class="zh">一句话，分两步算</span><span class="en">One sentence. Two steps.</span></h3>
-          <p><span class="zh">“8 箱，每箱 120，加运费 48，6 个人平摊。” 先核对解析出的步骤，再放到画布上。</span><span class="en">“Eight boxes at 120 each, plus 48 shipping, split six ways.” Check the steps before adding them to your canvas.</span></p>
+          <p><span class="zh">“8 箱，每箱 120，加运费 48，6 个人平摊。” 画布上，第一行算总价，第二行算人均。</span><span class="en">“Eight boxes at 120 each, plus 48 shipping, split six ways.” The first line gives the total. The next shows each person’s share.</span></p>
           <div class="speech-art">
             <div class="wave" aria-hidden="true"></div>
             <p>8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = <strong>168</strong></p>
           </div>
         </article>
       </div>
-      <small class="fineprint"><span class="zh">应用内听写使用 iPhone 端侧智能，100% 在本机处理，无需联网，不上传任何音频。需授予系统权限并安装可用的本地语音资源，也可直接键入。</span><span class="en">In-app dictation uses on-device intelligence on iPhone. It runs entirely offline and never uploads audio. System permissions and local speech resources are required. You can also type.</span></small>
+      <small class="fineprint"><span class="zh">语音与手写识别结果可能自动加入画布，可随时核对、编辑或一键撤销。端侧听写依赖系统支持、权限和本地语言资源，也可直接键入。</span><span class="en">Voice and handwriting recognition may add steps automatically. Review, edit or undo them with a tap. On-device dictation requires system support, permissions and local language resources. You can also type.</span></small>
     </div>
   </section>
 
@@ -305,7 +309,7 @@
         </article>
         <article class="piano">
           <h3><span class="zh">会弹琴的计算器</span><span class="en">A piano in your pocket.</span></h3>
-          <p><span class="zh">切到弹琴模式，数字键就变成琴键。试试 AR-7778 的复古音色。</span><span class="en">Open piano mode to turn number keys into notes. Try the vintage AR-7778 sound.</span></p>
+          <p><span class="zh">切到弹琴模式，数字键就变成琴键。轻点下方数字，试试复古计算器音色。</span><span class="en">Piano mode turns number keys into notes. Tap a key below to try the vintage calculator tone.</span></p>
           <div class="keys" role="group" data-zh="弹奏数字键" data-en="Play a key">
             <button type="button" data-key="4">4</button>
             <button type="button" data-key="5">5</button>
@@ -318,6 +322,7 @@
           <div class="keys" aria-hidden="true"><kbd>⌫</kbd><kbd>AC</kbd><kbd><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></kbd><span>→</span><kbd><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg></kbd></div>
         </article>
       </div>
+      <small class="fineprint"><span class="zh">计算与模板结果仅依据输入和示例参数试算，不构成财务、税务、法律或投资建议。请自行核对识别结果、合同约定与适用税率。</span><span class="en">Calculations and templates use your inputs and sample assumptions. These estimates do not constitute financial, tax, legal or investment advice. Check recognized values, contract terms and applicable tax rates.</span></small>
     </div>
   </section>
 
@@ -353,7 +358,8 @@
     <div class="wrap">
       <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
       <h2><span class="zh">计算，留在你的设备上</span><span class="en">Your calculations stay with you.</span></h2>
-      <p><span class="zh">无需账号，没有追踪。分享哪一笔，交给谁，由你决定。</span><span class="en">No account. No tracking. You choose what to share and with whom.</span></p>
+      <p><span class="zh">核心计算 100% 离线运行，无需账号，没有追踪。</span><span class="en">Core calculations run 100% offline. No account. No tracking.</span></p>
+      <small class="fineprint"><span class="zh">Siri、App Store 购买和外部分享由相应的系统服务或接收方处理。</span><span class="en">Siri, App Store purchases and external sharing are handled by the respective system services or recipients.</span></small>
       <a class="text-link" href="privacy.html"><span class="zh">阅读隐私政策</span><span class="en">Read the privacy policy</span> ↗</a>
     </div>
   </section>
@@ -363,6 +369,14 @@
   <a href="support.html"><span class="zh">使用支持</span><span class="en">Support</span></a>
   <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy</span></a>
   <a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a>
+  <div id="trademarks">
+    <p class="zh">Apple、iPhone、iPad、Apple Pencil、Siri、Spotlight 与 App Store 是 Apple Inc. 在美国及其他国家和地区的注册商标。IOS 是 Cisco 在美国及其他国家的商标或注册商标，经许可使用。</p>
+    <p class="en">Apple, iPhone, iPad, Apple Pencil, Siri, Spotlight and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license.</p>
+    <p class="zh">Microsoft 和 Excel 是 Microsoft Corporation 的商标。合算由独立开发者提供，与上述公司无隶属或赞助关系。</p>
+    <p class="en">Microsoft and Excel are trademarks of Microsoft Corporation. Foldsum is independently developed and is not affiliated with or sponsored by these companies.</p>
+    <p class="zh">黑巧克力和水晶玻璃的 3D 数字字形分别基于 Bodoni Moda 和 Ysabeau。黑巧克力的 Σ 采用 Noto Sans Math。三款开源字体均按 SIL OFL 1.1 授权。</p>
+    <p class="en">The 3D numerals in Dark Chocolate and Crystal Glass are based on Bodoni Moda and Ysabeau, respectively. Dark Chocolate uses Noto Sans Math for Σ. All three fonts are licensed under SIL OFL 1.1.</p>
+  </div>
 </div></footer>
 </body>
 </html>

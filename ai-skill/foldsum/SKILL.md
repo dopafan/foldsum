@@ -16,11 +16,13 @@ Give the user a model they can change. Preserve each input once, name it briefly
 
 Foldsum parses and calculates on the device, offline, with no Foldsum server or API key. An external assistant, Siri or a delivery channel has its own data policy. A URL, including Base64URL, is readable by anyone who receives it. Omit names, credentials and unrelated chat text. Show the user what will open. A link hands work to the installed app. It does not return a result to the chat or prove the user ran it.
 
+For calculations and templates, explain that results are estimates based on inputs and example assumptions. They do not constitute financial, tax, legal or investment advice. Ask the user to verify recognized values, contract terms and applicable tax rates.
+
 ## Link constraints
 
 A successful `import`, `solve` or `voice?text=` link creates and opens a new saved sheet. These three routes allow an optional `title`. Send only the specified nonempty query fields, once each. Omit credentials, ports and fragments. Do not add a path after these three hosts.
 
-- Keep the whole encoded URL within 16,384 UTF-8 bytes. Decoded payload JSON has the same ceiling. Use 1–60 steps with at most 256 tokens per expression. Switch to an Excel workbook for larger models.
+- Keep the whole encoded URL within 16,384 UTF-8 bytes. Decoded payload JSON has the same ceiling. Use 1–60 steps with at most 256 tokens per expression. Switch to an `.xlsx` workbook for larger models.
 - Trim names. A title takes at most 96 characters, a row label 64, a result note 128, and each appearance suggestion 32. Omit unused names. Do not send blank names, line breaks, control characters or bidirectional controls.
 - Finish any pen stroke, close modal sheets and let recognition finish before opening a link. If an input fails validation, correct its source. Never retry a successful import automatically.
 
@@ -161,7 +163,7 @@ When an authorized iOS automation runner is available, use the appropriate actio
 
 `RunTemplateIntent` accepts the seven keys above and `saved` for a unique saved name. For `values`, join numbers in card order with commas. Linear equations take six or twelve numbers in row order, including constants. `output` can be `details` (default JSON), `value` (last output), `delta`, `percentage` or `shares` (weighted only). For loans, `value` is total interest. Read the first output for the monthly payment. The solved value is `backsolve.input` and the resulting last value is `backsolve.substituted`. A readback operand such as `#1[2]` is not valid expression input.
 
-## Live-formula Excel handoff
+## Exchange live formulas in `.xlsx` spreadsheets
 
 Write a genuine `.xlsx`. Use the first sheet, keep the file at or below 32,000,000 bytes and use at most 512 numeric and formula cells combined. Put headers in row 1, short item labels in column A and numeric inputs in column B. Keep the grid unmerged. Store values as numbers and formulas as formulas. Treat user-supplied labels as text. Reuse the same cell for a shared input.
 
@@ -174,7 +176,9 @@ Write a genuine `.xlsx`. Use the first sheet, keep the file at or below 32,000,0
 | A5 People | B5 6 |
 | A6 Each | B6 `=B4/B5` |
 
-Prefer A1 references, arithmetic and `SUM` over contiguous numeric cells. Keep each range at 256 cells or fewer. Avoid merged headings, external links, macros, cross-sheet references and circular dependencies. Unsupported formulas may keep a cached number or be skipped. Reopen the file and verify that B4 and B6 are formulas. Share to Foldsum on iOS or use **Files → Import a sheet → Open in Canvas**. Check the import summary. Changing B3 to 48 should change B6 from 30 to 32. Export a fresh `.xlsx` to carry supported formulas back to Excel.
+Prefer A1 references, arithmetic and `SUM` over contiguous numeric cells. Keep each range at 256 cells or fewer. Avoid merged headings, external links, macros, cross-sheet references and circular dependencies. Unsupported formulas may keep a cached number or be skipped. Reopen the file and verify that B4 and B6 are formulas. Share to Foldsum on iOS or use **Files → Import a sheet → Open in Canvas**. Check the import summary. Changing B3 to 48 should change B6 from 30 to 32. Export a fresh `.xlsx` to keep supported formulas live in Microsoft Excel.
+
+For continued canvas editing, save a Foldsum document (compatible with the `.duocalc` format). For spreadsheet exchange, use standard `.xlsx`. Warn users that exports from the app may contain a hidden worksheet with canvas and handwriting data for restoring the document. Recipients can read this sheet. Review the entire file before sharing it.
 
 ## Five ready-to-open examples
 
@@ -246,3 +250,7 @@ Apply 5% off the first 1,000 and 10% off the remaining 500. Keep the two tiers s
 Send `10个人分20个西瓜`. Identify 20 watermelons as the quantity and 10 people as the divisor. Confirm `20 ÷ 10 ＝ 2` watermelons per person.
 
 [Open the text request](foldsum://voice?text=10%E4%B8%AA%E4%BA%BA%E5%88%8620%E4%B8%AA%E8%A5%BF%E7%93%9C)
+
+---
+
+Apple, iPhone, iPad and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. Microsoft and Excel are trademarks of Microsoft Corporation. Other trademarks belong to their respective owners.

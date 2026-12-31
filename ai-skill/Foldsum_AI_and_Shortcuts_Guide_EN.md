@@ -26,7 +26,7 @@ Foldsum parses and calculates offline on your device with no Foldsum server. Sir
 
 ## Siri, the Action button and a one-tap expense log
 
-**Ask Siri.** Say “Calculate with Foldsum.” Wait for the prompt and say “10 people split 20 watermelons.” Expect two per person. [Send the same request as text](foldsum://voice?text=10%20people%20split%2020%20watermelons) to skip dictation. In-app dictation needs microphone and speech recognition permissions and offline support for the language.
+**Ask Siri.** Say “Calculate with Foldsum.” Wait for the prompt and say “10 people split 20 watermelons.” Expect two per person. [Send the same request as text](foldsum://voice?text=10%20people%20split%2020%20watermelons) to skip dictation. In-app dictation needs microphone and speech recognition permissions and offline support for the language. Voice and handwriting recognition may add steps automatically. You can check, edit or undo them with a tap.
 
 **Assign the Action button.** In Shortcuts, tap **+**, find Foldsum, add **Open Foldsum**, set **Workspace mode** to **Voice calculation** and name it “Speak an expense.” For handwriting, save a second copy with **Handwriting** as the mode and name it “Write a calculation.” On a supported iPhone, go to [Settings → Action Button](https://support.apple.com/guide/shortcuts/apdfea15680b/ios), swipe to **Shortcut**, then choose one of the two. Press and hold to run it.
 
@@ -59,9 +59,9 @@ Search for the action names below in Shortcuts. Built-in phrases work directly w
 
 **Try a template.** In **Run template**, select **Split & Tip**, enter `180,6,0,0,0` for bill, people, tax rate, tip rate and personal adjustment, and change **All steps (JSON)** to **Result**. Expect 30. Omitted trailing inputs keep the model’s defaults. Other outputs include **Difference**, **Change (%)** and, for weighted models, **Weighted shares (%)**. Saved templates need a unique matching name. The Loan Payments template returns total interest as its last output. Read the first output on the canvas for the monthly payment.
 
-## Take a workbook to the canvas and back
+## Take an `.xlsx` workbook to the canvas and back
 
-Ask your assistant for an actual `.xlsx` with the model on the first sheet. Put item labels in column A and numeric inputs or formulas in column B. Write the formulas as live Excel cells, without a leading apostrophe.
+Ask your assistant for an actual `.xlsx` with the model on the first sheet. Put item labels in column A and numeric inputs or formulas in column B. Enter the formulas directly into cells, without a leading apostrophe.
 
 | Row | Column A | Column B |
 |---|---|---|
@@ -73,8 +73,10 @@ Ask your assistant for an actual `.xlsx` with the model on the first sheet. Put 
 | 6 | Each | `=B4/B5` |
 
 1. Share the workbook to Foldsum from Files or choose **Files → Import a sheet** in Foldsum. Check the preview and counts for live, cached and skipped formulas. Select **Open in Canvas**.
-2. Change delivery from 36 to 48 and check that each share rises from 30 to 32. Choose **Export .xlsx** to take the edited model back to Excel. Open it, change the headcount and check the formula bar and result.
-3. For the untouched source use **Files → Imports → Export original**. Keep a `.duocalc` document for further canvas edits. Check for ink and other canvas content before sharing an export.
+2. Change delivery from 36 to 48 and check that each share rises from 30 to 32. Choose **Export .xlsx**. You can open the file in Microsoft Excel, change the headcount and check the supported formulas and the result.
+3. For the untouched source use **Files → Imports → Export original**. Keep a Foldsum document (compatible with the `.duocalc` format) for further canvas edits.
+
+**Before sharing.** An `.xlsx` export from Foldsum may include a hidden worksheet with canvas and handwriting data for restoring your work on reimport. Recipients can read hidden sheets. Check the entire file before sharing it.
 
 For ordinary workbooks the file limit is 32,000,000 bytes, with up to 512 numeric and formula cells combined. Keep each sum range within 256 cells. Prefer arithmetic, same-sheet references and `SUM`. Avoid merged cells, external links and cross-sheet references. Complex formulas may fall back to a cached number or be skipped. Macros never run.
 
@@ -167,3 +169,9 @@ Keep the folder structure `foldsum/SKILL.md`. If your copy has a descriptive fil
 - **MCP / automation** — Use the specification as context. In your own [MCP server](https://modelcontextprotocol.io/docs/learn/server-concepts) you can implement a URL builder such as `build_foldsum_link`. Allow only documented paths and fields, validate the model and return the breakdown, expected result and URL. Let the user open it on the device. The skill file does not start a service. Foldsum itself needs no MCP server.
 
 Decode an unfamiliar link once and compare it with the intended rows. If it contains `%2523`, references are missing or the client cut it short, regenerate it from the original rows. Prefer a workbook for larger models. For help, email [foldsum0705@icloud.com](mailto:foldsum0705@icloud.com) with a sample that uses invented amounts.
+
+Calculations and templates use your inputs and sample assumptions. These estimates do not constitute financial, tax, legal or investment advice. Check recognized values, contract terms and applicable tax rates.
+
+---
+
+Apple, iPhone, iPad and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. Microsoft and Excel are trademarks of Microsoft Corporation. Other trademarks belong to their respective owners.

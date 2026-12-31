@@ -31,7 +31,7 @@
     $('.folded').setAttribute('aria-hidden', String(shape === 'open'));
     setPressed('.shape-switch button','shape',shape);
     const direction=shape==='open' ? 1 : -1;
-    play($('.hinge-light'),'hinge-sweep',[
+    play($('.fold-light'),'paper-fold',[
       {opacity:0,transform:'translateX('+(-direction*90)+'%) scaleX(.22)'},
       {opacity:.92,transform:'translateX(0) scaleX(.7)',offset:.47},
       {opacity:0,transform:'translateX('+(direction*130)+'%) scaleX(1.3)'}
@@ -334,11 +334,11 @@
   let device='dual', compact=true;
   function showDevice(animate=true) {
     const options={
-      outer:[t('合上，随手记一笔','Folded for quick math.'),t('在 iPhone Duo 外屏敲下数字，刚算的结果就在键盘上方。','On the cover display, your latest result sits just above the keys.')],
-      inner:[t('展开，连起每一步','Open for the whole picture.'),t('展开 iPhone Duo，刚才的算式还在。把悬浮键盘挪到一旁，留出空间整理连线。','Unfold iPhone Duo and pick up where you left off. Move the floating keypad to make room for linked calculations.')],
-      dual:[t('90°，面对面一起看','At 90°, share the other side.'),t('把手机立在桌上，你在内屏改账，对面的人在外屏核对。','Stand your phone on the table. Edit the bill inside while the person across from you checks the cover display.')],
-      phone:[t('iPhone，竖着也好算','Made for portrait on iPhone.'),t('从键盘往上看，单价、总价和每人的份额，来龙去脉都清楚。','Above the keypad, follow the unit price through the total to each person’s share.')],
-      pad:[t('iPad，并排核对','Side by side on iPad.'),t('一边读清单，一边算分摊。需要更多空间时，切回整张画布。','Keep the order beside the split, or expand the canvas when you need more room.'),t('分屏为布局示意，采用合算限宽窗口画面。','Split layout illustrated with a compact Foldsum window.')]
+      outer:[t('合上，随手记一笔','Folded for quick math.'),t('在外屏敲下数字，刚算的结果就在键盘上方。','On the cover display, your latest result sits just above the keys.')],
+      inner:[t('展开，连起每一步','Open for the whole picture.'),t('展开画布，刚才的算式还在。把悬浮键盘挪到一旁，留出空间整理连线。','Expand the canvas and pick up where you left off. Move the floating keypad to make room for linked calculations.')],
+      dual:[t('90°，面对面一起看','Share across the table at 90°.'),t('你在内屏把每份餐费改为 21，对方在外屏同步看到总价 162、人均 27。','Change the meal price to 21 on the inner canvas. The other person sees the total update to 162 and the split to 27 each.')],
+      phone:[t('竖屏，单手查看','A portrait layout.'),t('在 iPhone 上，从键盘往上看，单价、总价和每人的份额一目了然。','On iPhone, follow the unit price through the total to each person’s share above the keypad.')],
+      pad:[t('并排核对','Compare side by side.'),t('在 iPad 上一边读清单，一边算分摊。需要更多空间时，切回整张画布。','On iPad, keep the order beside the split or expand the canvas when you need more room.'),t('分屏为布局示意，采用合算限宽窗口画面。','Split layout illustrated with a compact Foldsum window.')]
     };
     const mode=device==='pad'&&compact?'compact':device;
     setPressed('[data-device]','device',device);
@@ -363,7 +363,7 @@
     $('#device-image')?.removeAttribute('id');
     const image=next.querySelector('img');
     image.id='device-image';
-    image.alt=device==='dual' ? t('同一台折成直角的 iPhone Duo，左图内屏将六人拼餐倒推至每人 27，右图外屏同步显示总额 162 和每人应付 27。','Two views of one iPhone Duo folded upright. On the left, the inner display solves for $27 per person. On the right, the read-only cover shows $162 split six ways.') : options[device][0];
+    image.alt=device==='dual' ? t('同一台折叠设备立在桌上。左图内屏将六人拼餐倒推至每人 27，右图只读外屏同步显示总价 162 和每人 27。','Two views of one foldable device standing upright. On the left, the inner canvas solves for 27 per person. On the right, the read-only cover shows 162 split six ways.') : options[device][0];
     $('#device-title').textContent=options[device][0];
     $('#device-text').textContent=options[device][1];
     $('#sharing-note').hidden=device!=='dual';
@@ -391,9 +391,9 @@
     ['fur','樱花长绒','Sakura Fur','胖圆软笔，绒毛顺着笔画转弯。轻点一下，听见柔软的沙沙声。','Plump, rounded strokes. Fine fibers follow every bend, with a soft rustle on contact.'],
     ['jelly','葡萄果冻','Grape Jelly','宽圆糖果体，圆润的截面裹住细小气泡。轻按，听它弹回来。','Wide candy lettering wraps tiny air bubbles in soft curves. A tap springs back with a pop.'],
     ['ice','冰川冰晶','Glacier Ice','建筑感方体，三道切棱折出冰蓝的光。落下一笔，声音清脆。','Squared forms with three beveled facets catch the blue light. Each stroke lands with a crisp tick.'],
-    ['chocolate','黑巧克力','Dark Chocolate','Didot Bold 的粗细对比，配上双层斜肩。按下去，像掰开一格黑巧。','Didot Bold meets double bevels. A firm press has the dry snap of a square of dark chocolate.'],
-    ['glass','水晶玻璃','Crystal Glass','Optima Bold 的圆拱截面，光线沿着字身流动。轻触，留下一声透亮的回响。','An arched Optima Bold profile carries light along the stroke. A light touch leaves a clear, ringing tail.'],
-    ['metal','原色拉丝钛','Brushed Titanium','DIN Alternate Bold，45° 精切倒角，横向拉丝。每次落键都干脆利落。','DIN Alternate Bold with 45° machined bevels and a horizontal grain. Each keystroke ends in a precise click.']
+    ['chocolate','黑巧克力','Dark Chocolate','粗细分明的笔画，配上双层斜肩。按下去，像掰开一格黑巧。','Bold strokes taper to fine edges. A firm press has the dry snap of a square of dark chocolate.'],
+    ['glass','水晶玻璃','Crystal Glass','光线沿着圆拱形的笔画流动。轻触，留下一声透亮的回响。','Light travels along the curved strokes. A gentle touch leaves a clear, ringing tail.'],
+    ['metal','原色拉丝钛','Brushed Titanium','细密的横向拉丝，棱角处透出冷光。每次落键都干脆利落。','Light catches the edges of the brushed metal. Each keystroke ends in a precise click.']
   ];
   let material=0;
   const sample=$('#sample');

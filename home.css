@@ -1,4 +1,4 @@
-/* The device rests on the crease between two sheets. */
+/* Two paper layouts share a single canvas. */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,#fff 14%,#f5f5f7 84%)}
 .fold,.fold:before,.fold:after{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .fold{left:32%;background:linear-gradient(107deg,transparent 38%,#b9bbc01c 57%,#dddfe439 76%,#fff0);clip-path:polygon(23% 0,100% 0,100% 100%,0 100%)}
@@ -21,13 +21,13 @@ h1{font-size:min(5.85vw,79px);line-height:1.14;margin-left:-.045em;letter-spacin
 .cta svg{width:18px;height:18px;stroke-width:2.1;transition:transform .28s}
 .cta:hover svg{transform:translateY(2px)}
 .showcase{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;align-items:center;gap:38px;padding-left:3%;transform:translateY(5px)}
-.models{width:100%;position:relative;aspect-ratio:1650/1180;perspective:1700px;isolation:isolate}
-.product-shadow{position:absolute;inset:15% 5% 1.5%;border-radius:12%;background:#0b0c1473;filter:blur(22px);transform:translateY(18px) rotate(1deg);z-index:-1;transition:transform .64s var(--ease)}
+.models{--paper-radius:clamp(10px,1.5vw,22px);width:100%;position:relative;aspect-ratio:2853/2007;isolation:isolate}
+.product-shadow{position:absolute;inset:15% 5% 1.5%;border-radius:12%;background:#17202f38;filter:blur(24px);transform:translateY(18px);z-index:-1;transition:transform .64s var(--ease)}
 .unfolded,.folded{position:absolute;}
 .unfolded{inset:0;width:100%;height:100%}
-.bezel,.screen-frame,.split-screen{background:linear-gradient(120deg,#d6d6d7,#47474b 5%,#b2b2b3 14%,#3f3f42 58%,#dfdfdf 92%,#46464c);padding:3px;box-shadow:0 1px 2px #0004,0 3px 4px #0002}
-.bezel img,.screen-frame img{display:block;width:100%;height:100%;border:6px solid #101013;border-radius:inherit}
-.folded{inset:0;margin:auto;height:100%;aspect-ratio:1398/2034;border-radius:11%/7.6%;transform:rotateY(-72deg) scale(.94);opacity:0}
+.unfolded,.folded{filter:drop-shadow(0 1px 1px #1d243422) drop-shadow(0 7px 18px #252c371a)}
+.folded img,.screen-frame img{display:block;width:100%;height:100%;border-radius:inherit}
+.folded{inset:0;margin:auto;height:100%;aspect-ratio:748/1089;border-radius:var(--paper-radius);transform:rotateY(-72deg) scale(.94);opacity:0}
 .models[data-shape=closed] .folded{transform:rotateY(0) scale(1);opacity:1;transition-delay:.13s,.1s}
 .models[data-shape=closed] .product-shadow{transform:translateY(16px) scaleX(.47)}
 .switch{display:inline-flex;align-items:center;background:#e6e6ea;border:1px solid #00000003;border-radius:40px;padding:4px;gap:2px}
@@ -104,19 +104,18 @@ h3{font-size:31px;line-height:1.2;letter-spacing:-.035em;font-weight:640}
 .device-options button[aria-pressed=true]{color:white;border-color:var(--accent)}
 .device-options button:hover{color:white}
 .device-layer{height:clamp(380px,46vw,535px);display:grid;place-items:center}
-.screen-frame,.split-screen{border-radius:6%/8%;height:100%;max-width:100%;max-height:100%;overflow:hidden;aspect-ratio:1320/929}
+.screen-frame,.split-screen{border-radius:clamp(8px,1.15vw,18px);height:100%;max-width:100%;max-height:100%;overflow:hidden;aspect-ratio:1320/929;box-shadow:0 0 0 3px #ffffff26,0 0 0 4px #ffffff36,0 14px 32px #0003}
 .device-layer{grid-template:100% / 100%}
 .device-layer[data-mode=dual] .screen-frame{position:relative;overflow:visible;height:auto;width:min(100%,1123px);border-radius:0;padding:0;aspect-ratio:21/10;background:none;box-shadow:none}
 .device-layer[data-mode=dual] img{border:none;object-fit:contain}
 .dual-views{position:absolute;inset:100% 0 auto;display:grid;grid-template-columns:1fr 1fr;color:#bbbcc3;text-align:center;font-size:14px;line-height:1.45;font-weight:500}
 .dual-math{display:none}
 #sharing-note{display:block;text-wrap:balance}
-.device-layer[data-mode=outer] .screen-frame{border-radius:11%/7.5%;aspect-ratio:748/1089}
-.device-layer[data-mode=phone] .screen-frame{border-radius:16%/7.35%;aspect-ratio:525/1140}
+.device-layer[data-mode=outer] .screen-frame{aspect-ratio:748/1089}
+.device-layer[data-mode=phone] .screen-frame{aspect-ratio:525/1140}
 .device-layer[data-mode=pad] .screen-frame{aspect-ratio:4/3}
-.device-layer[data-mode=pad] .screen-frame img{border-width:12px}
 .device-layer[data-mode=compact]{background:none}
-.split-screen{display:flex;align-items:stretch;justify-content:center;gap:6px;border:10px solid #161618;outline:2px solid #929296;background:black;aspect-ratio:4/3}
+.split-screen{display:flex;align-items:stretch;justify-content:center;gap:6px;background:#28282b;aspect-ratio:4/3}
 .split-screen>*{border-radius:8px;min-width:0}
 .split-screen img{height:100%;max-width:45%;width:auto}
 .invoice{display:flex;flex-direction:column;justify-content:center;text-align:left;background:white;font-size:clamp(14px,2vw,24px);flex:1;padding:7%;color:var(--ink);font-weight:600}
@@ -125,9 +124,11 @@ h3{font-size:31px;line-height:1.2;letter-spacing:-.035em;font-weight:640}
 #pad-toggle{display:flex;color:#eee;border-bottom:1px solid #888;font-size:15px;margin:20px auto 0}
 .caption{text-align:center;margin:35px auto 0;max-width:710px}
 .caption h3{font-size:26px}
-.caption p{margin:8px auto;line-height:1.45;font-size:18px}
+.caption p{margin:8px auto;text-wrap:balance;line-height:1.45;font-size:18px}
 .caption small,.fineprint,.sheet-bottom p{font-size:13px;color:var(--sub);line-height:1.6}
 /* Workbook preview shares the same input model as live paper. */
+#xlsx{position:relative}
+#excel{position:absolute;top:0} /* Preserve published links to the original section. */
 .workbook{background:var(--light);padding:0 22px 22px}
 .workbar{padding:0 10px;border:none}
 .workbar .switch button{font-size:14px;min-height:32px}
@@ -155,6 +156,7 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
 :is(#sheet-paper,.paper-copy) a{color:var(--blue)}
 .sheet-bottom{margin-top:24px;gap:38px}
 .sheet-bottom p{max-width:700px}
+.sheet-bottom p+p{margin-top:8px}
 .input-pair,.bento{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:52px}
 .input-pair article,.bento article{position:relative;display:flex;flex-direction:column;isolation:isolate;background:white;overflow:hidden;border-radius:32px;padding:clamp(32px,3.8vw,52px)}
 .input-pair p,.bento p{margin-top:14px;max-width:540px}
@@ -186,6 +188,7 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
 .swatches button:nth-child(1) img,.swatches button:nth-child(3) img,.swatches button:nth-child(4) img{clip-path:inset(0 0 0 64%);right:5px}
 .swatches button:nth-child(2) img{right:3px}
 .swatches button:nth-child(n+5) img{clip-path:inset(0 0 0 62%);right:8px}
+.swatches button:nth-child(6) img{clip-path:inset(0 0 0 66%);right:7px}
 .bento{grid-template-columns:repeat(5,minmax(0,1fr))}
 .bento article{min-height:368px;grid-column:span 2}
 .bento .templates,.bento .undo{grid-column:span 3}
@@ -225,7 +228,8 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
 .privacy{padding:90px 0}
 .privacy svg{width:50px;height:50px;margin:0 auto 24px;color:var(--blue)}
 .privacy h2{font-size:clamp(36px,4vw,54px)}
-.privacy p{margin:20px 0;color:var(--sub);font-size:19px}
+.privacy p{margin:20px 0;text-wrap:balance;color:var(--sub);font-size:19px}
+.privacy .fineprint{margin:0 auto 20px;text-wrap:balance}
 @media(max-width:1050px){
   .hero-grid{min-height:630px}
   .identity{font-size:17px}
@@ -287,15 +291,13 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
   .intro{transform:none}
   h1{font-size:min(12.65vw,70px);letter-spacing:-.05em;line-height:1.09;margin:0}
   :lang(en) h1{font-size:min(11.25vw,63px);line-height:1.06}
-  h1 .zh{display:inline-block;transform:translateX(.15em)}
+  h1 .zh{display:inline-block;padding-inline-start:.3em}
   .tagline,.benefits{margin:21px auto 0;max-width:none;text-wrap:balance}
   .tagline{font-size:clamp(14px,4.12vw,18px);letter-spacing:-.027em}
   .benefits{font-size:clamp(12px,3.5vw,15px);margin-top:7px}
   .showcase{padding:0;width:min(96%,490px);gap:29px;margin-top:36px;transform:none}
   .models{perspective:930px}
   .product-shadow{filter:blur(13px);bottom:4%}
-  .bezel,.screen-frame{padding:2px}
-  .bezel img,.screen-frame img{border-width:4px}
   .try-link{position:static;margin-top:23px;align-self:center}
   .hero .cta{background:none;color:var(--blue);font-size:16px;border-radius:0;padding:12px 5px;gap:5px}
   .hero .cta svg{width:17px}
@@ -332,8 +334,7 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
   .device-options button{padding:0 6px;font-size:14px;min-height:44px}
   .dual-views .en span{display:none}
   .device-layer[data-mode=inner] .screen-frame,.device-layer[data-mode=pad] .screen-frame,.split-screen{width:99%}
-  .device-layer[data-mode=pad] .screen-frame img{border-width:7px}
-  .split-screen{border-width:5px;padding:0;gap:3px}
+  .split-screen{gap:3px}
   .invoice{padding:5%}
   .caption{margin-top:27px}
   .caption h3{font-size:22px}

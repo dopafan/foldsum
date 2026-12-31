@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="合算使用帮助、AI 与快捷指令开放协议。Foldsum support, App Intents, Siri, URL schemes, SKILL.md and Excel workflows.">
+<meta name="description" content="合算使用帮助、AI 与快捷指令开放协议。Foldsum support, App Intents, Siri, URL schemes, SKILL.md and .xlsx workflows.">
 <title>合算支持 · Foldsum Support</title>
 <link rel="icon" href="Foldsum.svg">
 <script src="site.js"></script>
@@ -23,9 +23,9 @@
     <nav id="nav-links" data-zh="主导航" data-en="Main">
       <a href="index.html#paper"><span class="zh">活计算纸</span><span class="en">Live paper</span></a>
       <a href="index.html#devices"><span class="zh">多端体验</span><span class="en">Devices</span></a>
-      <a href="index.html#excel">Excel</a>
+      <a href="index.html#xlsx"><span class="zh">.xlsx 表格</span><span class="en">.xlsx Spreadsheets</span></a>
       <a href="index.html#materials"><span class="zh">材质</span><span class="en">Materials</span></a>
-      <a href="index.html#connect"><span class="zh">AI 接入</span><span class="en">AI &amp; Siri</span></a>
+      <a href="index.html#connect"><span class="zh">AI 接入</span><span class="en">AI setup</span></a>
       <a data-page="support" href="support.html"><span class="zh">支持</span><span class="en">Support</span></a>
       <a data-page="privacy" href="privacy.html"><span class="zh">隐私</span><span class="en">Privacy</span></a>
     </nav>
@@ -43,22 +43,25 @@
   <div>
     <form method="dialog"><button data-zh="关闭" data-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
     <img src="Foldsum.svg" width="72" height="72" alt="">
-    <h2 id="available-title"><span class="zh">即将登陆 App Store</span><span class="en">Coming to the App Store</span></h2>
-    <p><span class="zh">上架后，在 App Store 搜索「合算」。一次购买，即可在 iPhone Duo、iPhone 和 iPad 上使用。</span><span class="en">Search for Foldsum at launch. One purchase covers iPhone Duo, iPhone and iPad.</span></p>
+    <h2 id="available-title"><span class="zh">在 App Store 查找合算</span><span class="en">Find Foldsum on the App Store</span></h2>
+    <p><span class="zh">上架后可搜索「合算 - 活计算纸」。美国 App Store 一次性售价 $2.99。价格、可用地区与兼容设备以当地 App Store 页面为准。</span><span class="en">Search for “Foldsum Calculator” at launch. Pay $2.99 once on the U.S. App Store. Check your local App Store listing for pricing, availability and compatible devices.</span></p>
     <a href="index.html#paper" class="text-link" onclick="this.closest('dialog').close()"><span class="zh">先试试活计算纸</span><span class="en">Try live paper</span> ↓</a>
   </div>
 </dialog>
 <main class="document" id="main">
-<article class="zh" lang="zh-Hans"><header><h1>合算支持</h1><p>一展一合，算清每一笔。<br>看得见来路的活计算纸。<br>App Store 搜索「合算」下载</p></header>
+<article class="zh" lang="zh-Hans"><header><h1>合算支持</h1><p>从一笔分账开始，试试联动、倒推和表格导入。</p></header>
 <div class="guide"><div class="math">8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = 168</div><p>试试六人拼单。将第一行的总价关联到下一行，再改单价，每个人的新份额就算好了。</p></div><details open><summary>为什么出现了虚线？</summary><p>你输入的数值与前一步的结果相同。点“关联”确认引用，虚线会变成实线，前面的数值变化时，后面的算式会重算。如果只是碰巧相同，继续独立输入即可。</p></details>
 <details><summary>如何比较试算前后的数值？</summary><p>点四格图标，打开“演示场景”中的“改价试算”。拖动刻度尺，查看读数区的原值、差额和比例。点“取消”返回原值，点“应用”保留修改。</p></details>
-<details><summary>语音不可用时还能算吗？</summary><p>可以。点麦克风图标进入语音面板，键入一句话或选择内置示例。要听写，请在系统设置中允许麦克风和语音识别，并确认设备支持当前语言的离线识别。合算在本机转写，不保存录音。Siri 由 Apple 提供，适用系统隐私设置。</p></details>
+<details><summary>语音不可用时还能算吗？</summary><p>可以。点麦克风图标进入语音面板，键入一句话或选择内置示例。端侧听写依赖设备的系统能力和本地语言资源，还需麦克风与语音识别权限。合算在本机转写，不保存录音。</p><p>语音与手写识别结果可能自动加入画布，你可随时核对、编辑或一键撤销。</p></details>
 <details><summary>如何把手写转换为算式？</summary><p>点画笔图标，用笔工具在同一行写出简单算式，例如 1 + 1。停笔片刻，等待识别，或点笔迹旁的“转算式”。若未识别，请拉开字符间距再试，也可以直接用键盘输入。</p></details>
-<details><summary>为什么有些 Excel 公式没有联动？</summary><p>普通 .xlsx 文件只读首张表，上限为 32 MB，数值和公式单元格合计不超过 512 个。支持四则运算、引用和 SUM、AVERAGE、ROUND 等常见函数。复杂公式或跨表引用可能保留缓存数值或略过，不执行宏。可在导入摘要中核对。UTF-8 CSV 文件上限为 4 MB。</p></details>
-<details><summary>在哪里取回导入的原件？</summary><p>打开文件夹，在“导入的文件”中找到相应记录，点“导出原文件”。要保留可继续编辑的画布，另存为 .duocalc 文档。删除 App 前请先备份。</p></details>
+<details><summary>为什么 .xlsx 表格中的部分公式没有联动？</summary><p>合算支持与 Microsoft Excel 交换带公式的标准 .xlsx 文件。普通导入只读首张工作表，文件上限为 32 MB，数值和公式单元格合计不超过 512 个。支持四则运算、引用和 SUM、AVERAGE、ROUND 等常见函数。复杂公式或跨表引用可能保留缓存数值或略过，不执行宏。请核对导入摘要。UTF-8 CSV 文件上限为 4 MB。</p></details>
+<details><summary>在哪里取回导入的原件？</summary><p>打开文件夹，在“导入的文件”中找到相应记录，点“导出原文件”。要继续编辑画布，可另存为合算文档（兼容 .duocalc 格式）。要与他人交换表格，可导出标准 .xlsx 文件。删除 App 前请先备份。</p></details>
+<details><summary>分享表格或计算链接前要检查什么？</summary><p>App 导出的 .xlsx 文件可能包含用于双向复原画布和笔迹的隐藏工作表。接收方可以读取隐藏内容，请先核对整个文件。只需分享结果时，可改发核对过的图片。</p><p>计算链接可还原原文。粘贴、运行剪贴板算账或打开指向该功能的链接时，合算会读取相应内容。请先检查链接来源和剪贴板，去除敏感信息。</p></details>
 <details><summary>小组件为什么没有显示结果？</summary><p>先完成一笔计算，点四格图标并选“置顶到小组件”，再从主屏幕添加合算小组件。小号组件可微调输入，中号组件显示最近计算。系统决定刷新时间。如果仍未更新，打开合算核对置顶状态。</p></details>
-<details><summary>为什么需要相机权限？</summary><p>iPhone Duo 展开约 90° 时，你可以开启外屏同步，让对面的人只读查看计算。该功能需相机权限，系统会启动相机会话。合算收到视频帧后立即丢弃，不拍照、不录像、不将画面写入磁盘或上传。点“关闭外屏同步”即可停止，拒绝授权仍可计算。</p></details>
+<details><summary>为什么需要相机权限？</summary><p>在支持双屏共享的折叠设备上，展开约 90° 时，你可以开启外屏同步，让对面的人只读查看计算。该功能需相机权限，系统会启动相机会话。合算收到视频帧后立即丢弃，不拍照、不录像、不将画面写入磁盘或上传。点“关闭外屏同步”即可停止，拒绝授权仍可计算。</p></details>
 <details><summary>保存长图会读取相册吗？</summary><p>仅在你点“保存到相册”时，合算才请求仅添加权限，写入所选计算长图，不读取相册。也可通过分享存到“文件”。</p></details>
+<details><summary>哪些功能可以离线用？</summary><p>核心计算 100% 离线运行，无需账号。Siri、App Store 购买与外部分享由相应的系统服务或接收方处理，可能需要联网。</p></details>
+<details><summary>怎样撤回权限、删除本地数据？</summary><p>进入系统“设置 → 隐私与安全性”，分别在麦克风、语音识别、相机或照片下关闭合算的权限。撤回授权不影响键盘计算，也不会删除已有文档。</p><p>应用内可清空草稿、删除自建模板。要移除应用及本地数据，请先导出需要的文档，再选择“删除 App”。“卸载 App”会保留文稿与数据。原件、相册图片、分享副本和备份请另行管理。详见<a href="privacy.html#zh-Hans">隐私政策</a>。</p></details>
 <section class="protocol" id="ai-zh-Hans" aria-labelledby="ai-title-zh">
 <h2 id="ai-title-zh">AI 与快捷指令开放协议</h2>
 <p>试试页首的六人拼单。<a href="foldsum://import?title=Order&amp;steps=8%2A120%2B48%0A%231%2F6">在合算里打开这两行</a>，把运费从 48 改为 60，人均就从 168 变成 170。第二行的 <code>#1</code> 引用第一行的结果。</p>
@@ -86,23 +89,27 @@
 <dt><code>foldsum://mode/&lt;mode&gt;</code></dt><dd>选用 <code>calculator</code>、<code>ink</code>、<code>voice</code>、<code>piano</code>、<code>templates</code> 或 <code>studio</code>，例如<a href="foldsum://mode/ink">手写</a>。</dd>
 </dl>
 <p>导入、倒推和文字算账链接会新建算本。最多 60 步，完整链接最多 16,384 字节。把 <code>SKILL.md</code> 附给 ChatGPT 或 Claude，请它按规范生成可编辑的计算链接。若聊天窗口无法打开链接，复制完整网址，用快捷指令的「打开 URL」运行。</p>
-<p>也可以让助手把标签和公式写进 <code>.xlsx</code> 的首张工作表。分享给合算，核对导入摘要，点「转为活画布」。改完再导出，支持的公式可在 Excel 中继续计算。</p>
+<p>也可以让助手把标签和公式写进 <code>.xlsx</code> 的首张工作表。分享给合算，核对导入摘要，点「转为活画布」。改完再导出，支持的公式仍可计算。向外分享前请检查隐藏工作表中的画布和笔迹信息。</p>
 <p class="resources"><a href="ai-skill/合算_AI与快捷指令接入指南_CN.md">中文接入指南</a><a href="ai-skill/foldsum/SKILL.md" download="SKILL.md">下载 SKILL.md</a></p>
 <small>合算在本机离线计算，无需服务器。链接可以还原原文，请先隐去敏感信息。外部助手和 Siri 按各自的隐私设置处理内容。</small>
 </section>
+<section><h2>试算与复核</h2><p>计算与模板结果仅依据你的输入与示例参数试算，不构成财务、税务、法律或投资建议。请自行核对识别结果、合同约定与适用税率。</p></section>
 <aside><h2>仍然需要帮助？</h2><p>请说明设备型号、系统与应用版本、操作步骤和预期结果。请先遮住姓名、金额等敏感信息。</p><address><a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a></address></aside>
-<footer><span>合算 · Foldsum</span><a href="privacy.html#zh-Hans">隐私政策 ↗</a></footer>
+<footer><a href="index.html#trademarks">合算 · 商标声明</a><a href="privacy.html#zh-Hans">隐私政策 ↗</a></footer>
 </article>
-<article class="en" lang="en"><header><h1>Foldsum support</h1><p>Fold. Unfold. Every step, clear.<br>Live Calculation Paper for iPhone Duo, iPhone, and iPad. $2.99 once. No subscriptions.</p></header>
+<article class="en" lang="en"><header><h1>Foldsum support</h1><p>Start with a shared bill. Try linked steps, backsolving and spreadsheet imports.</p></header>
 <div class="guide"><div class="math">8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = 168</div><p>Split an order six ways. Link the total to the next line, then change the unit price to see the new share per person.</p></div><details open><summary>Why did a dotted line appear?</summary><p>The value you entered matches an earlier result. Tap Link to connect the two values. The line becomes solid and later steps recalculate when the original changes. If the match is a coincidence, continue without linking.</p></details>
 <details><summary>How do I compare two prices?</summary><p>Tap the four squares, then Examples → Try a price. Slide the ruler and compare the old value, difference and percentage in the readout. Cancel restores the original price. Apply keeps the change.</p></details>
-<details><summary>Can I calculate without dictation?</summary><p>Yes. Open the microphone panel and type a sentence or choose a built-in example. For dictation, allow Microphone and Speech Recognition in Settings and check that your device supports offline recognition for the language. Foldsum transcribes on your device and doesn’t save recordings. Siri is a separate Apple service subject to your system privacy settings.</p></details>
+<details><summary>Can I calculate without dictation?</summary><p>Yes. Open the microphone panel and type a sentence or choose an example. On-device dictation requires system support, local language resources and permission to use the microphone and speech recognition. Foldsum transcribes locally and doesn’t save recordings.</p><p>Voice and handwriting recognition may add steps to the canvas automatically. You can review and edit them or undo the change with one tap.</p></details>
 <details><summary>How do I convert handwriting?</summary><p>Tap the pen and write a simple expression such as 1 + 1 on one line. Pause briefly for recognition or tap Convert near the strokes. If it fails, try spacing the characters apart or use the keypad.</p></details>
-<details><summary>Why are some Excel formulas no longer live?</summary><p>For ordinary .xlsx files, Foldsum reads the first sheet only, up to 32 MB and 512 numeric or formula cells. Arithmetic, references and functions such as SUM, AVERAGE and ROUND are supported. Complex or cross-sheet formulas may use a cached number or be skipped. Check the import summary. Macros never run. UTF-8 CSV files are limited to 4 MB.</p></details>
-<details><summary>Where is my original file?</summary><p>Open the folder, find the document under Imports and choose Export original. To keep editing the canvas later, save a separate .duocalc document. Back up any files you need before deleting the app.</p></details>
+<details><summary>Why did some .xlsx formulas stop updating?</summary><p>Foldsum can exchange standard .xlsx files with Microsoft Excel. Regular imports read only the first sheet, up to 32 MB and 512 numeric or formula cells combined. Arithmetic, references and functions such as SUM, AVERAGE and ROUND are supported. Complex or cross-sheet formulas may use a cached number or be skipped. Check the import summary. Macros never run. UTF-8 CSV files are limited to 4 MB.</p></details>
+<details><summary>Where is my original file?</summary><p>Open the folder, find the document under Imports and choose Export original. Save a separate Foldsum document (compatible with the .duocalc format) to keep editing the canvas, or export a standard .xlsx file to exchange spreadsheets. Back up your work before deleting the app.</p></details>
+<details><summary>What should I check before sharing a file or link?</summary><p>An .xlsx export from the app may include a hidden worksheet with canvas and handwriting data for restoring your work on reimport. Recipients can read hidden sheets. Check the entire file before sharing it. If only the result is needed, consider sharing an image you have checked.</p><p>Anyone with a calculation link can read its contents. Pasting, running a clipboard calculation or opening a link to that action can read clipboard data. Check the source and clipboard contents first and remove sensitive information.</p></details>
 <details><summary>Why is my widget empty?</summary><p>Finish a calculation, tap the four squares and choose Pin to widgets. Add Foldsum on the Home Screen. Use the small widget to adjust an input and the medium widget to see the latest calculation. iOS schedules refreshes. If needed, reopen Foldsum and check the pin.</p></details>
-<details><summary>Why does Foldsum ask for camera access?</summary><p>With iPhone Duo open at about 90°, choose Share on Outer Display to let someone across the table see a read-only view. This starts a camera session with your permission. Foldsum immediately discards each frame. It never takes photos, records video, writes frames to disk, or uploads them. Tap Stop Sharing to end the session. If you decline, you can still calculate.</p></details>
+<details><summary>Why does Foldsum ask for camera access?</summary><p>On a compatible foldable device, open the screen to about 90° and choose Share on Outer Display to let someone across the table see a read-only view. This starts a camera session with your permission. Foldsum immediately discards each frame. It never takes photos, records video, writes frames to disk, or uploads them. Tap Stop Sharing to end the session. If you decline, you can still calculate.</p></details>
 <details><summary>Can Foldsum see my photos?</summary><p>Only Save to Photos requests add-only access. Foldsum saves the calculation image you selected and can’t browse your library with this permission. To skip Photos, use Share Image and choose Save to Files.</p></details>
+<details><summary>What works offline?</summary><p>Core calculations run 100% offline without an account. Siri, App Store purchases and external sharing are handled by the respective system services or recipients and may require a connection.</p></details>
+<details><summary>How do I revoke access and delete local data?</summary><p>In Settings → Privacy &amp; Security, open Microphone, Speech Recognition, Camera or Photos and turn off access for Foldsum. You can still use the keypad. Revoking access leaves existing documents in place.</p><p>Clear a draft or delete a custom template in the app. To remove the app and its local data, export any files you need first, then choose Delete App. Offload App keeps documents and data. Manage originals, images in Photos, shared copies and backups separately. See the <a href="privacy.html#en">privacy policy</a>.</p></details>
 <section class="protocol" id="ai-en" aria-labelledby="ai-title-en">
 <h2 id="ai-title-en">AI Assistants, Shortcuts &amp; URL Schemes</h2>
 <p><a href="foldsum://import?title=Order&amp;steps=8%2A120%2B48%0A%231%2F6">Open the six-way split above</a> in Foldsum. Change shipping from 48 to 60 and each share rises from 168 to 170. The second row uses <code>#1</code> to refer to the first result.</p>
@@ -130,12 +137,13 @@
 <dt><code>foldsum://mode/&lt;mode&gt;</code></dt><dd>Use <code>calculator</code>, <code>ink</code>, <code>voice</code>, <code>piano</code>, <code>templates</code> or <code>studio</code>. Try <a href="foldsum://mode/ink">handwriting</a>.</dd>
 </dl>
 <p>Import, solve and text links save a new sheet. Keep to 60 steps and 16,384 bytes per URL. Attach <code>SKILL.md</code> to a ChatGPT or Claude conversation and request an editable Foldsum link. If the chat blocks the link, copy its full address into Shortcuts and use Open URLs.</p>
-<p>For a workbook, ask for labels and live formulas on the first sheet of an <code>.xlsx</code>. Share it to Foldsum, check the import summary and choose Open in Canvas. Export again to keep supported formulas live in Excel.</p>
+<p>For a workbook, ask for labels and live formulas on the first sheet of an <code>.xlsx</code>. Share it to Foldsum, check the import summary and choose Open in Canvas. Export again to keep supported formulas live. Check hidden sheets for canvas and handwriting data before sharing.</p>
 <p class="resources"><a href="ai-skill/Foldsum_AI_and_Shortcuts_Guide_EN.md">English integration guide</a><a href="ai-skill/foldsum/SKILL.md" download="SKILL.md">Download SKILL.md</a></p>
 <small>Foldsum calculates offline on your device without a server. The contents of a link are readable. Remove private details first. External assistants and Siri have their own privacy settings.</small>
 </section>
+<section><h2>Checking estimates</h2><p>Calculations and templates use your inputs and sample assumptions. These estimates do not constitute financial, tax, legal or investment advice. Check recognized values, contract terms and applicable tax rates.</p></section>
 <aside><h2>Still need help?</h2><p>Include your device model, iOS and app versions, steps and expected result. Redact names, amounts and other sensitive details.</p><address><a href="mailto:foldsum0705@icloud.com">foldsum0705@icloud.com</a></address></aside>
-<footer><span>Foldsum</span><a href="privacy.html#en">Privacy policy ↗</a></footer>
+<footer><a href="index.html#trademarks">Foldsum · Trademarks</a><a href="privacy.html#en">Privacy policy ↗</a></footer>
 </article>
 </main>
 </body>
