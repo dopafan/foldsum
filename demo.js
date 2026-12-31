@@ -396,14 +396,14 @@
     ['metal','原色拉丝钛','Brushed Titanium','细密的横向拉丝，棱角处透出冷光。每次落键都干脆利落。','Light catches the edges of the brushed metal. Each keystroke ends in a precise click.']
   ];
   // Offline Cycles atlas metadata. Columns run left to right before each new row.
-  const grid={cols:3,rows:5,count:15,centerFrame:7};
+  const grid={cols:6,rows:6,count:31,centerFrame:15,stepDeg:1.6};
   const turntables={
-    fur:{...grid,cellWidth:742,cellHeight:349},
-    jelly:{...grid,cellWidth:885,cellHeight:355},
-    ice:{...grid,cellWidth:745,cellHeight:350},
-    chocolate:{...grid,cellWidth:754,cellHeight:348},
-    glass:{...grid,cellWidth:754,cellHeight:348},
-    metal:{...grid,cellWidth:754,cellHeight:348}
+    fur:{cellWidth:455,cellHeight:214},
+    jelly:{cellWidth:531,cellHeight:213},
+    ice:{cellWidth:596,cellHeight:280},
+    chocolate:{cellWidth:624,cellHeight:288},
+    glass:{cellWidth:624,cellHeight:288},
+    metal:{cellWidth:624,cellHeight:288}
   };
   let material=0;
   const sample=$('#sample');
@@ -427,59 +427,43 @@
       {opacity:0,transform:'translateX(68%)'}
     ],ms+70,0,'ease-out');
   }
-  // Read one stable bounding box outside the pointer loop. Tilt a child only.
-  let bounds3D, pointerFrame=0, x=0, y=0;
-  function followLight(e) {
-    if (e.pointerType==='touch' || reduced.matches || plinth.dataset.turn!=='idle') return;
-    bounds3D ||= plinth.getBoundingClientRect();
-    x=Math.min(1,Math.max(-1,(e.clientX-bounds3D.left)*2/bounds3D.width-1));
-    y=Math.min(1,Math.max(-1,(e.clientY-bounds3D.top)*2/bounds3D.height-1));
-    if (pointerFrame) return;
-    pointerFrame=requestAnimationFrame(()=>{
-      pointerFrame=0;
-      plinth.classList.add('tracking');
-      tilt.style.transform='rotateX('+(-y*3.75)+'deg) rotateY('+(x*5.25)+'deg) translateZ(5px)';
-      $('.reflection').style.transform='translate3d('+(x*42)+'%,'+(y*43)+'%,0)';
-    });
-  }
-  function rest() {
-    cancelAnimationFrame(pointerFrame);
-    pointerFrame=0;bounds3D=null;
-    plinth.classList.remove('tracking');
-    tilt.style.transform='';
-    $('.reflection').style.transform='';
-  }
-  plinth.addEventListener('pointermove',followLight,{passive:true});
-  plinth.addEventListener('pointerleave',()=>{if (bounds3D) rest()});
-  addEventListener('resize',rest,{passive:true});
-  addEventListener('scroll',()=>{ if(bounds3D) rest() },{passive:true});
-  // One decoded image per visited material. A pending decode never replaces a newer selection.
-  const sheets=new Map();
-  const canvas=$('#turntable'), image=$('#sculpture');
-  let turnImage=null, pointer=null, pose=0, flight, keyTimer, keyStart, skipClick=false;
-  const clampPose=value=>Math.max(-1,Math.min(1,value));
+  // All visited sheets stay mounted. Only the active sheet can take over a gesture.
+  const sheets=new Map(), viewport=$('#turntable'), image=$('#sculpture');
+  const reflection=$('.reflection'), mobile=matchMedia('(max-width:720px)');
+  const {cols,rows,centerFrame,stepDeg}=grid;
+  const limit=centerFrame*stepDeg;
+  const offsets=Array.from({length:grid.count},(_,i)=>
+    'translate3d('+(-(i%cols)*100/cols)+'%, '+(-Math.floor(i/cols)*100/rows)+'%, 0)');
+  let turnImage=null, pointer=null, release=null, flight=null, keyTimer, keyStart;
+  let angle=0, shown=false, frameId=0, skipClick=false, stageWidth=0, dragSpan=0;
+  let stageBounds=null, hoverX=0, hoverY=0, hoverPending=false;
+
   function loadTurntable() {
     const key=plinth.dataset.surface;
-    if (turnImage || !key || plinth.dataset.sheet==='loading') return;
+    if (!key || turnImage || plinth.dataset.sheet==='loading') return;
     plinth.dataset.sheet='loading';
     if (!sheets.has(key)) {
       const atlas=new Image();
+      atlas.alt='';
+      atlas.draggable=false;
       atlas.decoding='async';
       atlas.src='assets/turntable/'+key+'.webp';
-      const {cols,rows,cellWidth,cellHeight}=turntables[key];
-      const loaded=atlas.decode().then(()=>{
-        if (atlas.naturalWidth!==cols*cellWidth || atlas.naturalHeight!==rows*cellHeight) {
+      const {cellWidth,cellHeight}=turntables[key];
+      const decoded=atlas.decode().then(()=>{
+        if (atlas.naturalWidth!==cols*cellWidth || atlas.naturalHeight!==rows*cellHeight)
           throw new Error('Unexpected turntable size');
-        }
+        atlas.style.transform=offsets[centerFrame];
+        viewport.append(atlas);
         return atlas;
       });
-      sheets.set(key,loaded);
+      sheets.set(key,decoded);
     }
     sheets.get(key).then(atlas=>{
       if (plinth.dataset.surface!==key) return;
       turnImage=atlas;
+      atlas.classList.add('current');
       plinth.dataset.sheet='ready';
-      if (pose) paintTurn(pose,true);
+      if (plinth.dataset.turn!=='idle') scheduleTurn();
     },()=>{
       sheets.delete(key);
       if (plinth.dataset.surface===key) plinth.dataset.sheet='fallback';
@@ -490,130 +474,194 @@
       if (!entries.some(e=>e.isIntersecting)) return;
       nearby.disconnect();
       loadTurntable();
-    },{rootMargin:'180px 0px'});
+    });
     nearby.observe($('#materials'));
   }
-  plinth.addEventListener('pointerenter',loadTurntable);
   plinth.addEventListener('focus',loadTurntable);
 
-  // Only read layout on entry or resize. In between, redraw a cell only when its index changes.
-  function sizeCanvas() {
-    const box=plinth.getBoundingClientRect(), dpr=window.devicePixelRatio || 1;
-    const w=Math.round(box.width*dpr), h=Math.round(box.height*dpr);
-    if (w && h && (w!==canvas.width || h!==canvas.height)) {
-      canvas.width=w;canvas.height=h;
-      if (pose) paintTurn(pose,true);
-    }
-    return box.width;
+  function measureStage() {
+    stageBounds=plinth.getBoundingClientRect();
+    stageWidth=stageBounds.width;
+    dragSpan=mobile.matches ? stageWidth*.55 : Math.min(260,Math.max(220,stageWidth*.42));
   }
-  function paintTurn(value,force=false) {
-    pose=clampPose(value);
-    const {cols,count,centerFrame,cellWidth:w,cellHeight:h}=turntables[plinth.dataset.surface];
-    const step=Math.sign(pose)*Math.round(Math.abs(pose)*(count-1)/2);
-    const frame=centerFrame+step;
-    if (!turnImage && !reduced.matches) {
-      tilt.style.transform=pose?'translateX('+(pose*3)+'px) rotateY('+(pose*1.5)+'deg)':'';
-    }
-    if (!force && Number(plinth.dataset.frame)===frame) return;
-    plinth.dataset.frame=frame;
-    plinth.dataset.angle=Number((step*48/(count-1)).toFixed(4));
-    if (turnImage) tilt.style.transform='';
-    // Use the original front plate at the center, including when crossing it or interrupting a return.
-    const show=turnImage && step!==0;
-    if (show) {
-      const ctx=canvas.getContext('2d');
-      const cw=canvas.width, ch=canvas.height, scale=Math.min(cw/w,ch/h);
-      const dw=w*scale, dh=h*scale;
-      ctx.clearRect(0,0,cw,ch);
-      ctx.imageSmoothingQuality='high';
-      ctx.drawImage(turnImage,frame%cols*w,Math.floor(frame/cols)*h,w,h,(cw-dw)/2,(ch-dh)/2,dw,dh);
-      if (!reduced.matches) {
-        const x=cw*(.5+.33*step/centerFrame);
-        const gloss=ctx.createLinearGradient(x-.2*cw,0,x+.2*cw,.3*ch);
-        gloss.addColorStop(0,'#fff0');gloss.addColorStop(.5,'#ffffff0e');gloss.addColorStop(1,'#fff0');
-        ctx.save();
-        ctx.globalCompositeOperation='source-atop';
-        ctx.fillStyle=gloss;
-        ctx.fillRect(0,0,cw,ch);
-        ctx.restore();
-      }
-    }
-    canvas.hidden=!show;
-    plinth.classList.toggle('has-frame',!!show);
-  }
-  addEventListener('resize',()=>{if (pose) sizeCanvas()},{passive:true});
-  function stopTurn() {
-    flight?.();flight=undefined;
-    clearTimeout(keyTimer);
-  }
-  function finishTurn() {
-    plinth.dataset.turn='idle';
+  function rest() {
+    hoverPending=false;
+    plinth.classList.remove('tracking');
     tilt.style.transform='';
-    flight=undefined;
+    reflection.style.transform='';
   }
-  function returnFront(speed=0) {
-    stopTurn();
-    plinth.dataset.turn='returning';
-    flight=Foldsum.motion.spring(pose,0,speed,paintTurn,finishTurn);
-  }
-  function resetTurn() {
-    stopTurn();
-    rest();
-    if (pointer && plinth.hasPointerCapture(pointer.id)) plinth.releasePointerCapture(pointer.id);
-    pointer=null;
-    paintTurn(0,true);
-    finishTurn();
-  }
-  function beginTurn() {
-    stopTurn();
-    rest();
+  plinth.addEventListener('pointerenter',e=>{
     loadTurntable();
-    active(image)?.cancel();
-    active(specimen)?.cancel();
-    active($('.glint'))?.cancel();
-    specimen.querySelector('.outgoing')?.remove();
-    return sizeCanvas();
-  }
-  plinth.addEventListener('pointerdown',e=>{
-    if (!e.isPrimary || e.button!==0 || pointer) return;
-    skipClick=false;
-    const width=beginTurn();
-    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,start:pose,time:e.timeStamp,
-      span:Math.min(112,width*.32),speed:0,drag:false,vertical:false};
-    plinth.dataset.turn='held';
-    plinth.setPointerCapture(e.pointerId);
+    if (!pointer && e.pointerType!=='touch') measureStage();
   });
+  plinth.addEventListener('pointerleave',()=>{if (!pointer) rest()});
+  addEventListener('resize',()=>{rest();measureStage()},{passive:true});
+  addEventListener('scroll',()=>{
+    if (!pointer && stageBounds) {rest();stageBounds=null}
+  },{passive:true});
+
+  // The only frame loop for hover, direct manipulation, keyboard and spring return.
+  function scheduleTurn() {
+    if (!frameId) frameId=requestAnimationFrame(turnFrame);
+  }
   function moveTurn(e) {
-    const p=pointer;
-    if (!p || p.id!==e.pointerId || p.vertical) return;
-    const dx=e.clientX-p.x, dy=e.clientY-p.y;
+    if (pointer) {
+      if (pointer.id!==e.pointerId || pointer.vertical) return;
+      pointer.latestX=e.clientX;
+      pointer.latestY=e.clientY;
+      pointer.latestTime=e.timeStamp;
+      pointer.dirty=true;
+    } else {
+      if (!stageBounds || flight || release || e.pointerType==='touch' || reduced.matches) return;
+      hoverX=e.clientX;
+      hoverY=e.clientY;
+      hoverPending=true;
+    }
+    scheduleTurn();
+  }
+  function rubber(value) {
+    const excess=Math.abs(value)-limit;
+    return excess<=0 ? value : Math.sign(value)*(limit+6*(1-Math.exp(-excess/6)));
+  }
+  function followPointer(p) {
+    p.dirty=false;
+    const dx=p.latestX-p.x, dy=p.latestY-p.y;
     if (!p.drag) {
       if (Math.abs(dy)>=8 && Math.abs(dy)>Math.abs(dx)) {
-        p.vertical=true;skipClick=true;return;
+        p.vertical=skipClick=true;
+        return;
       }
       if (Math.abs(dx)<8) return;
       p.drag=skipClick=true;
       plinth.dataset.turn='dragging';
     }
-    const next=clampPose(p.start+dx/p.span);
-    if (next===pose) return;
-    const dt=Math.max(8,e.timeStamp-p.time);
-    p.speed=clampPose((next-pose)*1000/dt/4)*4;
-    p.time=e.timeStamp;
-    paintTurn(next);
+    const next=rubber(p.start+dx*limit/dragSpan);
+    if (angle===next) return;
+    const dt=Math.max(8,p.latestTime-p.time);
+    p.speed=Math.max(-96,Math.min(96,(next-angle)*1000/dt));
+    p.time=p.latestTime;
+    angle=next;
   }
+  function displayTurn() {
+    if (!turnImage) {
+      if (!reduced.matches) tilt.style.transform='rotateY('+(angle/16)+'deg)';
+      return;
+    }
+    if (!shown) {
+      shown=true;
+      tilt.style.transform='';
+      plinth.classList.add('has-frame');
+    }
+    const clampedAngle=Math.min(limit,Math.max(-limit,angle));
+    const frame=Math.round((clampedAngle+limit)/stepDeg);
+    const frameAngle=-limit+frame*stepDeg;
+    const residualAngle=angle-frameAngle;
+    if (frame!==lastFrame) {
+      turnImage.style.transform=offsets[frame];
+      lastFrame=frame;
+    }
+    viewport.style.transform='perspective(1200px) rotateY('+(residualAngle*.9)+'deg)';
+  }
+  let lastFrame=centerFrame;
+  function turnFrame(now) {
+    frameId=0;
+    const p=pointer || release;
+    if (p?.dirty) followPointer(p);
+    if (release) {
+      release=null;
+      returnFront(p.endTime-p.time<80?p.speed:0);
+    }
+    if (flight) {
+      angle=flight.sample(now);
+      if (angle===flight.target) {
+        flight=null;
+        if (angle===0) {finishTurn();return}
+      } else scheduleTurn();
+    }
+    if (p?.drag || flight || shown || plinth.dataset.turn==='keyboard') {
+      displayTurn();
+    } else if (hoverPending && stageBounds && !pointer) {
+      hoverPending=false;
+      const x=Math.min(1,Math.max(-1,(hoverX-stageBounds.left)*2/stageWidth-1));
+      const y=Math.min(1,Math.max(-1,(hoverY-stageBounds.top)*2/stageBounds.height-1));
+      plinth.classList.add('tracking');
+      tilt.style.transform='rotateX('+(-y*3.75)+'deg) rotateY('+(x*5.25)+'deg) translateZ(5px)';
+      reflection.style.transform='translate3d('+(x*42)+'%,'+(y*43)+'%,0)';
+    }
+  }
+  function stopTurn() {
+    cancelAnimationFrame(frameId);
+    frameId=0;
+    release=flight=null;
+    clearTimeout(keyTimer);
+    rest();
+  }
+  function finishTurn() {
+    angle=0;
+    plinth.dataset.turn='idle';
+    tilt.style.transform='';
+    if (shown) {
+      shown=false;
+      plinth.classList.remove('has-frame');
+      viewport.style.transform='';
+      if (lastFrame!==centerFrame) turnImage.style.transform=offsets[centerFrame];
+      lastFrame=centerFrame;
+    }
+  }
+  function returnFront(speed=0) {
+    clearTimeout(keyTimer);
+    plinth.dataset.turn='returning';
+    flight=Foldsum.motion.spring(angle,0,speed);
+    scheduleTurn();
+  }
+  function resetTurn() {
+    stopTurn();
+    if (pointer && plinth.hasPointerCapture(pointer.id)) plinth.releasePointerCapture(pointer.id);
+    pointer=null;
+    finishTurn();
+  }
+  function beginTurn() {
+    stopTurn();
+    loadTurntable();
+    active(image)?.cancel();
+    active(specimen)?.cancel();
+    active($('.glint'))?.cancel();
+    specimen.querySelector('.outgoing')?.remove();
+  }
+  plinth.addEventListener('pointerdown',e=>{
+    if (!e.isPrimary || e.button!==0 || pointer) return;
+    measureStage();
+    beginTurn();
+    skipClick=false;
+    // Invert the rubber band so re-grabbing a stretched pose preserves its position.
+    const excess=Math.abs(angle)-limit;
+    const start=excess<=0 ? angle : Math.sign(angle)*(limit-6*Math.log(Math.max(1e-6,1-excess/6)));
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,start,time:e.timeStamp,
+      latestX:e.clientX,latestY:e.clientY,speed:0,drag:false,vertical:false,dirty:false};
+    plinth.dataset.turn='held';
+    plinth.setPointerCapture(e.pointerId);
+  });
   function releaseTurn(e) {
     const p=pointer;
     if (!p || e.pointerId!==p.id) return;
-    if (e.type==='pointerup') moveTurn(e);
-    else skipClick=true;
     pointer=null;
-    if (plinth.hasPointerCapture(e.pointerId)) plinth.releasePointerCapture(e.pointerId);
-    returnFront(e.type==='pointerup' && e.timeStamp-p.time<80?p.speed:0);
+    // A fast swipe can end before the queued frame. Block its native click immediately.
+    if (e.type==='pointerup' && !p.vertical) {
+      skipClick=p.drag || Math.max(Math.abs(p.latestX-p.x),Math.abs(p.latestY-p.y),
+        Math.abs(e.clientX-p.x),Math.abs(e.clientY-p.y))>=8;
+      if (e.clientX!==p.latestX || e.clientY!==p.latestY) {
+        p.latestX=e.clientX;p.latestY=e.clientY;p.latestTime=e.timeStamp;p.dirty=true;
+      }
+    } else {
+      skipClick=true;
+      p.speed=0;p.dirty=false;
+    }
+    p.endTime=e.timeStamp;
+    release=p;
+    scheduleTurn();
   }
   plinth.addEventListener('pointermove',moveTurn,{passive:true});
   for (const name of ['pointerup','pointercancel','lostpointercapture']) plinth.addEventListener(name,releaseTurn);
-  // Native button activation retains Enter, Space and assistive clicks (detail zero).
   plinth.addEventListener('click',e=>{
     if (skipClick && e.detail) {
       e.preventDefault();
@@ -628,8 +676,9 @@
     beginTurn();
     plinth.dataset.turn='keyboard';
     keyStart=performance.now();
-    const target=(e.key==='ArrowLeft'?-1:1)*(e.repeat?1:.72);
-    flight=Foldsum.motion.spring(pose,target,0,paintTurn,()=>{flight=undefined});
+    const target=(e.key==='ArrowLeft'?-1:1)*limit*(e.repeat?1:.72);
+    flight=Foldsum.motion.spring(angle,target,0);
+    scheduleTurn();
     keyTimer=setTimeout(returnFront,480);
   });
   plinth.addEventListener('keyup',e=>{
@@ -663,7 +712,10 @@
     image.src='assets/'+key+'.webp';
     coating.style.setProperty('--shape','url("assets/'+key+'.webp")');
     if (plinth.dataset.surface!==key) {
+      turnImage?.classList.remove('current');
       turnImage=null;
+      const {cellWidth,cellHeight}=turntables[key];
+      viewport.style.aspectRatio=cellWidth+' / '+cellHeight;
       plinth.dataset.sheet='cold';
       plinth.dataset.surface=key;
       if (!plinth.dataset.turn) resetTurn();

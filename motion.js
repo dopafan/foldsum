@@ -179,29 +179,17 @@
     if (home) for (const el of [paper,cta,depth,deck,glow]) el.style.transform='';
     requestTick(true);
   }
-  // Solve the damped spring in real seconds. Cancellation leaves the last painted pose intact.
-  function spring(from, target, speed, paint, finish) {
-    if (reduced.matches || (from===target && !speed)) {
-      paint(target);
-      finish();
-      return;
-    }
+  // Sample the analytic damped spring on the caller's animation clock.
+  function spring(from, target, speed) {
     const damping=14, frequency=12;
     const a=from-target, b=(speed+damping*a)/frequency;
-    const start=performance.now();
-    let frame=requestAnimationFrame(step);
-    function step(now) {
+    const amplitude=Math.hypot(a,b), start=performance.now();
+    return {target, sample(now) {
       const t=Math.max(0,now-start)/1000;
       const decay=Math.exp(-damping*t);
-      if (reduced.matches || decay*Math.hypot(a,b)<.004) {
-        paint(target);
-        finish();
-        return;
-      }
-      paint(target+decay*(a*Math.cos(frequency*t)+b*Math.sin(frequency*t)));
-      frame=requestAnimationFrame(step);
-    }
-    return ()=>cancelAnimationFrame(frame);
+      if (reduced.matches || decay*amplitude<.025) return target;
+      return target+decay*(a*Math.cos(frequency*t)+b*Math.sin(frequency*t));
+    }};
   }
   const motion={play,enter,reduced,ease,watch,selectDevice,spring,
     onStage(callback){setDevice=callback},

@@ -115,7 +115,11 @@
 .specimen{transform-origin:50% 87%}
 .plinth[data-turn=dragging]{cursor:grabbing}
 .plinth:not([data-turn=idle]) .tilt{transition:none}
-.plinth.has-frame #sculpture,.plinth.has-frame .coating{visibility:hidden}
+#sculpture{will-change:opacity}
+#turntable{opacity:0;will-change:transform,opacity}
+#turntable img{opacity:0;will-change:transform}
+#turntable img.current,.plinth.has-frame #turntable{opacity:1}
+.plinth.has-frame #sculpture,.plinth.has-frame .coating{opacity:0}
 #sculpture,#turntable{pointer-events:none;-webkit-user-drag:none}
 .coating{overflow:hidden;mask:var(--shape) center / contain no-repeat;-webkit-mask:var(--shape) center / contain no-repeat}
 .reflection{opacity:0;background:radial-gradient(ellipse 26% 48% at center,#fff5,transparent);transition:opacity .35s,transform .22s ease-out}
