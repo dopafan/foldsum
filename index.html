@@ -27,6 +27,7 @@
       <a href="#xlsx"><span class="zh">.xlsx 表格</span><span class="en">.xlsx Spreadsheets</span></a>
       <a href="#materials"><span class="zh">材质</span><span class="en">Materials</span></a>
       <a href="#connect"><span class="zh">AI 接入</span><span class="en">AI setup</span></a>
+      <a href="#accessibility"><span class="zh">无障碍</span><span class="en">Accessibility</span></a>
       <a data-page="support" href="support.html"><span class="zh">支持</span><span class="en">Support</span></a>
       <a data-page="privacy" href="privacy.html"><span class="zh">隐私</span><span class="en">Privacy</span></a>
     </nav>
@@ -408,6 +409,100 @@
         <a href="ai-skill/Foldsum_AI_and_Shortcuts_Guide_EN.md" lang="en">English guide ↗</a>
       </div>
       <small class="fineprint"><span class="zh">链接包含原始步骤。交给外部助手前，请隐去敏感信息。外部助手和 Siri 适用各自的隐私设置。</span><span class="en">Links contain the original steps. Remove sensitive details before using external assistants. Other assistants and Siri have their own privacy settings.</span></small>
+    </div>
+  </section>
+  <section id="accessibility" class="band dark" aria-labelledby="access-name access-title">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow" id="access-name">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="6.2" r="1.65" fill="currentColor" stroke="none"/><path d="M5.8 9q6.2 2.2 12.4 0M12 10.2v3.1m-3.3 5.4 3.3-5.4 3.3 5.4"/></svg>
+          <span class="zh">无障碍关怀</span><span class="en">Accessibility</span>
+        </p>
+        <h2 id="access-title"><span class="zh">按得准，听得清</span><span class="en">Bigger keys. Clearer steps.</span></h2>
+      </div>
+      <div class="access-pair">
+        <article aria-labelledby="size-title">
+          <header>
+            <h3 id="size-title"><span class="zh">放大按键，算式留在眼前</span><span class="en">Keep the math in view.</span></h3>
+            <p><span class="zh">小字看着费力，或手指不容易点准时，轻点计算纸内角选个档位。也可以拖动键盘顶角，微调到刚好顺手。</span><span class="en">If small keys are hard to see or tap, choose a preset at the inner corner of the paper. Drag the keypad’s top corner to fine-tune the fit.</span></p>
+          </header>
+          <div class="access-options size-options" role="group" data-zh="试试按键大小" data-en="Preview a key size">
+            <button type="button" data-size="standard" aria-pressed="true"><span class="zh">标准</span><span class="en">Standard</span></button>
+            <button type="button" data-size="large" aria-pressed="false"><span class="zh">大号</span><span class="en">Large</span></button>
+            <button type="button" data-size="xl" aria-pressed="false"><span class="zh">特大</span><span class="en">XL</span></button>
+            <button type="button" data-size="half" aria-pressed="false"><span class="zh">半屏并排</span><span class="en">Half-screen</span></button>
+          </div>
+          <div class="access-paper size-paper" role="group" data-zh="左侧算式始终可见。餐费 144 加配送费 36，共 180，六人平摊每人 30。右侧键盘随选定大小等比缩放。" data-en="The equations stay visible on the left. A meal at 144 plus 36 delivery totals 180, or 30 each for six. The keypad scales proportionally on the right.">
+            <div class="size-bill" aria-hidden="true">
+              <span><span class="zh">含配送费</span><span class="en">With delivery</span></span>
+              <div>144 + 36 = <strong>180</strong></div>
+              <svg viewBox="0 0 180 60"><path d="M162 5C162 35 18 25 18 55"/><circle cx="162" cy="5" r="3.5"/><circle cx="18" cy="55" r="3.5"/></svg>
+              <div><strong>180</strong> ÷ 6 = <b>30</b></div>
+              <span><span class="zh">每人分摊</span><span class="en">Per person</span></span>
+            </div>
+            <div class="size-pad" aria-hidden="true">
+              <span>AC</span><span>±</span><span>%</span><span>÷</span>
+              <span>7</span><span>8</span><span>9</span><span>×</span>
+              <span>4</span><span>5</span><span>6</span><span>−</span>
+              <span>1</span><span>2</span><span>3</span><span>+</span>
+              <span>( )</span><span>0</span><span>.</span><span>=</span>
+            </div>
+            <div id="key-size" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-describedby="size-limit" data-zh="拖动顶角或用方向键微调键盘大小" data-en="Drag the corner or use arrow keys to fine-tune the keypad">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12V6h6m0 12h6v-6M6 6l12 12"/></svg>
+            </div>
+          </div>
+          <div class="size-caption">
+            <strong id="size-value"></strong>
+            <span id="size-limit"><span class="zh">放大上限随当前窗口大小调整</span><span class="en">The size limit adapts to your window.</span></span>
+          </div>
+          <div class="access-notes">
+            <p><span class="zh">在 iPad 或展开的折叠屏上选「半屏并排」，左半边看算式，右半边用大键。左手模式自动对调。直板 iPhone 和外屏也能等比拉高键盘，调到上限也不会挡住计算纸。</span><span class="en">Choose Half-screen on iPad or an unfolded display for paper on the left and keys on the right. Left-handed mode swaps sides. On iPhone and cover displays, the keys grow taller and wider together, keeping the paper in view even at the largest size.</span></p>
+            <p><span class="zh">关键按键对比更鲜明，支持系统大字和增强对比度。每次落键，即刻响应。</span><span class="en">Key controls stand out with stronger contrast. Foldsum supports Dynamic Type and Increase Contrast, and responds instantly to each tap.</span></p>
+          </div>
+        </article>
+
+        <article aria-labelledby="voice-title">
+          <header>
+            <h3 id="voice-title"><span class="zh">用旁白听懂每条连线</span><span class="en">Follow links with VoiceOver.</span></h3>
+            <p><span class="zh">每行算式都有编号。iOS 旁白会读出标签、数值和锁定状态，还会告诉你，这个数从哪一行来，又用在哪一行。</span><span class="en">VoiceOver reads each row’s number, labels, values and pinned inputs. Hear where a number comes from and which rows use it.</span></p>
+          </header>
+          <div class="access-options voice-options" role="group" data-zh="切换旁白播报示例" data-en="Choose a VoiceOver example">
+            <button type="button" data-cue="read" aria-pressed="true"><span class="zh">读第 2 行</span><span class="en">Read row 2</span></button>
+            <button type="button" data-cue="source" aria-pressed="false"><span class="zh">选择来源</span><span class="en">Pick source</span></button>
+            <button type="button" data-cue="step" aria-pressed="false"><span class="zh">轻扫试算</span><span class="en">Try a step</span></button>
+            <button type="button" data-cue="mask" aria-pressed="false"><span class="zh">导出脱敏</span><span class="en">Redact</span></button>
+          </div>
+          <div class="access-paper voice-paper" role="img" data-cue="read">
+            <div class="voice-row">
+              <span>1</span><span class="zh">餐费</span><span class="en">Meal</span>
+              <div><span>6</span> × <span data-amount="price">24</span> = <strong data-amount="meal">144</strong></div>
+              <svg viewBox="0 0 180 30" aria-hidden="true"><path d="M175 4C175 24 5 6 5 26"/><circle cx="175" cy="4" r="2.6"/><circle cx="5" cy="26" r="2.6"/></svg>
+            </div>
+            <div class="voice-row">
+              <span>2</span><span class="zh">合计</span><span class="en">Total</span>
+              <div><strong data-amount="meal">144</strong> + <span class="delivery">36<svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> = <strong data-amount="total">180</strong></div>
+              <svg viewBox="0 0 180 30" aria-hidden="true"><path d="M175 4C175 24 5 6 5 26"/><circle cx="175" cy="4" r="2.6"/><circle cx="5" cy="26" r="2.6"/></svg>
+            </div>
+            <div class="voice-row">
+              <span>3</span><span class="zh">每人</span><span class="en">Each</span>
+              <div><strong data-amount="total">180</strong> ÷ <span>6</span> = <span data-amount="share">30</span></div>
+            </div>
+          </div>
+          <div class="voice-caption">
+            <svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 12v4m4-8v12m4-17v22m4-15v8m4-13v18m4-14v10m4-7v4"/></svg>
+            <p id="voice-line" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <div class="access-notes">
+            <p><span class="zh">单指轻扫，按行号从列表里选来源，双击就能连线。无需拖拽，随时跳到来源或去向。断开引用，仍保留完整精度。</span><span class="en">Swipe through the source list in row order with one finger. Double-tap to link without dragging. Jump to a source or a row that uses it. Unlinking keeps the exact value.</span></p>
+            <p><span class="zh">用刻度尺或倒推时，选好步长，上下轻扫试算。计算或改数后，旁白合并重复提示，读出结果和联动变化。</span><span class="en">Set a step size on the ruler or in Backsolve, then swipe up or down. After a calculation or edit, VoiceOver announces the result and linked changes together, skipping repeats.</span></p>
+          </div>
+        </article>
+      </div>
+      <p class="access-safety">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5zM8 11.8l2.8 2.8L16 9"/></svg>
+        <span class="zh">开启旁白后，清空画布前需确认。端侧离线听写完成后，先复核确认，再加入画布。导出预览里，打码或隐藏的数值不会被读出。</span>
+        <span class="en">With VoiceOver on, Foldsum asks before clearing the canvas. Review and confirm on-device dictation results before adding them to the canvas. Hidden or masked values stay silent in export previews.</span>
+      </p>
     </div>
   </section>
   <section class="privacy center soft">

@@ -35,7 +35,7 @@
   const chapters = home ? all('main>section') : [];
   const nav = all('#nav-links a');
   const sections = {overview:null, paper:'paper', devices:'devices', xlsx:'xlsx', input:'xlsx',
-    materials:'materials',features:'materials',connect:'connect'};
+    materials:'materials',features:'materials',connect:'connect',accessibility:'accessibility'};
   const marks = new Map(nav.map(link=>[link.hash.slice(1)||link.dataset.page,link]));
   const positions = new Map();
   const pending = new Set();

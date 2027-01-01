@@ -73,7 +73,12 @@
       header.classList.toggle('expanded', open);
       toggle.setAttribute('aria-expanded', String(open));
     };
-    toggle.addEventListener('click', () => menu(!header.classList.contains('expanded')));
+    toggle.addEventListener('click', e => {
+      const opening = !header.classList.contains('expanded');
+      menu(opening);
+      // The links precede the toggle in Tab order. Enter the list on keyboard activation.
+      if (opening && e.detail === 0) header.querySelector('#nav-links a')?.focus();
+    });
     document.addEventListener('click', e => {
       if (!header.contains(e.target) || e.target.closest('a, #store')) menu(false);
     });

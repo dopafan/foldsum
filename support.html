@@ -26,6 +26,7 @@
       <a href="index.html#xlsx"><span class="zh">.xlsx 表格</span><span class="en">.xlsx Spreadsheets</span></a>
       <a href="index.html#materials"><span class="zh">材质</span><span class="en">Materials</span></a>
       <a href="index.html#connect"><span class="zh">AI 接入</span><span class="en">AI setup</span></a>
+      <a href="index.html#accessibility"><span class="zh">无障碍</span><span class="en">Accessibility</span></a>
       <a data-page="support" href="support.html"><span class="zh">支持</span><span class="en">Support</span></a>
       <a data-page="privacy" href="privacy.html"><span class="zh">隐私</span><span class="en">Privacy</span></a>
     </nav>
@@ -52,6 +53,11 @@
 <article class="zh" lang="zh-Hans"><header><h1>合算支持</h1><p>从一笔分账开始，试试联动、倒推和表格导入。</p></header>
 <div class="guide"><div class="math">8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = 168</div><p>试试六人拼单。将第一行的总价关联到下一行，再改单价，每个人的新份额就算好了。</p></div><details open><summary>为什么出现了虚线？</summary><p>你输入的数值与前一步的结果相同。点“关联”确认引用，虚线会变成实线，前面的数值变化时，后面的算式会重算。如果只是碰巧相同，继续独立输入即可。</p></details>
 <details><summary>如何比较试算前后的数值？</summary><p>点四格图标，打开“演示场景”中的“改价试算”。拖动刻度尺，查看读数区的原值、差额和比例。点“取消”返回原值，点“应用”保留修改。</p></details>
+<details data-topic="key-size"><summary>怎样放大按键，或让计算器占半屏？</summary>
+<p>轻点计算纸内角的大小按钮，选择“标准”“大号”或“特大”。在 iPad 或展开的折叠屏上，还能选“半屏并排”，左边看算式，右边按键。左手模式自动对调。直板 iPhone 和外屏也能等比拉高键盘。拖动键盘顶角可以微调，放大上限随当前窗口大小调整，不会挡住计算纸。</p></details>
+<details data-topic="voiceover"><summary>开启旁白后，怎样不拖拽就能连线？</summary>
+<p>单指轻扫到要引用的位置，双击打开来源列表。按行号轻扫找到来源，双击建立引用。在已关联的数字上，选择跳到来源、查看去向或断开引用，再双击确认。断开后数值保留完整精度。</p>
+<p>旁白开启时，清空画布前需确认。端侧离线听写完成后，先复核确认，再加入画布。导出预览不会读出打码或隐藏的原值。</p></details>
 <details data-topic="pin"><summary>如何用固定变量锁住运费或税率？</summary><p>点一下数字，再点锁标。倒推、刻度尺试算和模板重置都会跳过这个数。锁标只在编辑或倒推时出现，再点一次即可解锁。</p></details>
 <details data-topic="constants"><summary>自定义常量怎么用？修改后会改变以前的算式吗？</summary>
 <p>添加第一个常量后，键盘上方才会出现双行常量栏，留空时完全隐藏，不占空间。名称最多 4 字，数值精度可自定，还能加 % 或前置符号 ＋ − × ÷。内置推荐库分财会商务、单位换算、理工常数 3 类，共 12 项，每项都能调整精度。</p>
@@ -106,6 +112,11 @@
 <article class="en" lang="en"><header><h1>Foldsum support</h1><p>Start with a shared bill. Try linked steps, backsolving and spreadsheet imports.</p></header>
 <div class="guide"><div class="math">8 × 120 + 48 = <b>1,008</b><br><b>1,008</b> ÷ 6 = 168</div><p>Split an order six ways. Link the total to the next line, then change the unit price to see the new share per person.</p></div><details open><summary>Why did a dotted line appear?</summary><p>The value you entered matches an earlier result. Tap Link to connect the two values. The line becomes solid and later steps recalculate when the original changes. If the match is a coincidence, continue without linking.</p></details>
 <details><summary>How do I compare two prices?</summary><p>Tap the four squares, then Examples → Try a price. Slide the ruler and compare the old value, difference and percentage in the readout. Cancel restores the original price. Apply keeps the change.</p></details>
+<details data-topic="key-size"><summary>How do I enlarge the keys or use half the screen for the keypad?</summary>
+<p>Tap the size control at the inner corner of the paper and choose Standard, Large or XL. On iPad or an unfolded display, choose Half-screen for paper on the left and keys on the right. Left-handed mode swaps sides. The keypad also scales proportionally on iPhone and cover displays. Drag its top corner to fine-tune the size. The size limit adapts to your window to keep the paper in view.</p></details>
+<details data-topic="voiceover"><summary>How do I link rows with VoiceOver without dragging?</summary>
+<p>Swipe with one finger to the input you want to link. Double-tap to open the list of sources, swipe through them in row order, then double-tap to link. On a linked number, choose a source, a dependent row or the unlink action and double-tap. Unlinking keeps the exact value.</p>
+<p>With VoiceOver on, Foldsum asks before clearing the canvas. Review and confirm on-device dictation results before adding them to the canvas. Export previews never read out masked or hidden values.</p></details>
 <details data-topic="pin"><summary>How do I pin a fee or tax rate?</summary><p>Tap the number, then the lock. Backsolve, the ruler and template resets skip pinned constants. The lock appears only while editing or backsolving. Tap it again to unpin.</p></details>
 <details data-topic="constants"><summary>How do custom constants work, and do edits change past calculations?</summary>
 <p>Add your first constant to reveal a two-row bar above the keyboard. When empty, the bar disappears and takes up no space. Use up to four characters for the name, set the precision you need and add % or a ＋ − × ÷ prefix. You can also adjust the precision of all 12 presets in finance, unit conversion and science.</p>
@@ -160,9 +171,11 @@
 </main>
 <script>
 document.addEventListener('foldsum-language', () => {
-  const [zh, en] = document.querySelectorAll('details[data-topic="constants"]');
-  if (Foldsum.lang === 'en') en.open = zh.open;
-  else zh.open = en.open;
+  for (const topic of ['constants', 'key-size', 'voiceover']) {
+    const [zh, en] = document.querySelectorAll('details[data-topic="' + topic + '"]');
+    if (Foldsum.lang === 'en') en.open = zh.open;
+    else zh.open = en.open;
+  }
 });
 </script>
 </body>

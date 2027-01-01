@@ -893,7 +893,101 @@
     preview.dataset.state={original:'redacted',redacted:'hidden',hidden:'original'}[preview.dataset.state];
     exampleText();
   };
-  function refresh() { render(false);showDevice(false);showMaterial(false);exampleText() }
+  const keySize = $('#key-size'), sizePaper = $('.size-paper'), voicePaper = $('.voice-paper');
+  const sizes = all('.size-options button'), lastSize = sizes.length - 1;
+  let keyPosition = 0, grip = null;
+  function resizeKeys(position = keyPosition) {
+    // Positions are stops in the illustration. The paper defines its own safe bounds.
+    keyPosition = Math.max(0, Math.min(position, lastSize));
+    const label = i => sizes[i].querySelector('.' + Foldsum.lang).textContent;
+    const preset = sizes[keyPosition];
+    const from = label(Math.floor(keyPosition)), to = label(Math.ceil(keyPosition));
+    sizePaper.style.setProperty('--key-contrast', keyPosition / lastSize);
+    keySize.setAttribute('aria-valuenow', keyPosition);
+    keySize.setAttribute('aria-valuetext', preset ? from :
+      t(from + '与' + to + '之间', 'Between ' + from + ' and ' + to));
+    $('#size-value').textContent = preset ? from : t('微调', 'Fine-tuned');
+    setPressed('.size-options button', 'size', preset?.dataset.size);
+  }
+  keySize.addEventListener('pointerdown', e => {
+    if (grip || e.button !== 0) return;
+    const pad = $('.size-pad');
+    const travel = (pad.offsetWidth + pad.offsetHeight) *
+      (1 - Number(getComputedStyle(sizePaper).getPropertyValue('--rest-scale')));
+    grip = {id:e.pointerId, start:e.clientX + e.clientY, position:keyPosition, travel};
+    keySize.setPointerCapture(e.pointerId);
+    sizePaper.classList.add('dragging');
+  });
+  keySize.addEventListener('pointermove', e => {
+    if (grip?.id !== e.pointerId) return;
+    const delta = (grip.start - e.clientX - e.clientY) / grip.travel;
+    resizeKeys(Math.round((grip.position + delta * lastSize) * 10) / 10);
+  });
+  keySize.addEventListener('lostpointercapture', () => {
+    grip = null;
+    sizePaper.classList.remove('dragging');
+  });
+  keySize.addEventListener('keydown', e => {
+    if (e.metaKey || e.altKey || e.ctrlKey) return;
+    const smaller = (Math.ceil(keyPosition * 2) - 1) / 2;
+    const larger = (Math.floor(keyPosition * 2) + 1) / 2;
+    const next = {ArrowLeft:smaller, ArrowDown:smaller, ArrowRight:larger,
+      ArrowUp:larger, Home:0, End:lastSize}[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    resizeKeys(next);
+  });
+  function showCue(cue) {
+    const price = cue === 'step' ? 25 : 24;
+    const meal = 6 * price, total = meal + 36, share = total / 6;
+    const amounts = {price, meal, total, share};
+    const lines = {
+      read: t('第 2 行，合计 180。餐费 144 来自第 1 行。配送费 36，已锁定。用于第 3 行。',
+        'Row 2. Total, 180. Meal, 144, from row 1. Delivery, 36, pinned. Total used in row 3.'),
+      source: t('为第 2 行选择来源。第 1 行，餐费，144。双击引用，无需拖拽。',
+        'Choose a source for row 2. Row 1, meal, 144. Double-tap to link. No dragging needed.'),
+      step: t('向上轻扫，单价加 1，现为 25。合计 186。每人 31，比原来多 1。',
+        'Swipe up. Unit price up by 1 to 25. Total, 186. Each person pays 31, up by 1.'),
+      mask: t('导出预览。第 2 行，餐费和合计已打码。关联行已隐藏。',
+        'Export preview. Row 2, meal and total redacted. Linked rows hidden.')
+    };
+    setPressed('.access-options [data-cue]', 'cue', cue);
+    voicePaper.dataset.cue = cue;
+    // Replace masked numbers in the illustration as well as its accessible name.
+    for (const node of voicePaper.querySelectorAll('[data-amount]')) {
+      node.textContent = cue === 'mask' ? '•••' : amounts[node.dataset.amount];
+    }
+    voicePaper.setAttribute('aria-label', cue === 'mask' ?
+      t('预览中仅显示第 2 行，餐费和合计已打码。','Only row 2 is shown. Meal and total are redacted.') :
+      t('第 1 行，6 份餐，每份 ' + price + '，餐费 ' + meal + '。第 2 行，加配送费 36，合计 ' + total + '。第 3 行，6 人平摊，每人 ' + share + '。',
+        'Row 1, six meals at ' + price + ' cost ' + meal + '. Row 2, plus 36 delivery makes ' + total + '. Row 3, split six ways, ' + share + ' each.'));
+    const line = $('#voice-line');
+    if (line.textContent !== lines[cue]) line.textContent = lines[cue];
+  }
+  for (const group of all('.access-options')) {
+    const buttons = [...group.querySelectorAll('button')];
+    for (const [index, button] of buttons.entries()) {
+      button.addEventListener('click', () => {
+        if (button.dataset.size) resizeKeys(index);
+        else showCue(button.dataset.cue);
+      });
+      button.addEventListener('keydown', e => {
+        if (e.metaKey || e.altKey || e.ctrlKey) return;
+        const stride = group.classList.contains('voice-options') && buttons[2].offsetTop !== buttons[0].offsetTop ? 2 : 1;
+        const next = {ArrowLeft:index-1, ArrowRight:index+1, ArrowUp:index-stride,
+          ArrowDown:index+stride, Home:0, End:buttons.length-1}[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        const target = buttons[(next + buttons.length) % buttons.length];
+        target.focus();
+        target.click();
+      });
+    }
+  }
+  function refresh() {
+    render(false);showDevice(false);showMaterial(false);exampleText();
+    resizeKeys();showCue(voicePaper.dataset.cue);
+  }
   document.addEventListener('foldsum-language',refresh);
   refresh();
 })();
