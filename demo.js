@@ -44,6 +44,8 @@
   let order = {...defaults}, backwards = false, target = 168, selected = 'E2';
   const fields = all('.expression input');
   const range = $('#ruler');
+  const shipping = $('#shipping'), pin = $('#pin-shipping');
+  const pinned = () => pin.getAttribute('aria-pressed') === 'true';
   const round = (n, digits=2) => Number(n.toFixed(digits));
   const digits = (n, precision=2) => Number(n.toFixed(precision)).toLocaleString('en-US', {maximumFractionDigits:precision});
   const ungroup = (n, places=2) => String(round(n, places));
@@ -155,15 +157,20 @@
     const diff = (backwards ? m.price : m.share) - (backwards ? 120 : 168);
     const change = Math.abs(diff)<.005 ? '±0' : (diff>0 ? '+' : '−')+digits(Math.abs(diff));
     $('#delta').textContent = (backwards ? t('单价 ','Price ') : t('人均 ','Each ')) + change;
-    $('#hint').textContent = backwards ?
+    $('#hint').textContent = pinned() ?
+      t('运费已固定，倒推、试算和重置时保持不变。点运费旁的锁可解锁。','Shipping stays fixed through backsolves, ruler changes and resets. Tap its lock to unpin.') :
+      $('.freight').matches(':focus-within') ?
+      t('点运费旁的锁，倒推和重置时保留这笔运费。','Tap the lock to keep shipping fixed when backsolving or resetting.') :
+      backwards ?
       t('改人均目标，橙色单价随之倒推。显示值按需取舍。','Edit the target per person to solve for the orange price. Display values may be rounded.') :
-      t('拖动刻度尺，或点上方带底色的输入格改数。','Move the ruler or edit any shaded input above.');
+      t('拖动刻度尺，或点输入格改数。点运费，还能锁定这笔费用。','Drag the ruler or edit a shaded value. Tap shipping to pin it.');
   }
   function render(animate=true) {
     const m = model();
     $('#playground').classList.toggle('backsolve',backwards);
     $('#reverse').setAttribute('aria-checked',String(backwards));
     $('#price').readOnly = backwards;
+    shipping.readOnly = pinned();
     $('#share').readOnly = !backwards;
     for (const input of fields) formatField(input,m[input.id]);
     for (const el of [$('#sum'),$('#linked')]) formatField(el,m.total);
@@ -200,6 +207,14 @@
     input.addEventListener('blur', () => { input.removeAttribute('aria-invalid'); render(false) });
     input.addEventListener('keydown', e => { if(e.key==='Enter') input.blur() });
   }
+  // Keep the control available as focus moves from the field to its lock, including on touch.
+  pin.onpointerdown = () => pin.focus({preventScroll:true});
+  pin.onclick = () => {
+    pin.setAttribute('aria-pressed',String(!pinned()));
+    render(false);
+  };
+  $('.freight').addEventListener('focusin', () => updateRuler(model()));
+  pin.onblur = () => updateRuler(model());
   $('#reverse').onclick = () => {
     const m=model();
     if (backwards) order.price=m.price;
@@ -208,7 +223,8 @@
     render();
   };
   $('#reset').onclick = () => {
-    order={...defaults}; backwards=false; target=168; selected='E2';
+    order={...defaults, shipping:pinned()?order.shipping:defaults.shipping};
+    backwards=false; target=168; selected='E2';
     render();
   };
   range.oninput = () => change(backwards?'share':'price',Number(range.value));
@@ -278,6 +294,10 @@
       {opacity:1,transform:'none'}
     ],485);
   });
+
+  // This switch compares the two app exports. The web sample always has one sheet.
+  const clean = $('#clean-export');
+  clean.onclick = () => clean.setAttribute('aria-checked',String(clean.getAttribute('aria-checked')!=='true'));
 
   // A small, uncompressed ZIP containing the five parts of an OOXML workbook.
   // All text fields are fixed translations. User input is validated as numeric.
@@ -838,7 +858,34 @@
     }
     clearTimeout(copyTimeout); copyTimeout=setTimeout(copyLabel,2200);
   };
-  function refresh() { render(false);showDevice(false);showMaterial(false) }
+  // Independent examples never change the live order, its link or its workbook.
+  const example = $('#pin-example'), preview = $('#redact-example');
+  function exampleText() {
+    const solving = example.getAttribute('aria-pressed')==='true';
+    $('#mini-unit').textContent=solving?'135':'120';
+    $('#pin-action').textContent=solving ?
+      t('运费仍是 48 · 复原','Shipping stays at 48 · Restore') :
+      t('锁定运费，倒推人均 188','Pin shipping and solve for 188 each');
+    const state=preview.dataset.state;
+    const cost=$('.mini-quote .cost');
+    cost.setAttribute('aria-hidden',String(state==='hidden'));
+    cost.querySelector('strong').setAttribute('aria-hidden',String(state!=='original'));
+    $('#redact-action').textContent={
+      original:t('给成本打码','Redact cost'),
+      redacted:t('已打码 · 隐藏整行','Redacted · Hide row'),
+      hidden:t('已隐藏 · 复原','Hidden · Restore')
+    }[state];
+  }
+  example.onclick=()=>{
+    example.setAttribute('aria-pressed',String(example.getAttribute('aria-pressed')!=='true'));
+    exampleText();
+    enter($('#mini-unit'),5,280);
+  };
+  preview.onclick=()=>{
+    preview.dataset.state={original:'redacted',redacted:'hidden',hidden:'original'}[preview.dataset.state];
+    exampleText();
+  };
+  function refresh() { render(false);showDevice(false);showMaterial(false);exampleText() }
   document.addEventListener('foldsum-language',refresh);
   refresh();
 })();

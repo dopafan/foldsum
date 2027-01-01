@@ -45,7 +45,7 @@
     <form method="dialog"><button data-zh="关闭" data-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
     <img src="Foldsum.svg" width="72" height="72" alt="">
     <h2 id="available-title"><span class="zh">在 App Store 查找合算</span><span class="en">Find Foldsum on the App Store</span></h2>
-    <p><span class="zh">上架后可搜索「合算 - 活计算纸」。美国 App Store 一次性售价 $2.99。价格、可用地区与兼容设备以当地 App Store 页面为准。</span><span class="en">Search for “Foldsum Calculator” at launch. Pay $2.99 once on the U.S. App Store. Check your local App Store listing for pricing, availability and compatible devices.</span></p>
+    <p><span class="zh">上架后可搜索「合算 - 活计算纸」。中国大陆 App Store 一次性售价 ¥12，美国为 $2.99。价格、可用地区与兼容设备以当地 App Store 页面为准。</span><span class="en">Search for “Foldsum Calculator” at launch. One-time purchase of $2.99 in the U.S. or ¥12 in mainland China. Check your local App Store listing for pricing, availability and compatible devices.</span></p>
     <a href="#paper" class="text-link" onclick="this.closest('dialog').close()"><span class="zh">先试试活计算纸</span><span class="en">Try live paper</span> ↓</a>
   </div>
 </dialog>
@@ -81,7 +81,7 @@
   </section>
 
   <section id="paper" class="band live">
-    <div class="wrap">
+    <div class="wrap" id="live">
       <div class="section-heading reveal">
         <div><p class="eyebrow"><span class="zh">活计算纸</span><span class="en">Live Calculation Paper</span></p>
           <h2><span class="zh">改一笔，<br>整张纸跟着算</span><span class="en">One change.<br>Every step updates.</span></h2>
@@ -105,7 +105,15 @@
             <span class="op">×</span>
             <label><span><span class="zh">单价</span><span class="en">Price</span></span><input id="price" inputmode="decimal" value="120" maxlength="8" autocomplete="off"></label>
             <span class="op">+</span>
-            <label><span><span class="zh">运费</span><span class="en">Shipping</span></span><input id="shipping" inputmode="decimal" value="48" maxlength="6" autocomplete="off"></label>
+            <div class="freight">
+              <input id="shipping" inputmode="decimal" value="48" maxlength="6" autocomplete="off">
+              <span>
+                <label for="shipping"><span class="zh">运费</span><span class="en">Shipping</span></label>
+                <button id="pin-shipping" type="button" aria-pressed="false" aria-controls="shipping" data-zh="锁定运费" data-en="Pin shipping">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="4.5" y="10" width="15" height="11.5" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/><path d="M12 15v2"/></svg>
+                </button>
+              </span>
+            </div>
             <span class="op">=</span>
             <div class="term"><span><span class="zh">总价</span><span class="en">Total</span></span><output id="sum">1,008</output></div>
           </div>
@@ -219,13 +227,22 @@
           <a href="#paper"><span class="zh">返回画布修改</span><span class="en">Edit on the canvas</span> ↗</a>
         </div>
       </div>
+      <div class="export-options">
+        <button type="button" id="clean-export" role="switch" aria-checked="true" aria-describedby="export-detail">
+          <span class="track"></span><span class="zh">干净对外版</span><span class="en">Clean external</span>
+        </button>
+        <div id="export-detail" role="status">
+          <span class="clean-note"><span class="zh">保留全部可计算公式，移除隐藏恢复页和手写笔迹。</span><span class="en">All formulas stay live. The hidden recovery sheet and handwriting are removed.</span></span>
+          <span class="full-note"><span class="zh">完整可回导版保留公式，另附可读取的隐藏页，用于复原画布和笔迹。</span><span class="en">The full version keeps formulas and adds a readable hidden sheet to restore the canvas and handwriting.</span></span>
+        </div>
+      </div>
       </div>
       <div class="sheet-bottom">
         <div>
+          <p><span class="zh">开关仅预览 App 导出选项。网页下载始终只有一张公式表，分享前请核对内容。</span><span class="en">The switch previews app exports. Web downloads always contain one formula sheet. Check it before sharing.</span></p>
           <p><span class="zh">普通导入只读首张工作表。支持基础运算和部分函数，复杂公式可能保留缓存值或略过。</span><span class="en">Regular imports read the first sheet only. Foldsum supports basic arithmetic and selected functions. Complex formulas may use cached values or be skipped.</span></p>
-          <p><span class="zh">网页示例只有一张表。合算 App 导出的 .xlsx 可能另含隐藏工作表，用于复原画布和笔迹。分享前请核对。</span><span class="en">This web example has one sheet. An .xlsx export from the app may include a hidden sheet for restoring the canvas and handwriting. Review it before sharing.</span></p>
         </div>
-        <button id="download" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="zh">下载这份 .xlsx</span><span class="en">Download this .xlsx</span></button>
+        <button id="download" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="zh">下载干净版 .xlsx</span><span class="en">Download clean .xlsx</span></button>
       </div>
     </div>
   </section>
@@ -292,7 +309,29 @@
       <div class="reveal"><p class="eyebrow"><span class="zh">纸上的小工具</span><span class="en">On the canvas</span></p>
         <h2><span class="zh">再多想一步</span><span class="en">A few extra touches.</span></h2>
       </div>
-      <div class="bento">
+      <div class="bento" id="bento">
+        <article class="constants">
+          <h3><span class="zh">固定变量</span><span class="en">Pinned constants.</span></h3>
+          <p><span class="zh">点一下数字，锁定运费或税率。倒推、刻度尺试算和模板重置都会跳过它。只有编辑和倒推时才显示锁标。</span><span class="en">Pin a fee or tax rate. Backsolve, ruler adjustments and template resets skip it. The lock appears only while editing or backsolving.</span></p>
+          <button id="pin-example" class="paper-example" type="button" aria-pressed="false">
+            <span class="mini-order">
+              <span>8</span><i>×</i><strong id="mini-unit">120</strong><i>+</i>
+              <span class="fixed-fee">48<svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="4.5" y="10" width="15" height="11.5" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></svg></span>
+            </span>
+            <span class="example-action" aria-live="polite"><span id="pin-action"></span><svg viewBox="0 0 16 16" class="icon" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span>
+          </button>
+        </article>
+        <article class="redaction">
+          <h3><span class="zh">导出前脱敏</span><span class="en">Redact before sharing.</span></h3>
+          <p><span class="zh">给 PNG 或 PDF 中的数字打码，自动检查上下游算式能否反推原值。一键隐藏相关行，或只补遮必要的数字。</span><span class="en">Redact a number in a PNG or PDF. Foldsum checks if linked equations reveal it. Tap once to hide those rows or mask only what’s needed.</span></p>
+          <button id="redact-example" class="paper-example" type="button" data-state="original">
+            <span class="mini-quote">
+              <span class="cost"><span><span class="zh">成本</span><span class="en">Cost</span></span><strong>960</strong></span>
+              <span class="offer"><span><span class="zh">报价</span><span class="en">Quote</span></span><strong>1,008</strong></span>
+            </span>
+            <span class="example-action" aria-live="polite"><span id="redact-action"></span><svg viewBox="0 0 16 16" class="icon" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span>
+          </button>
+        </article>
         <article class="templates">
           <h3><span class="zh">7 套活场景模板</span><span class="en">7 live templates.</span></h3>
           <p><span class="zh">算聚餐分账、价税折扣、加权平均、毛利与盈亏平衡，解多元一次方程组。也能画出复利曲线，比较房贷提前还款方案。</span><span class="en">Split a bill, work out tax and discounts, find a weighted average, check margins and break-even, or solve linear systems. Trace compound growth and compare early mortgage payments.</span></p>

@@ -76,7 +76,7 @@ Ask your assistant for an actual `.xlsx` with the model on the first sheet. Put 
 2. Change delivery from 36 to 48 and check that each share rises from 30 to 32. Choose **Export .xlsx**. You can open the file in Microsoft Excel, change the headcount and check the supported formulas and the result.
 3. For the untouched source use **Files → Imports → Export original**. Keep a Foldsum document (compatible with the `.duocalc` format) for further canvas edits.
 
-**Before sharing.** An `.xlsx` export from Foldsum may include a hidden worksheet with canvas and handwriting data for restoring your work on reimport. Recipients can read hidden sheets. Check the entire file before sharing it.
+**Before sharing.** Clean external keeps formulas live and removes the recovery sheet and handwriting. Check visible values and formulas. A full `.xlsx` export from Foldsum may include a hidden worksheet with canvas and handwriting data for restoring your work on reimport. Recipients can read hidden sheets. Check the entire file before sharing it.
 
 For ordinary workbooks the file limit is 32,000,000 bytes, with up to 512 numeric and formula cells combined. Keep each sum range within 256 cells. Prefer arithmetic, same-sheet references and `SUM`. Avoid merged cells, external links and cross-sheet references. Complex formulas may fall back to a cached number or be skipped. Macros never run.
 
