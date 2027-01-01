@@ -859,8 +859,16 @@
     clearTimeout(copyTimeout); copyTimeout=setTimeout(copyLabel,2200);
   };
   // Independent examples never change the live order, its link or its workbook.
+  function showConstant(button) {
+    const {value, labelZh, labelEn}=button.dataset;
+    setPressed('.constant-bar button','value',value);
+    $('.constant-demo strong').textContent=value;
+    $('.constant-demo output span').textContent=t(labelZh,labelEn);
+  }
+  all('.constant-bar button').forEach(button=>button.onclick=()=>showConstant(button));
   const example = $('#pin-example'), preview = $('#redact-example');
   function exampleText() {
+    showConstant($('.constant-bar [aria-pressed=true]'));
     const solving = example.getAttribute('aria-pressed')==='true';
     $('#mini-unit').textContent=solving?'135':'120';
     $('#pin-action').textContent=solving ?

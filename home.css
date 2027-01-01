@@ -208,6 +208,36 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
 .bento article{min-height:368px;grid-column:span 4}
 .bento .templates,.bento .undo{grid-column:span 6}
 .bento .constants,.bento .redaction{grid-column:span 5}
+.bento .custom-constants{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:24px;padding-block:38px}
+.custom-constants p{grid-column:1/-1;max-width:none;margin-top:20px;font-size:18px;text-wrap:balance}
+.constant-demo,.constant-bar,.constant-demo output{display:flex;align-items:center;white-space:nowrap}
+.constant-demo{grid-area:1/2;justify-self:end;gap:20px}
+.constant-bar{gap:8px}
+.constant-bar button{background:var(--light);border-radius:24px;padding:0 14px;min-height:44px;font-size:17px;font-weight:540;letter-spacing:-.025em}
+.constant-bar button:hover{background:#e7e7ec}
+.constant-bar button[aria-pressed=true]{color:white;background:var(--blue)}
+.constant-demo output{gap:10px;width:280px}
+.constant-demo svg{color:var(--sub);margin-right:6px}
+.constant-demo strong{font-size:25px;font-weight:590;letter-spacing:-.035em}
+.constant-demo output span{background:#edf5ff;color:#0063c7;font-size:14px;font-weight:550;padding:3px 9px;border-radius:8px}
+@media(max-width:1160px){
+  .bento .custom-constants{display:flex;align-items:stretch}
+  .constant-demo{margin-top:22px;justify-content:space-between}
+  .constant-bar button{padding-inline:12px}
+}
+@media(max-width:850px){
+  .bento .custom-constants{padding-block:29px}
+  .constant-demo{flex-direction:column;gap:14px}
+  .constant-bar{width:min(100%,360px);gap:6px}
+  .constant-bar button{flex:auto;padding:0 4px;font-size:clamp(13px,3.85vw,16px)}
+  .constant-demo output{width:min(100%,266px)}
+  .constant-demo strong{font-size:23px}
+}
+@media(max-width:365px){
+  .constant-demo output{gap:6px}
+  .constant-demo strong{font-size:20px}
+  .constant-demo svg{margin-right:0}
+}
 .paper-example{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:14px;border-radius:12px}
 .example-action{display:flex;align-items:center;gap:3px;color:var(--blue);font-size:16px;font-weight:520;letter-spacing:-.015em}
 .example-action svg{width:14px;height:14px}

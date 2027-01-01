@@ -364,6 +364,19 @@
           <p><span class="zh">⌫ 退一位，AC 清当前输入，清空画布移走整页。误清了整张纸，撤销一次就能找回。</span><span class="en">⌫ removes one digit. AC clears the entry. Clear Canvas wipes the page. A single undo brings it back.</span></p>
           <div class="keys" aria-hidden="true"><kbd>⌫</kbd><kbd>AC</kbd><kbd><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></kbd><span>→</span><kbd><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg></kbd></div>
         </article>
+        <article class="custom-constants">
+          <h3><span class="zh">自定义常量</span><span class="en">Custom constants.</span></h3>
+          <p><span class="zh">双行常量栏按需显示在键盘上方，未配置时不占空间。名称最多 4 字，精度自定，可加 % 或前置符号 ＋ − × ÷。内置财会商务、单位换算、理工常数 3 类 12 项预设。轻点胶囊，完整数值和标签一起落纸。修改常量不改旧账。</span><span class="en">Add a constant to reveal a two-row bar above the keyboard. Name it, set its precision and add % or a ＋ − × ÷ prefix. Choose from 12 editable presets in finance, unit conversion and science. A tap inserts the exact value and label. Past notes stay intact.</span></p>
+          <div class="constant-demo" role="group" data-zh="轻点常量，查看落纸的完整数值和标签" data-en="Tap a constant to see its exact value and label">
+            <div class="constant-bar">
+              <button type="button" aria-pressed="false" data-value="÷10,000" data-label-zh="万元" data-label-en="10K">÷10⁴</button>
+              <button type="button" aria-pressed="false" data-value="×1.13" data-label-zh="含税" data-label-en="Tax">×1.13</button>
+              <button type="button" aria-pressed="true" data-value="×0.45359237" data-label-zh="磅转千克" data-label-en="kg">×0.454</button>
+              <button type="button" aria-pressed="false" data-value="299,792,458" data-label-zh="光速" data-label-en="c">3.00×10⁸</button>
+            </div>
+            <output><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><strong></strong><span></span></output>
+          </div>
+        </article>
       </div>
       <small class="fineprint"><span class="zh">计算与模板结果仅依据输入和示例参数试算，不构成财务、税务、法律或投资建议。请自行核对识别结果、合同约定与适用税率。</span><span class="en">Calculations and templates use your inputs and sample assumptions. These estimates do not constitute financial, tax, legal or investment advice. Check recognized values, contract terms and applicable tax rates.</span></small>
     </div>
