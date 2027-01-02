@@ -220,6 +220,9 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
 .constant-demo svg{color:var(--sub);margin-right:6px}
 .constant-demo strong{font-size:25px;font-weight:590;letter-spacing:-.035em}
 .constant-demo output span{background:#edf5ff;color:#0063c7;font-size:14px;font-weight:550;padding:3px 9px;border-radius:8px}
+@media(min-width:1161px) and (max-width:1200px){
+  .constant-bar:lang(en) button{padding-inline:12px}
+}
 @media(max-width:1160px){
   .bento .custom-constants{display:flex;align-items:stretch}
   .constant-demo{margin-top:22px;justify-content:space-between}
@@ -625,6 +628,9 @@ td.selected button:after{content:"";position:absolute;bottom:0;right:0;width:7px
   .voice-caption{gap:10px}
   .voice-caption p{min-height:3lh}
   .access-safety{margin-top:24px}
+}
+@media(max-width:374px){
+  .size-options:lang(en){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px}
 }
 @media(max-width:365px){
   .access-pair article{padding-inline:15px}

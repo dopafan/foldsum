@@ -357,7 +357,7 @@
       outer:[t('合上，随手记一笔','Folded for quick math.'),t('在外屏敲下数字，刚算的结果就在键盘上方。','On the cover display, your latest result sits just above the keys.')],
       inner:[t('展开，连起每一步','Open for the whole picture.'),t('展开画布，刚才的算式还在。把悬浮键盘挪到一旁，留出空间整理连线。','Expand the canvas and pick up where you left off. Move the floating keypad to make room for linked calculations.')],
       dual:[t('90°，面对面一起看','Share across the table at 90°.'),t('你在内屏把每份餐费改为 21，对方在外屏同步看到总价 162、人均 27。','Change the meal price to 21 on the inner canvas. The other person sees the total update to 162 and the split to 27 each.')],
-      phone:[t('竖屏，单手查看','A portrait layout.'),t('在 iPhone 上，从键盘往上看，单价、总价和每人的份额一目了然。','On iPhone, follow the unit price through the total to each person’s share above the keypad.')],
+      phone:[t('竖屏，单手查看','Clear at a glance on iPhone.'),t('在 iPhone 上，从键盘往上看，单价、总价和每人的份额一目了然。','On iPhone, follow the unit price through the total to each person’s share above the keypad.')],
       pad:[t('并排核对','Compare side by side.'),t('在 iPad 上一边读清单，一边算分摊。需要更多空间时，切回整张画布。','On iPad, keep the order beside the split or expand the canvas when you need more room.'),t('分屏为布局示意，采用合算限宽窗口画面。','Split layout illustrated with a compact Foldsum window.')]
     };
     const mode=device==='pad'&&compact?'compact':device;
@@ -408,7 +408,7 @@
   deviceButtons.forEach((b,i)=>b.onclick=()=>selectDevice(i));
   $('#pad-toggle').onclick=()=>{compact=!compact;showDevice()};
   const materials=[
-    ['fur','樱花长绒','Sakura Fur','胖圆软笔，绒毛顺着笔画转弯。轻点一下，听见柔软的沙沙声。','Plump, rounded strokes. Fine fibers follow every bend, with a soft rustle on contact.'],
+    ['fur','樱花长绒','Sakura Plush','胖圆软笔，绒毛顺着笔画转弯。轻点一下，听见柔软的沙沙声。','Plump, rounded strokes. Fine fibers follow every bend, with a soft rustle on contact.'],
     ['jelly','葡萄果冻','Grape Jelly','宽圆糖果体，圆润的截面裹住细小气泡。轻按，听它弹回来。','Wide candy lettering wraps tiny air bubbles in soft curves. A tap springs back with a pop.'],
     ['ice','冰川冰晶','Glacier Ice','建筑感方体，三道切棱折出冰蓝的光。落下一笔，声音清脆。','Squared forms with three beveled facets catch the blue light. Each stroke lands with a crisp tick.'],
     ['chocolate','黑巧克力','Dark Chocolate','粗细分明的笔画，配上双层斜肩。按下去，像掰开一格黑巧。','Bold strokes taper to fine edges. A firm press has the dry snap of a square of dark chocolate.'],
@@ -859,15 +859,19 @@
     clearTimeout(copyTimeout); copyTimeout=setTimeout(copyLabel,2200);
   };
   // Independent examples never change the live order, its link or its workbook.
+  const scalePill=$('.constant-bar [data-divisor-en]');
+  const divisor=Number(scalePill.dataset.divisorEn), sampleAmount=8000;
   function showConstant(button) {
     const {value, labelZh, labelEn}=button.dataset;
     setPressed('.constant-bar button','value',value);
-    $('.constant-demo strong').textContent=value;
+    $('.constant-demo strong').textContent=button===scalePill && Foldsum.lang==='en' ?
+      `${digits(sampleAmount)} ${value} = ${digits(sampleAmount/divisor)}` : value;
     $('.constant-demo output span').textContent=t(labelZh,labelEn);
   }
   all('.constant-bar button').forEach(button=>button.onclick=()=>showConstant(button));
   const example = $('#pin-example'), preview = $('#redact-example');
   function exampleText() {
+    scalePill.dataset.value=t(scalePill.dataset.valueZh,'÷'+digits(divisor));
     showConstant($('.constant-bar [aria-pressed=true]'));
     const solving = example.getAttribute('aria-pressed')==='true';
     $('#mini-unit').textContent=solving?'135':'120';
@@ -973,7 +977,7 @@
       });
       button.addEventListener('keydown', e => {
         if (e.metaKey || e.altKey || e.ctrlKey) return;
-        const stride = group.classList.contains('voice-options') && buttons[2].offsetTop !== buttons[0].offsetTop ? 2 : 1;
+        const stride = buttons[2].offsetTop !== buttons[0].offsetTop ? 2 : 1;
         const next = {ArrowLeft:index-1, ArrowRight:index+1, ArrowUp:index-stride,
           ArrowDown:index+stride, Home:0, End:buttons.length-1}[e.key];
         if (next === undefined) return;

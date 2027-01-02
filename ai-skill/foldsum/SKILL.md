@@ -178,7 +178,7 @@ Write a genuine `.xlsx`. Use the first sheet, keep the file at or below 32,000,0
 
 Prefer A1 references, arithmetic and `SUM` over contiguous numeric cells. Keep each range at 256 cells or fewer. Avoid merged headings, external links, macros, cross-sheet references and circular dependencies. Unsupported formulas may keep a cached number or be skipped. Reopen the file and verify that B4 and B6 are formulas. Share to Foldsum on iOS or use **Files → Import a sheet → Open in Canvas**. Check the import summary. Changing B3 to 48 should change B6 from 30 to 32. Export a fresh `.xlsx` to keep supported formulas live in Microsoft Excel.
 
-For continued canvas editing, save a Foldsum document (compatible with the `.duocalc` format). For spreadsheet exchange, use standard `.xlsx`. Clean external keeps formulas live and omits the hidden recovery sheet and handwriting. Check visible values and formulas. Warn users that full exports from the app may contain a hidden worksheet with canvas and handwriting data for restoring the document. Recipients can read this sheet. Review the entire file before sharing it.
+For continued canvas editing, save a Foldsum document (compatible with the `.duocalc` format). For spreadsheet exchange, use standard `.xlsx`. Clean Copy keeps formulas live and omits the hidden recovery sheet and handwriting. Check visible values and formulas. Warn users that full exports from the app may contain a hidden worksheet with canvas and handwriting data for restoring the document. Recipients can read this sheet. Review the entire file before sharing it.
 
 ## Five ready-to-open examples
 

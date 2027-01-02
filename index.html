@@ -230,7 +230,7 @@
       </div>
       <div class="export-options">
         <button type="button" id="clean-export" role="switch" aria-checked="true" aria-describedby="export-detail">
-          <span class="track"></span><span class="zh">干净对外版</span><span class="en">Clean external</span>
+          <span class="track"></span><span class="zh">干净对外版</span><span class="en">Clean Copy</span>
         </button>
         <div id="export-detail" role="status">
           <span class="clean-note"><span class="zh">保留全部可计算公式，移除隐藏恢复页和手写笔迹。</span><span class="en">All formulas stay live. The hidden recovery sheet and handwriting are removed.</span></span>
@@ -241,7 +241,7 @@
       <div class="sheet-bottom">
         <div>
           <p><span class="zh">开关仅预览 App 导出选项。网页下载始终只有一张公式表，分享前请核对内容。</span><span class="en">The switch previews app exports. Web downloads always contain one formula sheet. Check it before sharing.</span></p>
-          <p><span class="zh">普通导入只读首张工作表。支持基础运算和部分函数，复杂公式可能保留缓存值或略过。</span><span class="en">Regular imports read the first sheet only. Foldsum supports basic arithmetic and selected functions. Complex formulas may use cached values or be skipped.</span></p>
+          <p><span class="zh">普通导入只读首张工作表。支持基础运算和部分函数，复杂公式可能保留缓存值或略过。</span><span class="en">Standard imports read the first sheet only. Foldsum supports basic arithmetic and selected functions. Complex formulas may use cached values or be skipped.</span></p>
         </div>
         <button id="download" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="zh">下载干净版 .xlsx</span><span class="en">Download clean .xlsx</span></button>
       </div>
@@ -257,7 +257,7 @@
       <div class="input-pair">
         <article>
           <h3><span class="zh">从笔尖到算式</span><span class="en">From ink to math.</span></h3>
-          <p><span class="zh">用手指写下算式，或在兼容的 iPad 上使用 Apple Pencil。数字可以编辑，手画的圆、方框和箭头也能自动规整。</span><span class="en">Write with a fingertip or use Apple Pencil on a compatible iPad. Edit the numbers and tidy up hand-drawn circles, boxes and arrows.</span></p>
+          <p><span class="zh">用手指写下算式，或在兼容的 iPad 上使用 Apple Pencil。数字可以编辑，手画的圆、方框和箭头也能自动规整。</span><span class="en">Write with your finger or use Apple Pencil on a compatible iPad. Edit the numbers and tidy up hand-drawn circles, boxes and arrows.</span></p>
           <div class="ink-art"><img src="assets/ink.webp" alt="12 × 6 = 72" loading="lazy"></div>
         </article>
         <article class="speech">
@@ -347,7 +347,7 @@
         </article>
         <article class="labels">
           <h3><span class="zh">给每个数取个名</span><span class="en">Label every number.</span></h3>
-          <p><span class="zh">把标签贴到单个数字上。拖动动态刻度尺，看清差额和比例再决定。</span><span class="en">Pin a label to a single value. Move the ruler to preview the difference and percentage before committing.</span></p>
+          <p><span class="zh">把标签贴到单个数字上。拖动动态刻度尺，看清差额和比例再决定。</span><span class="en">Pin a label to a single value. Move the ruler to preview the difference and percentage before applying.</span></p>
           <div class="mini-price" aria-hidden="true"><span class="zh">单价</span><span class="en">Price</span><strong>135</strong><b>+12.5%</b></div>
           <div class="mini-ruler"></div>
         </article>
@@ -367,10 +367,10 @@
         </article>
         <article class="custom-constants">
           <h3><span class="zh">自定义常量</span><span class="en">Custom constants.</span></h3>
-          <p><span class="zh">双行常量栏按需显示在键盘上方，未配置时不占空间。名称最多 4 字，精度自定，可加 % 或前置符号 ＋ − × ÷。内置财会商务、单位换算、理工常数 3 类 12 项预设。轻点胶囊，完整数值和标签一起落纸。修改常量不改旧账。</span><span class="en">Add a constant to reveal a two-row bar above the keyboard. Name it, set its precision and add % or a ＋ − × ÷ prefix. Choose from 12 editable presets in finance, unit conversion and science. A tap inserts the exact value and label. Past notes stay intact.</span></p>
+          <p><span class="zh">双行常量栏按需显示在键盘上方，未配置时不占空间。名称最多 4 字，精度自定，可加 % 或前置符号 ＋ − × ÷。内置财会商务、单位换算、理工常数 3 类 12 项预设。轻点胶囊，完整数值和标签一起落纸。修改常量不改旧账。</span><span class="en">Add a constant to reveal a two-row bar above the keypad. Name it, set its precision and add % or a ＋ − × ÷ prefix. Choose from 12 editable presets in finance, unit conversion and science. A tap inserts the exact value and label. Past notes stay intact.</span></p>
           <div class="constant-demo" role="group" data-zh="轻点常量，查看落纸的完整数值和标签" data-en="Tap a constant to see its exact value and label">
             <div class="constant-bar">
-              <button type="button" aria-pressed="false" data-value="÷10,000" data-label-zh="万元" data-label-en="10K">÷10⁴</button>
+              <button type="button" aria-pressed="false" data-value-zh="÷10,000" data-divisor-en="1000" data-label-zh="万元" data-label-en="In K"><span class="zh">÷10⁴</span><span class="en">In K <small>÷10³</small></span></button>
               <button type="button" aria-pressed="false" data-value="×1.13" data-label-zh="含税" data-label-en="Tax">×1.13</button>
               <button type="button" aria-pressed="true" data-value="×0.45359237" data-label-zh="磅转千克" data-label-en="kg">×0.454</button>
               <button type="button" aria-pressed="false" data-value="299,792,458" data-label-zh="光速" data-label-en="c">3.00×10⁸</button>
@@ -429,8 +429,8 @@
           <div class="access-options size-options" role="group" data-zh="试试按键大小" data-en="Preview a key size">
             <button type="button" data-size="standard" aria-pressed="true"><span class="zh">标准</span><span class="en">Standard</span></button>
             <button type="button" data-size="large" aria-pressed="false"><span class="zh">大号</span><span class="en">Large</span></button>
-            <button type="button" data-size="xl" aria-pressed="false"><span class="zh">特大</span><span class="en">XL</span></button>
-            <button type="button" data-size="half" aria-pressed="false"><span class="zh">半屏并排</span><span class="en">Half-screen</span></button>
+            <button type="button" data-size="xl" aria-pressed="false"><span class="zh">特大</span><span class="en">Extra Large</span></button>
+            <button type="button" data-size="half" aria-pressed="false"><span class="zh">半屏并排</span><span class="en">Side by Side</span></button>
           </div>
           <div class="access-paper size-paper" role="group" data-zh="左侧算式始终可见。餐费 144 加配送费 36，共 180，六人平摊每人 30。右侧键盘随选定大小等比缩放。" data-en="The equations stay visible on the left. A meal at 144 plus 36 delivery totals 180, or 30 each for six. The keypad scales proportionally on the right.">
             <div class="size-bill" aria-hidden="true">
@@ -456,8 +456,8 @@
             <span id="size-limit"><span class="zh">放大上限随当前窗口大小调整</span><span class="en">The size limit adapts to your window.</span></span>
           </div>
           <div class="access-notes">
-            <p><span class="zh">在 iPad 或展开的折叠屏上选「半屏并排」，左半边看算式，右半边用大键。左手模式自动对调。直板 iPhone 和外屏也能等比拉高键盘，调到上限也不会挡住计算纸。</span><span class="en">Choose Half-screen on iPad or an unfolded display for paper on the left and keys on the right. Left-handed mode swaps sides. On iPhone and cover displays, the keys grow taller and wider together, keeping the paper in view even at the largest size.</span></p>
-            <p><span class="zh">关键按键对比更鲜明，支持系统大字和增强对比度。每次落键，即刻响应。</span><span class="en">Key controls stand out with stronger contrast. Foldsum supports Dynamic Type and Increase Contrast, and responds instantly to each tap.</span></p>
+            <p><span class="zh">在 iPad 或展开的折叠屏上选「半屏并排」，左半边看算式，右半边用大键。左手模式自动对调。直板 iPhone 和外屏也能等比拉高键盘，调到上限也不会挡住计算纸。</span><span class="en">Choose Side by Side on iPad or an unfolded display for paper on the left and keys on the right. Left-handed mode swaps sides. On iPhone and cover displays, the keys grow taller and wider together, keeping the paper in view even at the largest size.</span></p>
+            <p><span class="zh">关键按键对比更鲜明，支持系统大字和增强对比度。每次落键，即刻响应。</span><span class="en">Controls stand out with stronger contrast. Foldsum supports Dynamic Type and Increase Contrast, and responds instantly to each tap.</span></p>
           </div>
         </article>
 
