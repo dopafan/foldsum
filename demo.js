@@ -23,6 +23,60 @@
     ],245,0,'cubic-bezier(.33,0,.2,1)');
     out.finished.then(()=>outgoing.remove(),()=>outgoing.remove());
   }
+
+  // Attach only the selected film, within the original play gesture.
+  const cinema = $('#cinema'), video = $('#cinema video'), dismiss = $('.cinema-close');
+  const filmPath = key => 'media/' + key + '-' + Foldsum.lang;
+  let opener = null, returnPosition;
+  function openerCenter() {
+    const {top, height} = opener.getBoundingClientRect();
+    return top + height / 2;
+  }
+  function showFilm() {
+    const key = opener.dataset.film;
+    const path = filmPath(key);
+    $('#cinema-title').textContent = key === 'film'
+      ? t('合算 · 活计算纸', 'Foldsum · Live Calculation Paper')
+      : t('合算 · 无障碍关怀', 'Foldsum · Accessibility');
+    if (!cinema.open) cinema.showModal();
+    video.poster = path + '-poster.webp';
+    video.src = path + '.mp4';
+    video.play().catch(() => {
+      // Playback may require a second gesture. Native controls remain available.
+    });
+  }
+  function closeCinema() {
+    if (!opener) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.load();
+    cinema.close();
+    opener.focus({preventScroll:true});
+    // Rotation can reflow the page even with scrolling locked.
+    const shift = openerCenter() - returnPosition * innerHeight;
+    if (Math.abs(shift) > 1) scrollBy({top:shift, behavior:'instant'});
+    opener = null;
+  }
+  all('[data-film]').forEach(button => button.addEventListener('click', () => {
+    opener = button;
+    returnPosition = openerCenter() / innerHeight;
+    showFilm();
+  }));
+  dismiss.addEventListener('click', closeCinema);
+  cinema.addEventListener('click', e => { if (e.target === cinema) closeCinema() });
+  cinema.addEventListener('cancel', e => { e.preventDefault(); closeCinema() });
+  cinema.addEventListener('close', () => { if (!cinema.open) closeCinema() });
+  addEventListener('pagehide', closeCinema);
+  // Let Tab visit the browser's media controls before looping back to Close.
+  $('.cinema-loop').addEventListener('focus', () => dismiss.focus({preventScroll:true}));
+  dismiss.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && e.shiftKey) {
+      e.preventDefault();
+      video.focus({preventScroll:true});
+    }
+  });
+
   all('.shape-switch button').forEach(button => button.onclick = () => {
     const shape = button.dataset.shape;
     if (shape===$('#models').dataset.shape) return;
@@ -991,6 +1045,8 @@
   function refresh() {
     render(false);showDevice(false);showMaterial(false);exampleText();
     resizeKeys();showCue(voicePaper.dataset.cue);
+    $('.film-preview img').src = filmPath('accessibility') + '-poster.webp';
+    if (cinema.open) showFilm();
   }
   document.addEventListener('foldsum-language',refresh);
   refresh();
